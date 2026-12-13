@@ -15,11 +15,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/ArchivoExpanded.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/Archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/img/kaze-ekipa.webp" as="image" type="image/webp">
 <script>(function(h){h.classList.add('js');try{if(matchMedia('(prefers-color-scheme: dark)').matches)h.dataset.theme='dark';if(!sessionStorage.getItem('kaze-intro')&&!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('intro')}catch(e){}})(document.documentElement)</script>
-<link rel="stylesheet" href="/css/tokens.css?v=2612132348">
-<link rel="stylesheet" href="/css/kz.css?v=2612132348">
-<link rel="stylesheet" href="/css/site.css?v=2612132348">
+<link rel="stylesheet" href="/css/tokens.css?v=2612140000">
+<link rel="stylesheet" href="/css/kz.css?v=2612140000">
+<link rel="stylesheet" href="/css/site.css?v=2612140000">
 </head>
 <body>
 <svg class="sprite" aria-hidden="true" focusable="false">
@@ -47,6 +46,9 @@
     <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5 L19.5 12 L7 19.5 Z" fill="currentColor"/></symbol>
     <symbol id="i-pause" viewBox="0 0 24 24"><path d="M6.5 4.5 H10.5 V19.5 H6.5 Z M13.5 4.5 H17.5 V19.5 H13.5 Z" fill="currentColor"/></symbol>
     <symbol id="i-kamera" viewBox="0 0 24 24"><path d="M3.5 7 H15.5 V17 H3.5 Z M15.5 10.5 L20.5 7.5 V16.5 L15.5 13.5" fill="none" stroke="currentColor" stroke-width="2.25"/></symbol>
+    <symbol id="i-mapa" viewBox="0 0 24 24"><path d="M3.5 19.5 C 8 19.5, 7 12.5, 11.5 12.5 S 15 6, 17.5 6" fill="none" stroke="currentColor" stroke-width="2.25"/><circle cx="19.6" cy="5.6" r="2.6" fill="currentColor"/></symbol>
+    <symbol id="i-gora" viewBox="0 0 24 24"><path d="M2.5 19.5 L9.5 7 L13.5 13.5 L16 10 L21.5 19.5 Z" fill="none" stroke="currentColor" stroke-width="2.25"/></symbol>
+    <symbol id="i-ja" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6" fill="currentColor"/><path d="M5 20.5 C 5 16, 8 14, 12 14 S 19 16, 19 20.5" fill="none" stroke="currentColor" stroke-width="2.25"/></symbol>
     <symbol id="e-hoshi" viewBox="0 0 24 24"><path d="M12 2.5 L14.2 9.8 L21.5 12 L14.2 14.2 L12 21.5 L9.8 14.2 L2.5 12 L9.8 9.8 Z" fill="currentColor"/></symbol>
     <symbol id="e-yama" viewBox="0 0 24 24"><path d="M2.5 19 L10 6 L14 12.5 L16.5 9 L21.5 19 Z" fill="currentColor"/></symbol>
     <symbol id="e-tsuki" viewBox="0 0 24 24"><path d="M15.5 3.6 A8.6 8.6 0 1 0 20.4 15.5 A7 7 0 0 1 15.5 3.6 Z" fill="currentColor"/></symbol>
@@ -106,30 +108,60 @@
       <p class="seats"><span class="seats__dot" aria-hidden="true"></span><span data-i18n="seats">Wolne miejsca z&nbsp;Premium za darmo: <b class="num" data-left>500</b> z&nbsp;500.</span></p>
       <p class="launch" data-launch>Premiera 18&nbsp;stycznia 2027. iPhone i&nbsp;Android.</p>
     </div>
-    <div class="deck" data-deck role="group" aria-roledescription="karuzela" aria-label="Kaze w&nbsp;akcji" data-i18n-aria="deck_label">
-      <div class="deck__bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-      <figure class="card" data-card>
-        <img src="/img/kaze-ekipa.webp" width="941" height="1058" alt="Telefon z&nbsp;Kaze w&nbsp;dłoni w&nbsp;rękawicy. Na mapie trzy osoby z&nbsp;ekipy jadą do różowego punktu zbiórki." data-i18n-alt="hero_img_alt" fetchpriority="high">
-        <span class="card__pulse" aria-hidden="true"></span>
-        <figcaption class="note"><span class="note__ic"><svg><use href="#i-gdzie"/></svg></span><span><b data-i18n="n2_t">Kasia: gdzie jesteś?</b><small data-i18n="n2_s">Stuknij, żeby wysłać jej swoją pozycję</small></span></figcaption>
-      </figure>
-      <figure class="card" data-card>
-        <img src="/img/kaze-narty.webp" width="941" height="1044" loading="lazy" alt="Narciarka w&nbsp;niebieskiej kurtce w&nbsp;skręcie na ubitym stoku." data-i18n-alt="rec_img_alt">
-        <figcaption class="note note--speed"><span class="note__speed"><b class="num" data-speed="68">68</b><small>km/h</small></span><span><b data-i18n="hc1_t">Nowy rekord dnia</b><small data-i18n="hc1_s">3. zjazd, Białka Tatrzańska</small></span></figcaption>
-      </figure>
-      <figure class="card" data-card>
-        <img src="/img/kaze-deska.webp" width="941" height="1066" loading="lazy" alt="Snowboardzista w&nbsp;skoku na tle zachodu słońca." data-i18n-alt="film_img_alt">
-        <figcaption class="note"><span class="note__ic note__ic--pink"><svg><use href="#i-play"/></svg></span><span><b data-i18n="hc2_t">Film dnia gotowy</b><small data-i18n="hc2_s">14 zjazdów całej ekipy w&nbsp;3D</small></span></figcaption>
-      </figure>
-      <figure class="card" data-card>
-        <img src="/img/kaze-enduro.webp" width="941" height="1055" loading="lazy" alt="Dwoje rowerzystów na enduro jedzie leśną ścieżką." data-i18n-alt="enduro_img_alt">
-        <figcaption class="note"><span class="note__ic"><svg><use href="#i-gdzie"/></svg></span><span><b data-i18n="hc3_t">Marek, 120&nbsp;m przed tobą</b><small data-i18n="hc3_s">Segment „Leśna” do końca 2&nbsp;km</small></span></figcaption>
-      </figure>
-      <figure class="card" data-card>
-        <img src="/img/kaze-rower.webp" width="941" height="1074" loading="lazy" alt="Rowerzystka w&nbsp;kasku full-face na leśnej bandzie." data-i18n-alt="bike_img_alt">
-        <figcaption class="note"><span class="note__ic note__ic--gold"><svg><use href="#e-hoshi"/></svg></span><span><b data-i18n="hc4_t">Kto dziś prowadzi?</b><small data-i18n="hc4_s">Kasia, 47&nbsp;km/h na zjeździe</small></span></figcaption>
-      </figure>
-      <button class="deck__next" type="button" data-decknext aria-label="Następne zdjęcie" data-i18n-aria="deck_next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 L16.5 12 L9 19.5" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></button>
+    <div class="phone" data-phone role="img" aria-label="Ekran mapy w&nbsp;aplikacji Kaze: ekipa na stoku, nagrywanie zjazdu i&nbsp;powiadomienia." data-i18n-aria="phone_alt">
+      <div class="phone__in" aria-hidden="true">
+        <div class="scr" data-scr data-mode="ski">
+          <svg class="scr__map" viewBox="0 0 390 844" aria-hidden="true">
+            <rect class="m-bg" x="0" y="0" width="390" height="844"/>
+            <path class="m-ct" d="M-10 170 C 80 140, 170 200, 260 165 S 360 130, 400 160"/>
+            <path class="m-ct" d="M-10 300 C 90 270, 180 330, 270 295 S 360 260, 400 290"/>
+            <path class="m-ct" d="M-10 430 C 80 400, 190 460, 280 425 S 360 395, 400 420"/>
+            <path class="m-ct" d="M-10 560 C 90 530, 200 590, 290 555 S 360 525, 400 550"/>
+            <path class="m-ct" d="M-10 690 C 80 660, 190 720, 280 685 S 360 655, 400 680"/>
+            <path class="m-p m-p--e" data-mp="you" d="M70 150 C 120 240, 60 330, 120 420 S 200 560, 170 650 S 130 760, 180 860"/>
+            <path class="m-p m-p--i" data-mp="kasia" d="M210 120 C 180 220, 262 300, 222 390 S 168 540, 238 640 S 292 760, 252 860"/>
+            <path class="m-p m-p--a" data-mp="tomek" d="M330 140 C 372 230, 300 320, 350 410 S 392 560, 342 690"/>
+            <path class="m-p m-p--e" d="M222 390 C 270 412, 310 402, 350 410"/>
+            <path class="m-l" d="M150 780 L 74 150"/><path class="m-t" d="M150 780 L 74 150"/>
+            <path class="m-l" data-mp="marek" d="M300 790 L 232 128"/><path class="m-t" d="M300 790 L 232 128"/>
+            <g data-mtrack></g>
+            <path class="m-arrow" data-marrow d="M0 0"/>
+          </svg>
+          <span class="mpin" data-mpin><i></i><b data-i18n="meet_pin">Zbiórka</b></span>
+          <span class="pa pa--other" data-pa="tomek"><i></i><b>tomek.w</b></span>
+          <span class="pa pa--ride" data-pa="ride"><i></i><b data-i18n="ride_q">Pojeździmy?</b></span>
+          <span class="pa" data-pa="ola"><span class="av av--fuji"><svg><use href="#e-tsuki"/></svg></span><b>Ola <em>18%</em></b></span>
+          <span class="pa" data-pa="marek"><span class="av av--asagi"><svg><use href="#e-yama"/></svg></span><b data-i18n="map_marek">Marek, na wyciągu</b></span>
+          <span class="pa" data-pa="kasia"><span class="av av--yamabuki"><svg><use href="#e-hoshi"/></svg></span><b data-pkasia>Kasia, 400&nbsp;m</b></span>
+          <span class="pa pa--you" data-pa="you"><span class="av av--you"></span></span>
+
+          <div class="scr__status"><b>10:24</b><span class="sb"><i class="sb__sig"></i><i class="sb__wifi"></i><i class="sb__bat"></i></span></div>
+          <div class="isl" data-isl>
+            <span class="isl__c"><i></i><b class="num" data-isltime>1:12</b></span>
+            <span class="isl__c isl__c--r"><b class="num" data-islspeed>54</b><small>km/h</small></span>
+            <span class="isl__x"><span class="isl__ic"><svg data-islic><use href="#i-ekipa"/></svg></span><span><b data-islt></b><small data-isls></small></span></span>
+          </div>
+          <div class="scr__top">
+            <span class="sw" data-sw><svg class="sw__land" viewBox="0 0 112 42" preserveAspectRatio="none"><rect class="sw-sky" width="112" height="42"/><path class="sw-far" d="M0 42 L0 24 L14 15 L25 22 L40 7 L56 19 L70 10 L87 23 L100 13 L112 20 L112 42 Z"/><path class="sw-near" d="M0 42 L0 34 L28 29 L56 35 L84 28 L112 33 L112 42 Z"/></svg><span class="sw__k"><svg class="sw__ski"><use href="#i-narty"/></svg><svg class="sw__bike"><use href="#i-rower"/></svg></span></span>
+            <span class="chipx glass"><svg class="chipx__ic"><use href="#i-wyciag"/></svg><span class="chipx__t"><small data-i18n="ph_in">Jesteś w</small><b><span class="m-ski">Białka</span><span class="m-bike">Kasina</span></b></span><b class="chipx__temp num"><span class="m-ski">−3°</span><span class="m-bike">19°</span></b></span>
+            <span class="sos glass">SOS</span>
+          </div>
+          <div class="rsheet glass">
+            <div class="rsheet__l"><span class="rsheet__rec"><i></i><span data-i18n="ph_rec">Nagrywasz</span></span><span class="rsheet__speed"><b class="num" data-pspeed>54</b><small>km/h</small></span></div>
+            <div class="rsheet__s"><b class="num" data-pdown>1840</b><small data-i18n="st_l2">m w&nbsp;dół</small></div>
+            <div class="rsheet__s"><b class="num" data-pruns>9</b><small data-i18n="st_l1">zjazdów</small></div>
+          </div>
+          <div class="tabbar glass">
+            <span class="tb is-on"><svg><use href="#i-mapa"/></svg><small data-i18n="tab_map">Mapa</small></span>
+            <span class="tb"><svg><use href="#i-gora"/></svg><small data-i18n="tab_res">Ośrodki</small></span>
+            <span class="tb tb--gap"></span>
+            <span class="tb"><svg><use href="#i-ekipa"/></svg><small data-i18n="tab_crew">Ekipa</small></span>
+            <span class="tb"><svg><use href="#i-ja"/></svg><small data-i18n="tab_me">Ja</small></span>
+          </div>
+          <span class="startb"><i class="startb__ring"></i><i class="startb__dot"></i><b class="num" data-pstart>1:12</b></span>
+          <div class="curtain" data-curtain><svg viewBox="0 0 390 844" preserveAspectRatio="none"><rect class="cu-sky" width="390" height="844"/><path class="cu-far" d="M0 844 L0 470 L60 400 L120 450 L190 330 L260 420 L320 360 L390 430 L390 844 Z"/><path class="cu-mid" d="M0 844 L0 560 L90 500 L170 560 L260 480 L390 560 L390 844 Z"/><path class="cu-near" d="M0 844 L0 660 L120 620 L240 670 L390 610 L390 844 Z"/></svg></div>
+        </div>
+      </div>
     </div>
   </div>
   <svg class="heroband__ridge" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path class="ridge__far" d="M0 120 L0 70 Q 90 52 170 40 Q 230 30 290 48 Q 380 70 470 34 Q 540 6 610 30 Q 700 58 790 44 Q 880 30 960 52 Q 1050 72 1150 26 Q 1210 4 1280 28 Q 1360 52 1440 46 L1440 120 Z"/><path class="ridge__near" d="M0 120 L0 92 Q 120 70 240 82 Q 360 96 480 74 Q 600 52 720 70 Q 840 90 960 78 Q 1080 66 1200 84 Q 1320 100 1440 82 L1440 120 Z"/></svg>
@@ -480,7 +512,7 @@
   <span data-i18n="foot_by">Kaze to projekt BRAGO Brajan Goryl.</span>
   <nav><a href="/prywatnosc.html" data-i18n="foot_priv">Polityka prywatności</a><a href="mailto:kontakt@scootino.pl" data-i18n="foot_contact">Kontakt</a></nav>
 </footer>
-<script src="/js/i18n.js?v=2612132348" defer></script>
-<script src="/js/site.js?v=2612132348" defer></script>
+<script src="/js/i18n.js?v=2612140000" defer></script>
+<script src="/js/site.js?v=2612140000" defer></script>
 </body>
 </html>

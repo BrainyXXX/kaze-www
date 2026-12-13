@@ -677,43 +677,104 @@
   }
   renders.push(function () { $$('[data-split]').forEach(split); });
 
-  /* ---------- góra: talia zdjęć jak relacje ---------- */
+  /* ---------- góra: żywy ekran mapy z apki ---------- */
   var deckStart = function () {};
   (function () {
-    var deck = $('[data-deck]'); if (!deck) return;
-    var cards = $$('[data-card]', deck), bars = $$('.deck__bars i', deck), n = cards.length, cur = 0, started = false, hover = false, vis = true, DUR = 4200;
-    deck.style.setProperty('--deck-dur', DUR + 'ms');
-    function running() { return started && !hover && vis && !D.hidden && !RM; }
-    function sync() { deck.classList.toggle('is-paused', !running()); }
-    function front(c) {
-      var sp = $('[data-speed]', c); if (!sp) return;
-      var to = +sp.getAttribute('data-speed');
-      if (RM) { sp.textContent = to; return; }
-      var t0 = performance.now();
-      (function f(now) { var k = clamp((now - t0 - 300) / 900, 0, 1); sp.textContent = Math.round(to * ease(k)); if (k < 1) requestAnimationFrame(f); })(t0);
+    var ph = $('[data-phone]'); if (!ph) return;
+    var inn = $('.phone__in', ph), scr = $('[data-scr]', ph);
+    function fit() { inn.style.setProperty('--ps', (ph.clientWidth / 410).toFixed(4)); }
+    fit(); addEventListener('resize', fit);
+    var P = {}; $$('[data-mp]', scr).forEach(function (p) { P[p.getAttribute('data-mp')] = p; });
+    var L = {}; for (var k in P) L[k] = P[k].getTotalLength();
+    var who = {}; $$('[data-pa]', scr).forEach(function (e) { who[e.getAttribute('data-pa')] = e; });
+    var trackG = $('[data-mtrack]', scr), arrow = $('[data-marrow]', scr), pin = $('[data-mpin]', scr), curtain = $('[data-curtain]', scr);
+    var isl = $('[data-isl]', scr), islT = $('[data-islt]', scr), islS = $('[data-isls]', scr), islUse = $('[data-islic] use', scr);
+    var kLbl = $('[data-pkasia]', scr), elSpeed = $('[data-pspeed]', scr), elDown = $('[data-pdown]', scr), elRuns = $('[data-pruns]', scr);
+    var elIslSpeed = $('[data-islspeed]', scr), elIslTime = $('[data-isltime]', scr), elStart = $('[data-pstart]', scr);
+    function put(name, x, y) { who[name].style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)'; }
+    put('ola', 304, 604); put('ride', 300, 262);
+    // twoja trasa: odcinki w kolorach prędkości
+    var N = 180, segs = [], spd = [];
+    var dark = H.dataset.theme === 'dark', C = dark ? [[91, 116, 214], [148, 168, 255], [245, 150, 170]] : [[150, 172, 245], [35, 71, 216], [245, 150, 170]];
+    function col(v) { var q = Math.pow(clamp((v - 20) / 44, 0, 1), 1.3), a, b, f; if (q < 0.5) { a = C[0]; b = C[1]; f = q / 0.5; } else { a = C[1]; b = C[2]; f = (q - 0.5) / 0.5; } return 'rgb(' + [0, 1, 2].map(function (z) { return Math.round(lerp(a[z], b[z], f)); }).join(',') + ')'; }
+    var prev = P.you.getPointAtLength(0);
+    for (var n = 1; n <= N; n++) {
+      var pt = P.you.getPointAtLength(L.you * n / N), v = 22 + 44 * Math.pow(Math.sin(Math.PI * (n / N) * 3.1 + 0.5), 2);
+      spd.push(v);
+      var sg = svg('path', { class: 'm-tr', d: 'M' + prev.x.toFixed(1) + ' ' + prev.y.toFixed(1) + ' L' + pt.x.toFixed(1) + ' ' + pt.y.toFixed(1), stroke: col(v) }, trackG);
+      sg.style.display = 'none'; segs.push(sg); prev = pt;
     }
-    function layout() {
-      cards.forEach(function (c, i) { var k = (i - cur + n) % n; c.style.setProperty('--k', k); c.setAttribute('data-k', k); c.setAttribute('aria-hidden', k ? 'true' : 'false'); });
-      bars.forEach(function (b, i) { b.classList.toggle('is-done', i < cur || (RM && i === cur)); b.classList.remove('is-on'); });
-      if (started && !RM) { void deck.offsetWidth; bars[cur].classList.add('is-on'); }
-      sync(); front(cards[cur]);
+    var DUR = { you: 46000, kasia: 34000, marek: 30000, tomek: 40000 }, OFF = { you: 0.06, kasia: 0.36, marek: 0.22, tomek: 0.58 };
+    var clock = 0, last = 0, running = false, started = false, vis = true, shown = 0, lastF = 0, runs = 9, down = 1840, t0 = Date.now() - 4328000;
+    var bike = false, CYCLE = 24000, fired = {}, pingUntil = 0, replyAt = 0, lastLbl = 0, pos = {};
+    var EV = [[1500, 'n1', 'i-ekipa'], [6000, 'n2', 'i-gdzie'], [10500, 'n3', 'i-zbiorka'], [15000, 'swap'], [17200, 'hc4', 'e-hoshi'], [21000, 'swap'], [23800, 'reset']];
+    function note(key, icon) {
+      islT.textContent = t(key + '_t').replace(/ /g, ' '); islS.textContent = t(key + '_s').replace(/ /g, ' ');
+      islUse.setAttribute('href', '#' + icon); isl.classList.add('is-x');
+      setTimeout(function () { isl.classList.remove('is-x'); }, 2900);
     }
-    function next() {
-      var out = cards[cur]; out.classList.add('is-out');
-      cur = (cur + 1) % n; layout();
-      setTimeout(function () { out.classList.remove('is-out'); }, 680);
+    function swap() {
+      var to = !bike;
+      curtain.classList.remove('is-run', 'to-ski', 'to-bike'); void curtain.offsetWidth;
+      curtain.classList.add(to ? 'to-bike' : 'to-ski', 'is-run');
+      setTimeout(function () { bike = to; scr.setAttribute('data-mode', bike ? 'bike' : 'ski'); }, 640);
+      setTimeout(function () { curtain.classList.remove('is-run'); }, 1350);
     }
-    deck.addEventListener('animationend', function (e) { if (e.animationName === 'kz-bar') next(); });
-    $('[data-decknext]', deck).addEventListener('click', function (e) { e.stopPropagation(); next(); });
-    cards.forEach(function (c) { c.addEventListener('click', next); });
-    deck.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { hover = true; sync(); } });
-    deck.addEventListener('pointerleave', function () { hover = false; sync(); });
-    deck.addEventListener('focusin', function () { hover = true; sync(); });
-    deck.addEventListener('focusout', function () { hover = false; sync(); });
+    function fire(e) {
+      if (e[1] === 'swap') swap();
+      else if (e[1] === 'reset') { pin.classList.remove('is-on'); }
+      else {
+        note(e[1], e[2]);
+        if (e[1] === 'n2') { pingUntil = clock + 4200; replyAt = clock + 1400; who.kasia.classList.remove('is-ping'); void who.kasia.offsetWidth; who.kasia.classList.add('is-ping'); }
+        if (e[1] === 'n3') { pin.classList.remove('is-on'); void pin.offsetWidth; pin.classList.add('is-on'); }
+      }
+    }
+    function stats() {
+      var s = Math.floor((Date.now() - t0) / 1000), hm = Math.floor(s / 3600) + ':' + pad(Math.floor(s % 3600 / 60));
+      elIslTime.textContent = hm; elStart.textContent = hm;
+    }
+    function frame(now) {
+      var dt = last ? Math.min(64, now - last) : 16; last = now;
+      if (running) clock += dt;
+      var c = clock;
+      for (var k in DUR) {
+        var f = RM ? 0.45 : ((c / DUR[k]) + OFF[k]) % 1, p = P[k].getPointAtLength(L[k] * f); pos[k] = p; put(k, p.x, p.y);
+        if (k === 'you') {
+          if (f < lastF) { runs++; elRuns.textContent = runs; segs.forEach(function (s) { s.style.display = 'none'; }); shown = 0; }
+          lastF = f;
+          var idx = Math.min(N - 1, Math.floor(f * N));
+          while (shown <= idx) { segs[shown].style.display = ''; shown++; }
+          var v = spd[idx] * (bike ? 0.62 : 1);
+          down += v / 18 * dt / 1000 * (running ? 1 : 0);
+          var vs = String(Math.round(v)); if (elSpeed.textContent !== vs) { elSpeed.textContent = vs; elIslSpeed.textContent = vs; }
+          var ds = String(Math.round(down)); if (elDown.textContent !== ds) elDown.textContent = ds;
+        }
+      }
+      if (c < pingUntil) {
+        arrow.setAttribute('d', 'M' + pos.you.x.toFixed(1) + ' ' + pos.you.y.toFixed(1) + ' L' + pos.kasia.x.toFixed(1) + ' ' + pos.kasia.y.toFixed(1));
+        arrow.style.opacity = 1; arrow.style.strokeDashoffset = (-(now / 35) % 14);
+      } else arrow.style.opacity = 0;
+      if (now - lastLbl > 500) {
+        lastLbl = now;
+        if (c < pingUntil && c > replyAt) kLbl.textContent = t('map_kasia2');
+        else kLbl.textContent = t('map_kasia_d', { d: Math.max(10, Math.round(Math.hypot(pos.you.x - pos.kasia.x, pos.you.y - pos.kasia.y) * 2.2 / 10) * 10) });
+      }
+      if (running) {
+        var cyc = c % CYCLE, round = Math.floor(c / CYCLE);
+        EV.forEach(function (e, n) { var id = round + ':' + n; if (cyc >= e[0] && !fired[id]) { fired[id] = 1; fire(e); } });
+        requestAnimationFrame(frame);
+      }
+    }
+    function sync() {
+      var go = started && vis && !D.hidden && !RM;
+      if (go && !running) { running = true; last = 0; requestAnimationFrame(frame); }
+      if (!go) running = false;
+    }
+    frame(performance.now()); stats(); setInterval(stats, 1000);
+    watch(ph, function () { vis = true; sync(); }, function () { vis = false; sync(); }, 0.1);
     D.addEventListener('visibilitychange', sync);
-    watch(deck, function () { vis = true; sync(); }, function () { vis = false; sync(); }, 0.2);
-    layout();
-    deckStart = function () { if (started) return; started = true; layout(); };
+    deckStart = function () { started = true; sync(); };
+    renders.push(function () { lastLbl = 0; if (!running) frame(performance.now()); });
   })();
 
   /* ---------- intro: wiatr składa się w znak Kaze, logo leci do nagłówka ---------- */

@@ -1,6 +1,7 @@
 /* Kaze, kazeapp.pl: tłumaczenia. Polski tekst stoi w HTML (data-i18n); tu tylko EN, CZ, SK, DE i polskie teksty dynamiczne. */
 window.KAZE_T = {
   pl: {
+    n1_t: 'Marek zaczął nagrywać', n1_s: 'Białka Tatrzańska, wyciąg Kaniówka', n2_t: 'Kasia: gdzie jesteś?', n2_s: 'Stuknij, żeby wysłać jej swoją pozycję', n3_t: 'Zbiórka za 8 min', n3_s: 'Dolna stacja, 4 z 6 osób w drodze', n4_t: 'Ostatni zjazd', n4_s: 'Wyciągi zamykają o 16:00', hc4_t: 'Kto dziś prowadzi?', hc4_s: 'Kasia, 47 km/h na zjeździe',
     os_open: 'czynny', os_q: 'kolejka ok. {n} min', os_closed: 'zamknięty, wiatr', os_last: 'Ostatni wyciąg o {t}',
     rep1: 'Lód na trasie 3', rep2: 'Muldy na dole trasy 5', rep3: 'Mgła przy górnej stacji', rep4: 'Świeży śnieg na trasie 1',
     lift_g: 'Gondola', lift_c: 'Kanapa', lift_t: 'Orczyk',
@@ -16,6 +17,7 @@ window.KAZE_T = {
     launch: 'Premiera 18 stycznia 2027, za {d} dni. iPhone i Android.', launch1: 'Premiera jutro, 18 stycznia 2027. iPhone i Android.', launch0: 'Kaze już jest. iPhone i Android.'
   },
   en: {
+    phone_alt: 'The Kaze map screen: the crew on the slope, a run being recorded and notifications.', ride_q: 'Ride together?', ph_in: 'You’re in', ph_rec: 'Recording', tab_map: 'Map', tab_res: 'Resorts', tab_crew: 'Crew', tab_me: 'Me',
     hc0_t: 'Meet-up in 8 min', hc0_s: 'Lower station, 4 of 6 on the way', hc1_t: 'New best today', hc1_s: 'Run 3, Białka Tatrzańska', hc2_t: 'Day film is ready', hc2_s: '14 runs of the whole crew in 3D', hc3_t: 'Marek, 120 m ahead of you', hc3_s: '2 km to the end of the segment', hc4_t: 'Who’s leading today?', hc4_s: 'Kasia, 47 km/h on the descent', deck_label: 'Kaze in action', deck_next: 'Next photo',
     _title: 'Kaze: your whole crew on one map',
     skip: 'Skip to content', nav_label: 'Sections', nav_osrodki: 'Resorts', nav_ekipa: 'Crew', nav_film: 'Day film', nav_lato: 'Summer', nav_oboz: 'Camps', nav_faq: 'FAQ', top_cta: 'Sign up',
@@ -100,6 +102,7 @@ window.KAZE_T = {
     foot_by: 'Kaze is a BRAGO Brajan Goryl project.', foot_priv: 'Privacy policy', foot_contact: 'Contact'
   },
   cs: {
+    phone_alt: 'Obrazovka mapy v aplikaci Kaze: parta na svahu, nahrávání jízdy a upozornění.', ride_q: 'Pojedeme spolu?', ph_in: 'Jsi v', ph_rec: 'Nahráváš', tab_map: 'Mapa', tab_res: 'Střediska', tab_crew: 'Parta', tab_me: 'Já',
     hc0_t: 'Sraz za 8 min', hc0_s: 'Dolní stanice, 4 ze 6 na cestě', hc1_t: 'Nový rekord dne', hc1_s: '3. jízda, Białka Tatrzańska', hc2_t: 'Film dne je hotový', hc2_s: '14 jízd celé party ve 3D', hc3_t: 'Marek, 120 m před tebou', hc3_s: 'Do konce segmentu 2 km', hc4_t: 'Kdo dnes vede?', hc4_s: 'Kasia, 47 km/h ve sjezdu', deck_label: 'Kaze v akci', deck_next: 'Další fotka',
     _title: 'Kaze: celá parta na jedné mapě',
     skip: 'Přejít na obsah', nav_label: 'Sekce', nav_osrodki: 'Střediska', nav_ekipa: 'Parta', nav_film: 'Film dne', nav_lato: 'Léto', nav_oboz: 'Tábory', nav_faq: 'Otázky', top_cta: 'Zapsat se',
@@ -184,6 +187,7 @@ window.KAZE_T = {
     foot_by: 'Kaze je projekt BRAGO Brajan Goryl.', foot_priv: 'Ochrana soukromí', foot_contact: 'Kontakt'
   },
   sk: {
+    phone_alt: 'Obrazovka mapy v aplikácii Kaze: partia na svahu, nahrávanie jazdy a upozornenia.', ride_q: 'Pôjdeme spolu?', ph_in: 'Si v', ph_rec: 'Nahrávaš', tab_map: 'Mapa', tab_res: 'Strediská', tab_crew: 'Partia', tab_me: 'Ja',
     hc0_t: 'Zraz o 8 min', hc0_s: 'Dolná stanica, 4 zo 6 na ceste', hc1_t: 'Nový rekord dňa', hc1_s: '3. jazda, Białka Tatrzańska', hc2_t: 'Film dňa je hotový', hc2_s: '14 jázd celej partie v 3D', hc3_t: 'Marek, 120 m pred tebou', hc3_s: 'Do konca segmentu 2 km', hc4_t: 'Kto dnes vedie?', hc4_s: 'Kasia, 47 km/h v zjazde', deck_label: 'Kaze v akcii', deck_next: 'Ďalšia fotka',
     _title: 'Kaze: celá partia na jednej mape',
     skip: 'Prejsť na obsah', nav_label: 'Sekcie', nav_osrodki: 'Strediská', nav_ekipa: 'Partia', nav_film: 'Film dňa', nav_lato: 'Leto', nav_oboz: 'Tábory', nav_faq: 'Otázky', top_cta: 'Zapísať sa',
@@ -268,6 +272,7 @@ window.KAZE_T = {
     foot_by: 'Kaze je projekt BRAGO Brajan Goryl.', foot_priv: 'Ochrana súkromia', foot_contact: 'Kontakt'
   },
   de: {
+    phone_alt: 'Der Kartenbildschirm von Kaze: die Crew auf der Piste, eine laufende Aufnahme und Benachrichtigungen.', ride_q: 'Zusammen fahren?', ph_in: 'Du bist in', ph_rec: 'Aufnahme', tab_map: 'Karte', tab_res: 'Skigebiete', tab_crew: 'Crew', tab_me: 'Ich',
     hc0_t: 'Treffen in 8 Min.', hc0_s: 'Talstation, 4 von 6 unterwegs', hc1_t: 'Neuer Tagesrekord', hc1_s: '3. Abfahrt, Białka Tatrzańska', hc2_t: 'Der Tagesfilm ist fertig', hc2_s: '14 Abfahrten der ganzen Crew in 3D', hc3_t: 'Marek, 120 m vor dir', hc3_s: 'Noch 2 km bis zum Segmentende', hc4_t: 'Wer führt heute?', hc4_s: 'Kasia, 47 km/h in der Abfahrt', deck_label: 'Kaze in Aktion', deck_next: 'Nächstes Foto',
     _title: 'Kaze: deine ganze Crew auf einer Karte',
     skip: 'Zum Inhalt', nav_label: 'Bereiche', nav_osrodki: 'Skigebiete', nav_ekipa: 'Crew', nav_film: 'Tagesfilm', nav_lato: 'Sommer', nav_oboz: 'Skilager', nav_faq: 'Fragen', top_cta: 'Eintragen',
