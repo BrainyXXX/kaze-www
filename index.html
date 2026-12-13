@@ -2,7 +2,7 @@
 <html lang="pl" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kaze: cała ekipa na jednej mapie</title>
 <meta name="description" content="Kaze nagrywa twoje zjazdy i pokazuje, gdzie jest reszta ekipy. Narty zimą, bike park latem. Premiera 18 stycznia 2027.">
 <meta name="theme-color" content="#2347d8">
@@ -15,24 +15,73 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/ArchivoExpanded.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/Archivo.woff2" as="font" type="font/woff2" crossorigin>
-<script>try{if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<link rel="preload" href="/img/kaze-ekipa.webp" as="image" type="image/webp">
+<script>document.documentElement.classList.add('js');try{if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
 <link rel="stylesheet" href="/css/tokens.css">
 <link rel="stylesheet" href="/css/kz.css">
 <link rel="stylesheet" href="/css/site.css">
 </head>
 <body>
-<header class="wrap top">
-  <a href="/" aria-label="Kaze, strona główna"><img class="top__logo top__logo--light" src="/img/kaze-napis.svg" alt="Kaze" width="92" height="26"><img class="top__logo top__logo--dark" src="/img/kaze-napis-bialy.svg" alt="" width="92" height="26"></a>
-  <div class="langs" role="group" aria-label="Język">
-    <button type="button" data-lang="pl" aria-pressed="true">PL</button><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="cs" aria-pressed="false">CZ</button><button type="button" data-lang="sk" aria-pressed="false">SK</button><button type="button" data-lang="de" aria-pressed="false">DE</button>
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-alarm" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.25"><path d="M12 3.5 L21 19.5 H3 Z"/><path d="M12 9.5 V14"/></g><circle cx="12" cy="16.8" r="1.4" fill="currentColor"/></symbol>
+    <symbol id="i-ekipa" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="5.5" cy="16.5" r="3"/><circle cx="12" cy="7" r="3"/><circle cx="18.5" cy="16.5" r="3"/></g></symbol>
+    <symbol id="i-gdzie" viewBox="0 0 24 24"><path d="M4.5 19.5 L13.2 10.8 M7.8 9.8 H14.2 V16.2" fill="none" stroke="currentColor" stroke-width="2.25"/><circle cx="18.2" cy="5.8" r="2.8" fill="currentColor"/></symbol>
+    <symbol id="i-klipy" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2.25"/><path d="M10 9 L15 12 L10 15 Z" fill="currentColor"/></symbol>
+    <symbol id="i-ostatni" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.25"><circle cx="12" cy="12" r="8.5"/><path d="M12 7 V12 L15.5 14"/></g></symbol>
+    <symbol id="i-pieczatka" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.25"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M7.5 15.5 C 10 15.5, 10 9, 13 9"/></g><circle cx="15.6" cy="9" r="2.2" fill="currentColor"/></symbol>
+    <symbol id="i-duch" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2.25" stroke-dasharray="3.1 2.4"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/></symbol>
+    <symbol id="i-wyciag" viewBox="0 0 24 24"><path d="M2.5 9.5 L21.5 4.5 M12 7.2 V13 M8.5 13 V18.5 H16" fill="none" stroke="currentColor" stroke-width="2.25"/></symbol>
+    <symbol id="i-zbiorka" viewBox="0 0 24 24"><path d="M12 2.5 V8 M12 16 V21.5 M5 5.5 L8.9 9.2 M5 18.5 L8.9 14.8 M19 5.5 L15.1 9.2 M19 18.5 L15.1 14.8" fill="none" stroke="currentColor" stroke-width="2.25"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/></symbol>
+    <symbol id="i-kalendarz" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.25"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10 H20 M8.5 3 V7.5 M15.5 3 V7.5"/></g><circle cx="12" cy="15" r="1.6" fill="currentColor"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.25"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><path d="M14 14 H16.5 V16.5 M20 14 V20 H14 V17.5"/></g></symbol>
+    <symbol id="i-ludzie" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="9" cy="8" r="3"/><circle cx="16.5" cy="8.5" r="2.4"/></g><path d="M3.5 19.5 C3.5 15.5 6 13.5 9 13.5 S14.5 15.5 14.5 19.5 M16 13.6 C18.6 13.6 20.5 15.4 20.5 19" fill="none" stroke="currentColor" stroke-width="2.25"/></symbol>
+    <symbol id="i-flaga" viewBox="0 0 24 24"><path d="M6 21 V3.5 M6 4.5 H18 L15 8.5 L18 12.5 H6" fill="none" stroke="currentColor" stroke-width="2.25"/></symbol>
+    <symbol id="i-wyzwanie" viewBox="0 0 24 24"><path d="M12 3.5 L14.4 9 L20.5 9.6 L15.9 13.6 L17.3 19.5 L12 16.4 L6.7 19.5 L8.1 13.6 L3.5 9.6 L9.6 9 Z" fill="none" stroke="currentColor" stroke-width="2.25"/></symbol>
+    <symbol id="i-lawina" viewBox="0 0 24 24"><path d="M3 20 L12 4.5 L21 20 Z M8.5 16 L12 13 L15.5 16" fill="none" stroke="currentColor" stroke-width="2.25"/></symbol>
+    <symbol id="i-czat" viewBox="0 0 24 24"><path d="M4 5 H20 V16 H11 L6.5 20 V16 H4 Z" fill="none" stroke="currentColor" stroke-width="2.25"/><g fill="currentColor"><circle cx="9" cy="10.5" r="1.2"/><circle cx="15" cy="10.5" r="1.2"/></g></symbol>
+    <symbol id="i-narty" viewBox="0 0 24 24"><path d="M4 19 L19 5 M7 20 L20 8" fill="none" stroke="currentColor" stroke-width="2.25"/><circle cx="15" cy="4.5" r="1.6" fill="currentColor"/></symbol>
+    <symbol id="i-rower" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.25"><circle cx="6" cy="16" r="4"/><circle cx="18" cy="16" r="4"/><path d="M6 16 L10 8 H15 L18 16 M10 8 L13 16 H6 M14 5 H16"/></g></symbol>
+    <symbol id="i-bateria" viewBox="0 0 24 24"><path d="M3.5 7.5 H18.5 V16.5 H3.5 Z M21 10.5 V13.5" fill="none" stroke="currentColor" stroke-width="2.25"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14 L14 10 M8.5 11.5 L6 14 A3.2 3.2 0 0 0 10.5 18.5 L13 16 M15.5 12.5 L18 10 A3.2 3.2 0 0 0 13.5 5.5 L11 8" fill="none" stroke="currentColor" stroke-width="2.25"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5 L19.5 12 L7 19.5 Z" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M6.5 4.5 H10.5 V19.5 H6.5 Z M13.5 4.5 H17.5 V19.5 H13.5 Z" fill="currentColor"/></symbol>
+    <symbol id="i-kamera" viewBox="0 0 24 24"><path d="M3.5 7 H15.5 V17 H3.5 Z M15.5 10.5 L20.5 7.5 V16.5 L15.5 13.5" fill="none" stroke="currentColor" stroke-width="2.25"/></symbol>
+    <symbol id="e-hoshi" viewBox="0 0 24 24"><path d="M12 2.5 L14.2 9.8 L21.5 12 L14.2 14.2 L12 21.5 L9.8 14.2 L2.5 12 L9.8 9.8 Z" fill="currentColor"/></symbol>
+    <symbol id="e-yama" viewBox="0 0 24 24"><path d="M2.5 19 L10 6 L14 12.5 L16.5 9 L21.5 19 Z" fill="currentColor"/></symbol>
+    <symbol id="e-tsuki" viewBox="0 0 24 24"><path d="M15.5 3.6 A8.6 8.6 0 1 0 20.4 15.5 A7 7 0 0 1 15.5 3.6 Z" fill="currentColor"/></symbol>
+    <symbol id="e-mitsu" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="12" cy="6.6" r="3.4"/><circle cx="6.6" cy="16" r="3.4"/><circle cx="17.4" cy="16" r="3.4"/></g></symbol>
+    <symbol id="e-hishi" viewBox="0 0 24 24"><path d="M12 2.8 L21.2 12 L12 21.2 L2.8 12 Z" fill="none" stroke="currentColor" stroke-width="2.25"/><circle cx="12" cy="12" r="3" fill="currentColor"/></symbol>
+    <symbol id="e-nami" viewBox="0 0 24 24"><path d="M3 10 C6 6 9 6 12 10 S18 14 21 10 M3 16 C6 12 9 12 12 16 S18 20 21 16" fill="none" stroke="currentColor" stroke-width="2.25"/></symbol>
+    <symbol id="e-matsu" viewBox="0 0 24 24"><path d="M12 2.5 L17.5 10 H6.5 Z M12 7.5 L19.5 16.5 H4.5 Z M10.8 16 H13.2 V21.5 H10.8 Z" fill="currentColor"/></symbol>
+    <symbol id="e-en" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2.25" stroke-dasharray="44 6.3"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/></symbol>
+    <symbol id="e-yuki" viewBox="0 0 24 24"><path d="M12 3 V21 M4.2 7.5 L19.8 16.5 M19.8 7.5 L4.2 16.5" fill="none" stroke="currentColor" stroke-width="2.25"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/></symbol>
+    <symbol id="e-hi" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.4" fill="currentColor"/><path d="M12 2.5 V5.2 M12 18.8 V21.5 M2.5 12 H5.2 M18.8 12 H21.5 M5.3 5.3 L7.2 7.2 M16.8 16.8 L18.7 18.7 M18.7 5.3 L16.8 7.2 M7.2 16.8 L5.3 18.7" stroke="currentColor" stroke-width="2.25"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#tresc" data-i18n="skip">Przejdź do treści</a>
+
+<header class="top" data-top>
+  <div class="wrap top__in">
+    <a class="top__home" href="/" aria-label="Kaze, strona główna"><img class="top__logo top__logo--light" src="/img/kaze-napis.svg" alt="Kaze" width="92" height="26"><img class="top__logo top__logo--dark" src="/img/kaze-napis-bialy.svg" alt="" width="92" height="26"></a>
+    <span class="clock" data-clock aria-hidden="true"><i></i><b>07:30</b></span>
+    <nav class="top__nav" aria-label="Sekcje" data-i18n-aria="nav_label">
+      <a href="#osrodki" data-i18n="nav_osrodki">Ośrodki</a><a href="#ekipa" data-i18n="nav_ekipa">Ekipa</a><a href="#film" data-i18n="nav_film">Film dnia</a><a href="#lato" data-i18n="nav_lato">Lato</a><a href="#oboz" data-i18n="nav_oboz">Obozy</a><a href="#pytania" data-i18n="nav_faq">Pytania</a>
+    </nav>
+    <div class="langs" role="group" aria-label="Język">
+      <button type="button" data-lang="pl" aria-pressed="true">PL</button><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="cs" aria-pressed="false">CZ</button><button type="button" data-lang="sk" aria-pressed="false">SK</button><button type="button" data-lang="de" aria-pressed="false">DE</button>
+    </div>
+    <a class="kz-btn kz-btn--primary kz-btn--small top__cta" href="#zapis" data-i18n="top_cta">Zapisz się</a>
   </div>
 </header>
 
-<main>
+<main id="tresc">
+<!-- HERO -->
 <section class="wrap hero">
-  <div>
+  <div class="hero__text">
     <h1 data-i18n="hero_h1">Cała ekipa na jednej mapie.</h1>
-    <p class="hero__lead" data-i18n="hero_lead">Kaze nagrywa twoje zjazdy i&nbsp;pokazuje, gdzie jest reszta ekipy.</p>
+    <p class="hero__lead" data-i18n="hero_lead">Kaze nagrywa twoje zjazdy i&nbsp;pokazuje, gdzie jest reszta ekipy. Zimą na stoku, latem w&nbsp;bike parku.</p>
     <form class="join" data-join novalidate>
       <div class="join__row">
         <label class="sr" for="mail1" data-i18n="join_label">Twój e-mail</label>
@@ -46,7 +95,317 @@
     <p class="seats"><span class="seats__dot" aria-hidden="true"></span><span data-i18n="seats">Wolne miejsca z&nbsp;Premium za darmo: <b class="num" data-left>500</b> z&nbsp;500.</span></p>
     <p class="launch" data-launch>Premiera 18&nbsp;stycznia 2027. iPhone i&nbsp;Android.</p>
   </div>
+  <figure class="hero__shot">
+    <img src="/img/kaze-ekipa.webp" width="941" height="1058" alt="Telefon z&nbsp;Kaze w&nbsp;dłoni w&nbsp;rękawicy. Na mapie trzy osoby z&nbsp;ekipy jadą do różowego punktu zbiórki." data-i18n-alt="hero_img_alt" fetchpriority="high">
+    <span class="hero__pulse" aria-hidden="true"></span>
+    <div class="notes" aria-hidden="true" data-notes>
+      <div class="note"><span class="note__ic"><svg><use href="#i-ekipa"/></svg></span><span><b data-i18n="n1_t">Marek zaczął nagrywać</b><small data-i18n="n1_s">Białka Tatrzańska, wyciąg Kaniówka</small></span></div>
+      <div class="note"><span class="note__ic"><svg><use href="#i-gdzie"/></svg></span><span><b data-i18n="n2_t">Kasia: gdzie jesteś?</b><small data-i18n="n2_s">Stuknij, żeby wysłać jej swoją pozycję</small></span></div>
+      <div class="note"><span class="note__ic note__ic--pink"><svg><use href="#i-zbiorka"/></svg></span><span><b data-i18n="n3_t">Zbiórka za 8&nbsp;min</b><small data-i18n="n3_s">Dolna stacja, 4&nbsp;z&nbsp;6 osób w&nbsp;drodze</small></span></div>
+      <div class="note"><span class="note__ic"><svg><use href="#i-ostatni"/></svg></span><span><b data-i18n="n4_t">Ostatni zjazd</b><small data-i18n="n4_s">Wyciągi zamykają o&nbsp;16:00</small></span></div>
+    </div>
+  </figure>
+</section>
 
+<div class="day" data-day>
+<div class="dayline" aria-hidden="true" data-dayline><svg><path class="dayline__base"/><path class="dayline__ink"/></svg><i class="dayline__dot"></i></div>
+
+<!-- OŚRODKI 07:30 -->
+<section class="wrap sec sec--osrodki" id="osrodki" data-time="07:30">
+  <div class="sec__head">
+    <h2 data-i18n="os_h">Gdzie dziś jechać?</h2>
+    <p data-i18n="os_p">Zanim wyjdziesz z&nbsp;domu, Kaze pokazuje najbliższe ośrodki: temperaturę na dole i&nbsp;na szczycie, wiatr, kolejki do wyciągów i&nbsp;to, ile osób z&nbsp;Kaze już tam jeździ. Warunki na trasach zgłaszają ludzie, którzy właśnie na nich są.</p>
+  </div>
+  <div class="resorts" data-resorts>
+    <div class="resorts__list">
+      <p class="resorts__cap" id="os-cap" data-i18n="os_near">Najbliżej ciebie</p>
+      <div role="tablist" aria-labelledby="os-cap" data-rtabs>
+        <button role="tab" type="button" aria-selected="true" data-r="0"><span class="rt__name">Białka Tatrzańska<small data-i18n="c_pl">Polska</small></span><span class="rt__temp num">−3°</span><span class="rt__meta"><span class="rt__kaze"><svg><use href="#i-ludzie"/></svg><span class="num">23</span></span></span></button>
+        <button role="tab" type="button" aria-selected="false" tabindex="-1" data-r="1"><span class="rt__name">Szczyrk<small data-i18n="c_pl">Polska</small></span><span class="rt__temp num">−1°</span><span class="rt__meta"><span class="rt__kaze"><svg><use href="#i-ludzie"/></svg><span class="num">41</span></span></span></button>
+        <button role="tab" type="button" aria-selected="false" tabindex="-1" data-r="2"><span class="rt__name">Jasná<small data-i18n="c_sk">Słowacja</small></span><span class="rt__temp num">−5°</span><span class="rt__meta"><span class="rt__kaze"><svg><use href="#i-ludzie"/></svg><span class="num">12</span></span></span></button>
+        <button role="tab" type="button" aria-selected="false" tabindex="-1" data-r="3"><span class="rt__name">Špindlerův Mlýn<small data-i18n="c_cz">Czechy</small></span><span class="rt__temp num">−2°</span><span class="rt__meta"><span class="rt__kaze"><svg><use href="#i-ludzie"/></svg><span class="num">8</span></span></span></button>
+      </div>
+    </div>
+    <div class="resort" role="tabpanel" data-rpanel aria-live="polite">
+      <div class="resort__top">
+        <h3 data-rname>Białka Tatrzańska</h3>
+        <span class="resort__last"><svg><use href="#i-ostatni"/></svg><span data-rlast>Ostatni wyciąg o&nbsp;16:00</span></span>
+      </div>
+      <div class="wx">
+        <div class="wx__cell"><span class="wx__lbl" data-i18n="os_down">Na dole</span><span class="wx__val num" data-rdown>−3°</span></div>
+        <div class="wx__cell"><span class="wx__lbl" data-i18n="os_up">Na szczycie</span><span class="wx__val num" data-rup>−8°</span></div>
+        <div class="wx__cell"><span class="wx__lbl" data-i18n="os_wind">Wiatr</span><span class="wx__val num" data-rwind>14<small>km/h</small></span></div>
+        <div class="wx__cell"><span class="wx__lbl" data-i18n="os_best">Najlepiej</span><span class="wx__val wx__val--sm num" data-rbest>9:00–11:00</span></div>
+      </div>
+      <ul class="lifts" data-rlifts>
+        <li><span class="lift__dot lift__dot--ok"></span><span class="lift__name">Kaniówka</span><span class="lift__st" data-i18n="os_open">czynny</span></li>
+        <li><span class="lift__dot lift__dot--q"></span><span class="lift__name">Kotelnica</span><span class="lift__st">kolejka ok. 5&nbsp;min</span></li>
+        <li><span class="lift__dot lift__dot--ok"></span><span class="lift__name">Bania</span><span class="lift__st" data-i18n="os_open">czynny</span></li>
+      </ul>
+      <div class="report">
+        <span class="report__ic"><svg><use href="#i-alarm"/></svg></span>
+        <div class="report__txt"><span class="report__tag" data-i18n="os_report">Zgłoszenie sprzed 20&nbsp;min</span><b data-rrep>Lód na trasie 3</b></div>
+        <div class="report__act">
+          <button type="button" class="vote" data-vote="y" aria-pressed="false"><span data-i18n="os_yes">Potwierdzam</span> <b class="num" data-ry>12</b></button>
+          <button type="button" class="vote" data-vote="n" aria-pressed="false"><span data-i18n="os_no">Już nie ma</span> <b class="num" data-rn>2</b></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NAGRYWANIE 08:40 -->
+<section class="wrap sec sec--rec" id="nagrywanie" data-time="08:40">
+  <figure class="photo photo--rec"><img src="/img/kaze-narty.webp" width="941" height="1044" loading="lazy" alt="Narciarka w&nbsp;niebieskiej kurtce w&nbsp;skręcie na ubitym stoku, za nią ośnieżone świerki." data-i18n-alt="rec_img_alt"></figure>
+  <div class="sec__body">
+    <h2 data-i18n="rec_h">Ty jedziesz. Kaze liczy.</h2>
+    <p data-i18n="rec_p">Nagrywanie rusza samo, gdy wjeżdżasz do ośrodka, i&nbsp;nie urywa się przy zablokowanym telefonie. Kaze odróżnia wyciąg od zjazdu, liczy każdy zjazd i&nbsp;rysuje trasę w&nbsp;kolorach prędkości.</p>
+    <div class="daycard" data-daycard>
+      <div class="daycard__top"><b data-i18n="rec_title">Dziś w&nbsp;Białce</b><span class="rec"><i></i><span data-i18n="rec_live">nagrywam</span></span></div>
+      <div class="stats">
+        <div><span class="stats__num num" data-count="14">14</span><span class="stats__lbl" data-i18n="st_l1">zjazdów</span></div>
+        <div><span class="stats__num num" data-count="3120">3120</span><span class="stats__lbl" data-i18n="st_l2">m w&nbsp;dół</span></div>
+        <div><span class="stats__num num" data-count="68">68</span><span class="stats__lbl" data-i18n="st_l3">km/h max</span></div>
+        <div><span class="stats__num num" data-count="29">29</span><span class="stats__lbl" data-i18n="rec_km">km zjazdów</span></div>
+      </div>
+      <div class="profile" data-profile tabindex="0" role="img" aria-label="Wykres wysokości z&nbsp;całego dnia: na przemian wyciągi i&nbsp;zjazdy." data-i18n-aria="rec_chart">
+        <svg viewBox="0 0 600 180" preserveAspectRatio="none"><g data-pf-lifts></g><g data-pf-runs></g><line class="profile__cur" x1="0" x2="0" y1="0" y2="180" data-pf-cur/></svg>
+        <span class="profile__tip" data-pf-tip hidden></span>
+      </div>
+      <div class="legend"><span><i class="legend__run"></i><span data-i18n="rec_lg_run">zjazd, im szybciej, tym bardziej różowy</span></span><span><i class="legend__lift"></i><span data-i18n="rec_lg_lift">wyciąg</span></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- EKIPA 10:15 -->
+<section class="wrap sec sec--crew" id="ekipa" data-time="10:15">
+  <div class="sec__body">
+    <h2 data-i18n="s2_h">Wiesz, gdzie jest Kasia.</h2>
+    <p data-i18n="s2_p">Każdy z&nbsp;ekipy ma na mapie ośrodka swój znak i&nbsp;kolor. Widać, kto zjeżdża, kto siedzi na wyciągu i&nbsp;komu pada bateria. Stuknij „Gdzie jesteś?”, a&nbsp;kumpel dostaje sygnał, ty strzałkę do niego.</p>
+    <div class="kz-setting ghostset">
+      <div class="kz-setting__text"><div class="kz-setting__title" id="ghost-t" data-i18n="ghost_t">Tryb ducha</div><div class="kz-setting__sub" data-i18n="ghost_s">Znikasz z&nbsp;mapy ekipy jednym stuknięciem</div></div>
+      <button class="kz-switch" type="button" role="switch" aria-checked="false" aria-labelledby="ghost-t" data-ghost></button>
+    </div>
+  </div>
+  <div class="stage stage--map">
+    <div class="pistemap" data-crewmap>
+      <svg viewBox="0 0 600 450" aria-hidden="true">
+        <path class="pm-contour" d="M-10 70 C 90 40, 200 100, 320 70 S 520 30, 610 60"/>
+        <path class="pm-contour" d="M-10 170 C 100 140, 210 200, 330 165 S 520 130, 610 160"/>
+        <path class="pm-contour" d="M-10 270 C 90 245, 220 300, 340 265 S 520 235, 610 265"/>
+        <path class="pm-contour" d="M-10 370 C 110 345, 230 395, 350 365 S 520 340, 610 370"/>
+        <path class="pm-piste pm-piste--blue" d="M120 40 C 160 120, 90 190, 150 260 S 220 370, 190 440" data-path="you"/>
+        <path class="pm-piste pm-piste--red" d="M300 30 C 270 110, 350 170, 300 240 S 250 360, 320 440" data-path="kasia"/>
+        <path class="pm-piste pm-piste--black" d="M470 50 C 530 130, 440 200, 500 270 S 560 360, 520 440"/>
+        <path class="pm-piste pm-piste--blue" d="M300 240 C 360 262, 420 252, 500 270"/>
+        <path class="pm-lift" d="M190 440 L 130 46"/><path class="pm-tower" d="M190 440 L 130 46"/>
+        <path class="pm-lift" d="M340 440 L 440 40" data-path="marek"/><path class="pm-tower" d="M340 440 L 440 40"/>
+        <path class="pm-arrow" d="M0 0" data-arrow/>
+      </svg>
+      <span class="who who--kasia" data-who="kasia" style="left:52%;top:46%"><span class="av av--yamabuki"><svg><use href="#e-hoshi"/></svg></span><span class="who__lbl" data-i18n="map_kasia">Kasia, 400&nbsp;m</span></span>
+      <span class="who who--marek" data-who="marek" style="left:63%;top:50%"><span class="av av--asagi"><svg><use href="#e-yama"/></svg></span><span class="who__lbl" data-i18n="map_marek">Marek, na wyciągu</span></span>
+      <span class="who who--ola" data-who="ola" style="left:82%;top:62%"><span class="av av--fuji"><svg><use href="#e-tsuki"/></svg></span><span class="who__lbl">Ola <b class="low">18%</b></span></span>
+      <span class="who who--you" data-who="you" style="left:24%;top:55%"><span class="av av--you"></span><span class="who__lbl" data-i18n="map_you">Ty</span></span>
+    </div>
+    <button class="kz-btn kz-btn--secondary crewmap__ping" type="button" data-ping><svg width="20" height="20" aria-hidden="true"><use href="#i-gdzie"/></svg><span data-i18n="s2_ping">Gdzie jesteś?</span></button>
+  </div>
+</section>
+
+<!-- ZBIÓRKA 12:30 -->
+<section class="wrap sec sec--meet" id="zbiorka" data-time="12:30">
+  <div class="stage stage--map stage--meet">
+    <div class="meetmap" data-meetmap>
+      <svg viewBox="0 0 600 450" aria-hidden="true">
+        <path class="pm-contour" d="M-10 90 C 110 60, 220 120, 340 85 S 520 50, 610 80"/>
+        <path class="pm-contour" d="M-10 200 C 100 170, 230 230, 350 195 S 520 160, 610 190"/>
+        <path class="pm-contour" d="M-10 310 C 120 280, 240 340, 360 305 S 520 270, 610 300"/>
+        <path class="pm-piste pm-piste--blue" d="M80 30 C 140 120, 70 220, 160 300 S 260 400, 240 450"/>
+        <path class="pm-piste pm-piste--red" d="M420 20 C 380 120, 470 200, 420 290 S 330 400, 370 450"/>
+        <path class="pm-lift" d="M250 440 L 330 40"/><path class="pm-tower" d="M250 440 L 330 40"/>
+        <g data-meet-lines></g>
+      </svg>
+      <span class="hold" data-hold aria-hidden="true"></span>
+      <span class="mpoint" data-mpoint aria-hidden="true" hidden><i></i><span data-i18n="meet_pin">Zbiórka</span></span>
+      <span class="who who--sm" data-m="you" style="left:20%;top:30%"><span class="av av--you"></span></span>
+      <span class="who who--sm" data-m="kasia" style="left:72%;top:22%"><span class="av av--yamabuki"><svg><use href="#e-hoshi"/></svg></span><span class="eta num"></span></span>
+      <span class="who who--sm" data-m="marek" style="left:52%;top:70%"><span class="av av--asagi"><svg><use href="#e-yama"/></svg></span><span class="eta num"></span></span>
+      <span class="who who--sm" data-m="ola" style="left:84%;top:58%"><span class="av av--fuji"><svg><use href="#e-tsuki"/></svg></span><span class="eta num"></span></span>
+      <p class="meethint" data-meethint aria-hidden="true"><span data-i18n="meet_hint">Przytrzymaj mapę, żeby ustawić zbiórkę</span></p>
+    </div>
+    <div class="kz-meetup" data-meetcard>
+      <span class="kz-meetup__point" aria-hidden="true"><i></i></span>
+      <div class="kz-meetup__text" aria-live="polite"><div class="kz-meetup__title" data-meet-t data-i18n="meet_none_t">Jeszcze bez zbiórki</div><div class="kz-meetup__sub" data-meet-s data-i18n="meet_none_s">Przytrzymaj palec w&nbsp;dowolnym miejscu mapy</div></div>
+      <button class="kz-btn kz-btn--primary kz-btn--small" type="button" data-meetbtn data-i18n="meet_set">Ustaw tutaj</button>
+    </div>
+  </div>
+  <div class="sec__body">
+    <h2 data-i18n="s3_h">Zbiórka bez dzwonienia.</h2>
+    <p data-i18n="s3_p">Przytrzymaj palec na mapie, a&nbsp;ekipa dostaje punkt zbiórki i&nbsp;czas dojazdu każdej osoby. Przed zamknięciem wyciągów Kaze sam przypomina o&nbsp;ostatnim zjeździe.</p>
+    <div class="kz-alert lastrun" role="note" data-lastrun>
+      <svg width="22" height="22" aria-hidden="true"><use href="#i-ostatni"/></svg>
+      <div><div class="kz-alert__tag" data-i18n="a1_tag">Ostatni zjazd</div><div class="kz-alert__title" data-i18n="a1_t">Wyciągi zamykają o&nbsp;16:00</div><div class="kz-alert__sub" data-i18n="a1_s">Zbiórka na dole za 20&nbsp;min, przy kasach.</div><div class="kz-alert__actions"><button class="kz-btn kz-btn--primary kz-btn--small" type="button" data-i18n="a1_b1">Prowadź</button><button class="kz-btn kz-btn--quiet kz-btn--small" type="button" data-i18n="a1_b2">Później</button></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FILM 15:40 -->
+<section class="dusk" id="film" data-time="15:40">
+  <div class="wrap sec sec--film">
+    <div class="sec__head sec__head--wide">
+      <h2 data-i18n="film_h">Cały dzień. Jeden film.</h2>
+      <p data-i18n="film_p">Po ostatnim zjeździe Kaze składa film z&nbsp;przejazdów całej ekipy: mapa ośrodka w&nbsp;3D, każdy w&nbsp;swoim kolorze i&nbsp;z&nbsp;prędkością nad głową. Gotowy do wrzucenia na Insta i&nbsp;TikToka.</p>
+    </div>
+    <figure class="photo photo--film"><img src="/img/kaze-deska.webp" width="941" height="1066" loading="lazy" alt="Snowboardzista w&nbsp;skoku, za nim zachód słońca nad pasmem gór." data-i18n-alt="film_img_alt"></figure>
+    <div class="film" data-film>
+      <div class="film__view" data-fview>
+        <div class="film__plane" data-fplane><svg viewBox="0 0 600 420" aria-hidden="true" data-fsvg></svg></div>
+        <div class="film__hud" data-fhud aria-hidden="true"></div>
+        <span class="film__logo" aria-hidden="true"><img src="/img/kaze-napis-bialy.svg" alt="" width="64" height="18"></span>
+        <span class="film__clock num" data-fclock aria-hidden="true">09:00</span>
+      </div>
+      <div class="film__ctl">
+        <button class="film__play" type="button" aria-pressed="false" data-fplay><svg aria-hidden="true"><use href="#i-play"/></svg><span class="sr" data-i18n="film_play">Odtwórz film</span></button>
+        <input type="range" min="0" max="1000" value="0" step="1" data-fscrub aria-label="Czas w&nbsp;filmie" data-i18n-aria="film_scrub">
+        <span class="film__names" aria-hidden="true"><i class="c-you"></i><i class="c-kasia"></i><i class="c-marek"></i><i class="c-ola"></i></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PIECZĄTKA 17:05 -->
+<section class="wrap sec sec--stamp" id="pieczatka" data-time="17:05">
+  <div class="sec__head">
+    <h2 data-i18n="s4_h">Każdy dzień kończy się pieczątką.</h2>
+    <p data-i18n="s4_p">Zjazdy, metry w&nbsp;dół i&nbsp;prędkość max trafiają na pieczątkę dnia. Z&nbsp;każdego ośrodka zbierasz stempel do paszportu, a&nbsp;relację na Insta masz od razu w&nbsp;kilku wersjach.</p>
+  </div>
+  <div class="stamprow">
+    <article class="kz-stamp" data-stamp>
+      <div class="kz-stamp__seal" aria-hidden="true"><span class="seal__kanji">風</span>BT<small>13.12</small></div>
+      <div><div class="kz-stamp__over" data-i18n="st_over">Pieczątka dnia</div><div class="kz-stamp__place">Białka<br>Tatrzańska</div></div>
+      <svg class="kz-stamp__map" viewBox="0 0 232 110" aria-hidden="true"><path d="M14 92 C 40 92, 34 48, 70 50 S 96 20, 128 24 S 150 70, 176 64 S 200 28, 214 20"/><circle class="end" cx="214" cy="20" r="8"/></svg>
+      <div class="kz-stamp__stats">
+        <div><div class="kz-stamp__num">14</div><div class="kz-stamp__lbl" data-i18n="st_l1">zjazdów</div></div>
+        <div><div class="kz-stamp__num">3120</div><div class="kz-stamp__lbl" data-i18n="st_l2">m w&nbsp;dół</div></div>
+        <div><div class="kz-stamp__num">68</div><div class="kz-stamp__lbl" data-i18n="st_l3">km/h max</div></div>
+      </div>
+    </article>
+    <div class="ranks" data-ranks>
+      <div class="ranks__head"><span data-i18n="rk_h">Najszybciej dziś</span></div>
+      <div class="seg" role="tablist" aria-label="Ranking" data-rktabs>
+        <button role="tab" type="button" aria-selected="true" data-rk="crew" data-i18n="rk_t1">Ekipa</button><button role="tab" type="button" aria-selected="false" tabindex="-1" data-rk="resort" data-i18n="rk_t2">Ośrodek</button><button role="tab" type="button" aria-selected="false" tabindex="-1" data-rk="pl" data-i18n="rk_t3">Polska</button>
+      </div>
+      <ol class="ranks__list" role="tabpanel" data-rklist>
+        <li class="kz-rank"><span class="kz-rank__pos">1</span><span class="av av--yamabuki av--28"><svg><use href="#e-hoshi"/></svg></span><span class="kz-rank__name">Kasia</span><span class="kz-rank__value">71<small>km/h</small></span></li>
+        <li class="kz-rank kz-rank--you"><span class="kz-rank__pos">2</span><span class="av av--you av--28"></span><span class="kz-rank__name" data-i18n="rk_you">Ty</span><span class="kz-rank__value">68<small>km/h</small></span></li>
+        <li class="kz-rank"><span class="kz-rank__pos">3</span><span class="av av--asagi av--28"><svg><use href="#e-yama"/></svg></span><span class="kz-rank__name">Marek</span><span class="kz-rank__value">64<small>km/h</small></span></li>
+        <li class="kz-rank"><span class="kz-rank__pos">4</span><span class="av av--fuji av--28"><svg><use href="#e-tsuki"/></svg></span><span class="kz-rank__name">Ola</span><span class="kz-rank__value">59<small>km/h</small></span></li>
+      </ol>
+    </div>
+    <div class="stories" aria-hidden="true" data-stories>
+      <div class="story story--stamp"><img src="/img/kaze-napis-bialy.svg" alt="" width="56" height="16"><span class="story__seal">風<b>BT</b></span><span class="story__big num">3120</span><span class="story__sm" data-i18n="st_l2">m w&nbsp;dół</span></div>
+      <div class="story story--photo"><img class="story__bg" src="/img/kaze-deska.webp" alt="" loading="lazy"><img src="/img/kaze-napis-bialy.svg" alt="" width="56" height="16"><span class="story__speed num">68<small>km/h</small></span></div>
+      <div class="story story--route"><img src="/img/kaze-napis.svg" alt="" width="56" height="16"><svg viewBox="0 0 100 120"><path d="M12 108 C 30 100, 22 70, 44 66 S 58 34, 76 30 S 86 14, 90 10"/><circle cx="90" cy="10" r="5"/></svg><span class="story__sm num">68&nbsp;km/h max</span></div>
+    </div>
+  </div>
+</section>
+</div><!-- /day -->
+
+<!-- LATO -->
+<section class="wrap sec sec--season" id="lato">
+  <div class="sec__head">
+    <h2 data-i18n="s6_h">Zimą narty, latem rower.</h2>
+    <p data-i18n="s6_p">Przeciągnij kropkę w&nbsp;prawo, a&nbsp;śnieg zamieni się w&nbsp;las. Ten sam tracker działa w&nbsp;bike parku, na enduro, na szosie i&nbsp;na e-bike’u.</p>
+  </div>
+  <div class="world" data-world>
+    <svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true" data-wsvg></svg>
+    <span class="world__tag world__tag--s" aria-hidden="true" data-i18n="season_s">Lato</span>
+    <span class="world__tag world__tag--w" aria-hidden="true" data-i18n="season_w">Zima</span>
+    <span class="world__edge" data-wedge aria-hidden="true"></span>
+    <span class="world__thumb" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="Zima" aria-label="Pora roku" data-i18n-aria="season_label" data-wthumb></span>
+  </div>
+  <div class="seasonrow">
+    <div class="sports">
+    <div class="sport" data-sport="w">
+      <h3><svg aria-hidden="true"><use href="#i-narty"/></svg><span data-i18n="ski_h">Narty i&nbsp;snowboard</span></h3>
+      <ul><li data-i18n="ski_li1">Narty, deska i&nbsp;skitury</li><li data-i18n="ski_li2">Zjazdy, wyciągi i&nbsp;metry w&nbsp;dół</li><li data-i18n="ski_li3">Trasy w&nbsp;kolorach, kolejki i&nbsp;ostrzeżenia lawinowe</li></ul>
+    </div>
+    <div class="sport" data-sport="s">
+      <h3><svg aria-hidden="true"><use href="#i-rower"/></svg><span data-i18n="bike_h">Rower</span></h3>
+      <ul><li data-i18n="bike_li1">Bike park, enduro, szosa i&nbsp;e-bike</li><li data-i18n="bike_li2">Segmenty i&nbsp;rekordy na trasach</li><li data-i18n="bike_li3">Wykrywanie upadku i&nbsp;nawigacja po trasach</li></ul>
+    </div>
+    </div>
+    <div class="bikepics">
+      <figure class="photo photo--enduro">
+        <img src="/img/kaze-enduro.webp" width="941" height="1055" loading="lazy" alt="Dwoje rowerzystów na enduro jedzie leśną ścieżką w&nbsp;Beskidach." data-i18n-alt="enduro_img_alt">
+        <figcaption class="chip"><svg aria-hidden="true"><use href="#i-gdzie"/></svg><span data-i18n="enduro_chip">Marek, 120&nbsp;m przed tobą</span></figcaption>
+      </figure>
+      <figure class="photo photo--bike">
+        <img src="/img/kaze-rower.webp" width="941" height="1074" loading="lazy" alt="Rowerzystka w&nbsp;kasku full-face wchodzi w&nbsp;zakręt na leśnej bandzie." data-i18n-alt="bike_img_alt">
+        <figcaption class="chip"><svg aria-hidden="true"><use href="#e-hoshi"/></svg><span data-i18n="bike_chip">Kto dziś prowadzi? Kasia, 47&nbsp;km/h</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- OBÓZ -->
+<section class="wrap sec sec--camp" id="oboz">
+  <div class="sec__body">
+    <h2 data-i18n="s5_h">Obóz pod kontrolą.</h2>
+    <p data-i18n="s5_p">Instruktor widzi swoją grupę na mapie, z&nbsp;obecnością i&nbsp;baterią każdego telefonu. Gdy ktoś za długo stoi w&nbsp;miejscu albo zjedzie poza trasy, przychodzi alarm z&nbsp;miejscem na mapie.</p>
+    <p data-i18n="s5_p2">Rodzice nie muszą instalować apki. Dostają link i&nbsp;widzą, w&nbsp;którym ośrodku jest dziecko i&nbsp;ile ma baterii.</p>
+    <p data-i18n="s5_mail">Organizujesz obóz albo szkołę narciarską? Napisz: <a href="mailto:kontakt@scootino.pl">kontakt@scootino.pl</a></p>
+  </div>
+  <div class="campwrap">
+    <div class="camp" data-camp>
+      <div class="camp__top"><b data-i18n="camp_title">Ferie w&nbsp;Białce, dzień 3</b><span class="camp__pres num" data-cpres>5/5</span></div>
+      <div class="seg" role="tablist" aria-label="Grupy" data-i18n-aria="camp_groups" data-ctabs>
+        <button role="tab" type="button" aria-selected="true" data-g="0" data-i18n="camp_g1">Kozice</button><button role="tab" type="button" aria-selected="false" tabindex="-1" data-g="1" data-i18n="camp_g2">Orły</button><button role="tab" type="button" aria-selected="false" tabindex="-1" data-g="2" data-i18n="camp_g3">Wiewiórki</button>
+      </div>
+      <ul class="kids" role="tabpanel" data-kids></ul>
+    </div>
+    <div class="kz-alert kz-alert--danger camp__alarm" role="note" data-calarm>
+      <svg width="22" height="22" aria-hidden="true"><use href="#i-alarm"/></svg>
+      <div><div class="kz-alert__tag" data-i18n="a2_tag">Alarm obozu</div><div class="kz-alert__title" data-i18n="a2_t">Zosia stoi w&nbsp;miejscu od 6&nbsp;min</div><div class="kz-alert__sub" data-i18n="a2_s">Trasa 3, 300&nbsp;m poniżej Kaniówki.</div><div class="kz-alert__actions"><button class="kz-btn kz-btn--primary kz-btn--small" type="button" data-i18n="a2_b1">Pokaż</button><button class="kz-btn kz-btn--secondary kz-btn--small" type="button" data-i18n="a2_b2">Zadzwoń</button></div></div>
+    </div>
+    <div class="fam">
+      <span class="fam__url"><svg aria-hidden="true"><use href="#i-link"/></svg>kazeapp.pl/gdzie</span>
+      <div class="fam__row"><span class="av av--fuji av--36"><svg><use href="#e-tsuki"/></svg></span><div><b data-i18n="fam_t">Ola jest w&nbsp;Białce Tatrzańskiej</b><small data-i18n="fam_s">Wyciąg Kaniówka, 2&nbsp;min temu. Bateria 62%.</small></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- WIĘCEJ -->
+<section class="wrap sec sec--more" id="wiecej">
+  <h2 data-i18n="more_h">Rzeczy, o&nbsp;których przypomnisz sobie na stoku.</h2>
+  <ul class="more">
+    <li><span class="more__ic more__ic--sos"><svg aria-hidden="true"><use href="#i-alarm"/></svg></span><div><b data-i18n="m1_t">SOS</b><span data-i18n="m1_s">Numer ratunkowy i&nbsp;twoja dokładna pozycja pod jednym przyciskiem.</span></div></li>
+    <li><span class="more__ic"><svg aria-hidden="true"><use href="#i-lawina"/></svg></span><div><b data-i18n="m2_t">Lawiny</b><span data-i18n="m2_s">Stopień zagrożenia i&nbsp;link do komunikatu tam, gdzie jeździsz.</span></div></li>
+    <li><span class="more__ic more__ic--ghost"><svg aria-hidden="true"><use href="#i-duch"/></svg></span><div><b data-i18n="m3_t">Pojedynek z&nbsp;duchem</b><span data-i18n="m3_s">Jedziesz przeciwko swojemu najlepszemu dniowi w&nbsp;tym ośrodku.</span></div></li>
+    <li><span class="more__ic more__ic--star"><svg aria-hidden="true"><use href="#i-wyzwanie"/></svg></span><div><b data-i18n="m4_t">Wyzwania tygodnia</b><span data-i18n="m4_s">Cele dla ciebie i&nbsp;ekipy, za które wpadają odznaki.</span></div></li>
+    <li><span class="more__ic"><svg aria-hidden="true"><use href="#i-pieczatka"/></svg></span><div><b data-i18n="m5_t">Paszport ośrodków</b><span data-i18n="m5_s">Stempel z&nbsp;każdego miejsca, w&nbsp;którym jeździłeś.</span></div></li>
+    <li><span class="more__ic"><svg aria-hidden="true"><use href="#i-kalendarz"/></svg></span><div><b data-i18n="m6_t">Kalendarz sezonu</b><span data-i18n="m6_s">Każdy dzień na stoku z&nbsp;mapą ciepła i&nbsp;rekordami.</span></div></li>
+    <li><span class="more__ic"><svg aria-hidden="true"><use href="#i-czat"/></svg></span><div><b data-i18n="m7_t">Czat ekipy</b><span data-i18n="m7_s">Z&nbsp;przyciskami „Gdzie jesteś?” i&nbsp;„Spotkanie tutaj”.</span></div></li>
+    <li><span class="more__ic"><svg aria-hidden="true"><use href="#i-klipy"/></svg></span><div><b data-i18n="m8_t">Kaze Clips</b><span data-i18n="m8_s">Krótkie klipy z&nbsp;dnia z&nbsp;prędkością na ekranie.</span></div></li>
+    <li><span class="more__ic"><svg aria-hidden="true"><use href="#i-qr"/></svg></span><div><b data-i18n="m9_t">Znajomi z&nbsp;kodu QR</b><span data-i18n="m9_s">Dodajesz kogoś jednym zeskanowaniem albo linkiem.</span></div></li>
+    <li><span class="more__ic"><svg aria-hidden="true"><use href="#i-flaga"/></svg></span><div><b data-i18n="m10_t">Plan wyjazdu</b><span data-i18n="m10_s">Kto, gdzie i&nbsp;kiedy jedzie, w&nbsp;jednym miejscu.</span></div></li>
+  </ul>
+</section>
+
+<!-- PYTANIA -->
+<section class="wrap sec sec--faq" id="pytania">
+  <h2 data-i18n="faq_h">Pytania przed premierą</h2>
+  <div class="faq">
+    <details><summary data-i18n="q1">Ile to kosztuje?</summary><p data-i18n="a1">Podstawowe funkcje są za darmo. Pierwsze 500 osób z&nbsp;listy dostaje też Kaze Premium za darmo.</p></details>
+    <details><summary data-i18n="q4">Co jest w&nbsp;Premium?</summary><p data-i18n="a4">Film dnia i&nbsp;ekipy, pełna historia z&nbsp;eksportem, duże ekipy i&nbsp;obozy oraz mapy offline.</p></details>
+    <details><summary data-i18n="q2">Na jakie telefony?</summary><p data-i18n="a2">iPhone i&nbsp;Android. Od premiery po polsku, angielsku, czesku, słowacku i&nbsp;niemiecku.</p></details>
+    <details><summary data-i18n="q3">Kto mnie widzi?</summary><p data-i18n="a3">Tylko twoja ekipa i&nbsp;tylko w&nbsp;ośrodku. Tryb ducha chowa cię jednym stuknięciem.</p></details>
+    <details><summary data-i18n="q5">Gdzie to działa?</summary><p data-i18n="a5">Wszędzie, gdzie jeździsz. Bazę ośrodków zaczynamy od Polski, Czech, Słowacji, Alp i&nbsp;Dolomitów.</p></details>
+    <details><summary data-i18n="q6">Muszę pamiętać o&nbsp;włączeniu?</summary><p data-i18n="a6">Nie. W&nbsp;ośrodku Kaze zaczyna nagrywać sam, a&nbsp;poza nim wystarczy przycisk Start.</p></details>
+  </div>
+</section>
+
+<!-- ZAPIS -->
+<section class="wrap sec final" id="zapis">
   <div class="hero__map is-done is-met" data-hero>
     <svg viewBox="0 0 600 600" role="img" aria-labelledby="hm-t">
       <title id="hm-t" data-i18n="hero_alt">Ślady czterech osób z&nbsp;ekipy schodzą się w&nbsp;punkcie zbiórki i&nbsp;układają w&nbsp;znak Kaze.</title>
@@ -70,115 +429,9 @@
     </svg>
     <button class="kz-btn kz-btn--secondary kz-btn--small hero__replay" type="button" data-replay hidden data-i18n="replay">Jeszcze raz</button>
   </div>
-</section>
-
-<section class="wrap feat" aria-labelledby="s2">
-  <div class="feat__text">
-    <h2 id="s2" data-i18n="s2_h">Wiesz, gdzie jest Kasia.</h2>
-    <p data-i18n="s2_p">Każdy z&nbsp;ekipy to kropka na mapie ośrodka. Jedno stuknięcie w&nbsp;„Gdzie jesteś?” i&nbsp;kumpel dostaje sygnał, a&nbsp;ty strzałkę do niego.</p>
-  </div>
-  <div class="stage">
-    <div class="crewmap">
-      <svg viewBox="0 0 400 300" aria-hidden="true">
-        <path class="hm-contour" d="M-10 60 C 80 40, 160 90, 250 60 S 360 30, 410 55"/>
-        <path class="hm-contour" d="M-10 150 C 90 125, 170 180, 260 145 S 360 120, 410 150"/>
-        <path class="hm-contour" d="M-10 240 C 80 215, 180 265, 270 235 S 360 210, 410 240"/>
-        <path class="cm-track" d="M70 20 C 110 60, 60 110, 100 160 S 150 210, 152 186"/>
-        <path class="cm-track" d="M300 10 C 270 50, 310 80, 282 90"/>
-        <path class="cm-track" d="M380 300 C 350 260, 340 250, 320 225"/>
-        <path class="cm-arrow" d="M170 180 L 262 105"/>
-      </svg>
-      <span class="kz-dot" style="left:20%;top:27%" role="img" aria-label="Marek">M<span class="kz-dot__label" data-i18n="s2_l2">Marek</span></span>
-      <span class="kz-dot" style="left:70%;top:30%" role="img" aria-label="Kasia">K<span class="kz-dot__label" data-i18n="s2_l1">Kasia, 400&nbsp;m</span></span>
-      <span class="kz-dot kz-dot--stale" style="left:80%;top:75%" role="img" aria-label="Ola">O<span class="kz-dot__label" data-i18n="s2_l3">Ola, 6&nbsp;min temu</span></span>
-      <span class="kz-dot kz-dot--you" style="left:38%;top:62%" role="img" aria-label="Ty"><span class="kz-dot__label" data-i18n="s2_you">Ty</span></span>
-
-    </div>
-    <button class="kz-btn kz-btn--secondary crewmap__ping" type="button" data-ping><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" aria-hidden="true"><path d="M4.5 19.5 L13.2 10.8 M7.8 9.8 H14.2 V16.2"/><circle cx="18.2" cy="5.8" r="2.8" fill="currentColor" stroke="none"/></svg><span data-i18n="s2_ping">Gdzie jesteś?</span></button>
-  </div>
-</section>
-
-<section class="wrap feat feat--flip" aria-labelledby="s3">
-  <div class="feat__text">
-    <h2 id="s3" data-i18n="s3_h">Zbiórka bez dzwonienia.</h2>
-    <p data-i18n="s3_p">Ustawiasz punkt, a&nbsp;ekipa widzi go na mapie razem z&nbsp;czasem dojazdu. Przed zamknięciem wyciągów Kaze sam przypomina o&nbsp;ostatnim zjeździe.</p>
-  </div>
-  <div class="stage">
-    <div class="kz-meetup">
-      <span class="kz-meetup__point" aria-hidden="true"><i></i></span>
-      <div class="kz-meetup__text"><div class="kz-meetup__title" data-i18n="meet_t">Zbiórka za 8&nbsp;min</div><div class="kz-meetup__sub" data-i18n="meet_s">Dolna stacja Kaniówka, 4&nbsp;z&nbsp;6 osób w&nbsp;drodze</div></div>
-      <button class="kz-btn kz-btn--primary kz-btn--small" type="button" data-i18n="meet_b">Prowadź</button>
-    </div>
-    <div class="kz-alert" role="note">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7 V12 L15.5 14"/></svg>
-      <div><div class="kz-alert__tag" data-i18n="a1_tag">Ostatni zjazd</div><div class="kz-alert__title" data-i18n="a1_t">Wyciągi zamykają o&nbsp;16:00</div><div class="kz-alert__sub" data-i18n="a1_s">Zbiórka na dole za 20&nbsp;min, przy kasach.</div><div class="kz-alert__actions"><button class="kz-btn kz-btn--primary kz-btn--small" type="button" data-i18n="a1_b1">Prowadź</button><button class="kz-btn kz-btn--quiet kz-btn--small" type="button" data-i18n="a1_b2">Później</button></div></div>
-    </div>
-  </div>
-</section>
-
-<section class="wrap feat" aria-labelledby="s4">
-  <div class="feat__text">
-    <h2 id="s4" data-i18n="s4_h">Każdy dzień kończy się pieczątką.</h2>
-    <p data-i18n="s4_p">Zjazdy, metry w&nbsp;dół i&nbsp;prędkość max lądują na karcie do wrzucenia na Insta albo TikToka. W&nbsp;każdym ośrodku zbierasz pieczątkę jak do książeczki PTTK.</p>
-  </div>
-  <div class="stage">
-    <div class="stamprow">
-      <article class="kz-stamp">
-        <div class="kz-stamp__seal" aria-hidden="true">BT<small>13.12</small></div>
-        <div><div class="kz-stamp__over" data-i18n="st_over">Pieczątka dnia</div><div class="kz-stamp__place">Białka<br>Tatrzańska</div></div>
-        <svg class="kz-stamp__map" viewBox="0 0 232 110" aria-hidden="true"><path d="M14 92 C 40 92, 34 48, 70 50 S 96 20, 128 24 S 150 70, 176 64 S 200 28, 214 20"/><circle class="end" cx="214" cy="20" r="8"/></svg>
-        <div class="kz-stamp__stats">
-          <div><div class="kz-stamp__num">14</div><div class="kz-stamp__lbl" data-i18n="st_l1">zjazdów</div></div>
-          <div><div class="kz-stamp__num">3120</div><div class="kz-stamp__lbl" data-i18n="st_l2">m w&nbsp;dół</div></div>
-          <div><div class="kz-stamp__num">68</div><div class="kz-stamp__lbl" data-i18n="st_l3">km/h max</div></div>
-        </div>
-      </article>
-      <div class="ranks">
-        <div class="ranks__head" data-i18n="rk_h">Najszybciej dziś w&nbsp;ekipie</div>
-        <div class="kz-rank"><span class="kz-rank__pos">1</span><span class="kz-dot">K</span><span class="kz-rank__name">Kasia</span><span class="kz-rank__value">71<small>km/h</small></span></div>
-        <div class="kz-rank kz-rank--you"><span class="kz-rank__pos">2</span><span class="kz-dot kz-dot--you"></span><span class="kz-rank__name" data-i18n="rk_you">Ty</span><span class="kz-rank__value">68<small>km/h</small></span></div>
-        <div class="kz-rank"><span class="kz-rank__pos">3</span><span class="kz-dot">M</span><span class="kz-rank__name">Marek</span><span class="kz-rank__value">64<small>km/h</small></span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="wrap feat feat--flip" aria-labelledby="s5">
-  <div class="feat__text">
-    <h2 id="s5" data-i18n="s5_h">Obóz pod kontrolą.</h2>
-    <p data-i18n="s5_p">Instruktor widzi każdą grupę osobno. Gdy ktoś za długo stoi w&nbsp;miejscu albo zjedzie poza trasy, dostaje alarm z&nbsp;miejscem na mapie.</p>
-    <p data-i18n="s5_mail">Organizujesz obóz albo szkołę narciarską? Napisz: <a href="mailto:kontakt@scootino.pl">kontakt@scootino.pl</a></p>
-  </div>
-  <div class="stage">
-    <div class="kz-alert kz-alert--danger" role="note">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" aria-hidden="true"><path d="M12 3.5 L21 19.5 H3 Z"/><path d="M12 9.5 V14"/><circle cx="12" cy="16.8" r="1.4" fill="currentColor" stroke="none"/></svg>
-      <div><div class="kz-alert__tag" data-i18n="a2_tag">Alarm obozu</div><div class="kz-alert__title" data-i18n="a2_t">Zosia stoi w&nbsp;miejscu od 6&nbsp;min</div><div class="kz-alert__sub" data-i18n="a2_s">Trasa 3, 300&nbsp;m poniżej Kaniówki.</div><div class="kz-alert__actions"><button class="kz-btn kz-btn--primary kz-btn--small" type="button" data-i18n="a2_b1">Pokaż</button><button class="kz-btn kz-btn--secondary kz-btn--small" type="button" data-i18n="a2_b2">Zadzwoń</button></div></div>
-    </div>
-  </div>
-</section>
-
-<section class="wrap feat" aria-labelledby="s6">
-  <div class="feat__text">
-    <h2 id="s6" data-i18n="s6_h">Zimą narty, latem rower.</h2>
-    <p data-i18n="s6_p">Ten sam tracker działa w&nbsp;bike parku: zjazdy, wyciągi, ekipa i&nbsp;pieczątki przez cały rok.</p>
-  </div>
-  <div class="stage">
-    <div class="seasons">
-      <div class="season">
-        <svg viewBox="0 0 240 120" aria-hidden="true"><path class="ss-track" stroke-width="4" d="M10 20 C 70 20, 60 70, 120 70 S 170 110, 230 105"/><path class="ss-track" stroke-width="4" d="M10 34 C 64 34, 52 84, 116 84 S 168 122, 230 119"/></svg>
-        <h3 data-i18n="ski_h">Narty i&nbsp;snowboard</h3><p data-i18n="ski_p">Dwa ślady, jeden stok, cała ekipa na mapie.</p>
-      </div>
-      <div class="season">
-        <svg viewBox="0 0 240 120" aria-hidden="true"><path class="ss-track" stroke-width="7" d="M10 25 C 50 25, 40 60, 80 60 S 110 30, 150 40 S 190 100, 230 100"/></svg>
-        <h3 data-i18n="bike_h">Bike park</h3><p data-i18n="bike_p">Wyciągiem w&nbsp;górę, ścieżką w&nbsp;dół, ta sama pieczątka.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="wrap final" aria-labelledby="s7">
   <div>
-    <h2 id="s7" data-i18n="final_h">Zajmij miejsce przed premierą.</h2>
+    <h2 data-i18n="final_h">Zajmij miejsce przed premierą.</h2>
+    <p class="final__p" data-i18n="final_p">Pierwsze 500 osób z&nbsp;listy dostaje Kaze Premium za darmo. Napiszemy do ciebie przed premierą.</p>
     <form class="join" data-join novalidate>
       <div class="join__row">
         <label class="sr" for="mail2" data-i18n="join_label">Twój e-mail</label>
@@ -190,11 +443,7 @@
       <p class="join__msg" role="status" aria-live="polite"></p>
     </form>
     <p class="seats"><span class="seats__dot" aria-hidden="true"></span><span data-i18n="seats">Wolne miejsca z&nbsp;Premium za darmo: <b class="num" data-left>500</b> z&nbsp;500.</span></p>
-  </div>
-  <div class="faq">
-    <details><summary data-i18n="q1">Ile to kosztuje?</summary><p data-i18n="a1">Podstawowe funkcje są za darmo. Pierwsze 500 osób z&nbsp;listy dostaje też Kaze Premium za darmo.</p></details>
-    <details><summary data-i18n="q2">Na jakie telefony?</summary><p data-i18n="a2">iPhone i&nbsp;Android. Od premiery po polsku, angielsku, czesku, słowacku i&nbsp;niemiecku.</p></details>
-    <details><summary data-i18n="q3">Kto mnie widzi?</summary><p data-i18n="a3">Tylko twoja ekipa i&nbsp;tylko w&nbsp;ośrodku. Tryb ducha chowa cię jednym stuknięciem.</p></details>
+    <p class="launch" data-launch>Premiera 18&nbsp;stycznia 2027. iPhone i&nbsp;Android.</p>
   </div>
 </section>
 </main>
@@ -203,6 +452,7 @@
   <span data-i18n="foot_by">Kaze to projekt BRAGO Brajan Goryl.</span>
   <nav><a href="/prywatnosc.html" data-i18n="foot_priv">Polityka prywatności</a><a href="mailto:kontakt@scootino.pl" data-i18n="foot_contact">Kontakt</a></nav>
 </footer>
+<script src="/js/i18n.js" defer></script>
 <script src="/js/site.js" defer></script>
 </body>
 </html>
