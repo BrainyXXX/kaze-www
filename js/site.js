@@ -92,6 +92,7 @@
   var top = $('[data-top]'), clock = $('[data-clock]'), clockB = clock && $('b', clock);
   var day = $('[data-day]'), dl = $('[data-dayline]'), secs = $$('[data-time]');
   var navLinks = $$('.top__nav a'), geo = null, line = null, ticking = false;
+  var band = $('[data-heroband]');
   function buildLine() {
     if (!dl || getComputedStyle(dl).display === 'none') { line = null; return; }
     $$('.dayline__t, .dayline__tick', dl).forEach(function (n) { n.remove(); });
@@ -122,6 +123,7 @@
   function update() {
     ticking = false;
     if (top) top.classList.toggle('is-stuck', scrollY > 4);
+    if (top && band) { var hb = band.getBoundingClientRect(); top.classList.toggle('is-onhero', hb.bottom > top.offsetHeight + 40); }
     var mid = innerHeight * 0.45;
     navLinks.forEach(function (a) {
       var s = D.getElementById(a.getAttribute('href').slice(1)); if (!s) return;
@@ -665,6 +667,78 @@
     render(false);
     once(ul, function () { setTimeout(function () { seen = true; if (g === 0) alarm.classList.add('is-on'); }, RM ? 0 : 1300); }, 0.5);
     renders.push(function () { render(false); });
+  })();
+
+
+  /* ---------- góra: nagłówek słowo po słowie ---------- */
+  function split(h) {
+    var words = h.textContent.trim().split(/ +/);
+    h.innerHTML = words.map(function (w, i) { return '<span class="w"><span style="--i:' + i + '">' + w.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</span></span>'; }).join(' ');
+  }
+  renders.push(function () { $$('[data-split]').forEach(split); });
+
+  /* ---------- góra: talia zdjęć jak relacje ---------- */
+  var deckStart = function () {};
+  (function () {
+    var deck = $('[data-deck]'); if (!deck) return;
+    var cards = $$('[data-card]', deck), bars = $$('.deck__bars i', deck), n = cards.length, cur = 0, started = false, hover = false, vis = true, DUR = 4200;
+    deck.style.setProperty('--deck-dur', DUR + 'ms');
+    function running() { return started && !hover && vis && !D.hidden && !RM; }
+    function sync() { deck.classList.toggle('is-paused', !running()); }
+    function front(c) {
+      var sp = $('[data-speed]', c); if (!sp) return;
+      var to = +sp.getAttribute('data-speed');
+      if (RM) { sp.textContent = to; return; }
+      var t0 = performance.now();
+      (function f(now) { var k = clamp((now - t0 - 300) / 900, 0, 1); sp.textContent = Math.round(to * ease(k)); if (k < 1) requestAnimationFrame(f); })(t0);
+    }
+    function layout() {
+      cards.forEach(function (c, i) { var k = (i - cur + n) % n; c.style.setProperty('--k', k); c.setAttribute('data-k', k); c.setAttribute('aria-hidden', k ? 'true' : 'false'); });
+      bars.forEach(function (b, i) { b.classList.toggle('is-done', i < cur || (RM && i === cur)); b.classList.remove('is-on'); });
+      if (started && !RM) { void deck.offsetWidth; bars[cur].classList.add('is-on'); }
+      sync(); front(cards[cur]);
+    }
+    function next() {
+      var out = cards[cur]; out.classList.add('is-out');
+      cur = (cur + 1) % n; layout();
+      setTimeout(function () { out.classList.remove('is-out'); }, 680);
+    }
+    deck.addEventListener('animationend', function (e) { if (e.animationName === 'kz-bar') next(); });
+    $('[data-decknext]', deck).addEventListener('click', function (e) { e.stopPropagation(); next(); });
+    cards.forEach(function (c) { c.addEventListener('click', next); });
+    deck.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { hover = true; sync(); } });
+    deck.addEventListener('pointerleave', function () { hover = false; sync(); });
+    deck.addEventListener('focusin', function () { hover = true; sync(); });
+    deck.addEventListener('focusout', function () { hover = false; sync(); });
+    D.addEventListener('visibilitychange', sync);
+    watch(deck, function () { vis = true; sync(); }, function () { vis = false; sync(); }, 0.2);
+    layout();
+    deckStart = function () { if (started) return; started = true; layout(); };
+  })();
+
+  /* ---------- intro: wiatr składa się w znak Kaze, logo leci do nagłówka ---------- */
+  (function () {
+    var ov = $('[data-intro]');
+    function heroIn() { if (band) band.classList.add('is-in'); deckStart(); }
+    if (!H.classList.contains('intro') || !ov) { heroIn(); return; }
+    try { sessionStorage.setItem('kaze-intro', '1'); } catch (e) {}
+    var logo = $('[data-introlo]', ov), done = false, prev = D.body.style.overflow;
+    D.body.style.overflow = 'hidden';
+    var timer = setTimeout(exit, 2300);
+    function exit() {
+      if (done) return; done = true; clearTimeout(timer);
+      update();
+      var target = $$('.top__logo').filter(function (im) { return im.offsetWidth > 0; })[0];
+      var r1 = $('svg', logo).getBoundingClientRect(), r2 = target ? target.getBoundingClientRect() : null;
+      if (r2 && r2.width && r1.width) {
+        logo.style.transition = 'transform 780ms cubic-bezier(0.65, 0, 0.25, 1)';
+        logo.style.transform = 'translate(' + (r2.left - r1.left).toFixed(1) + 'px,' + (r2.top - r1.top).toFixed(1) + 'px) scale(' + (r2.width / r1.width).toFixed(4) + ')';
+      }
+      ov.classList.add('is-out');
+      setTimeout(heroIn, 120);
+      setTimeout(function () { H.classList.remove('intro'); D.body.style.overflow = prev; }, 820);
+    }
+    ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(function (ev) { addEventListener(ev, function () { exit(); }, { once: true, passive: true }); });
   })();
 
   /* ---------- start języka ---------- */

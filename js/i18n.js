@@ -16,6 +16,7 @@ window.KAZE_T = {
     launch: 'Premiera 18 stycznia 2027, za {d} dni. iPhone i Android.', launch1: 'Premiera jutro, 18 stycznia 2027. iPhone i Android.', launch0: 'Kaze już jest. iPhone i Android.'
   },
   en: {
+    hc0_t: 'Meet-up in 8 min', hc0_s: 'Lower station, 4 of 6 on the way', hc1_t: 'New best today', hc1_s: 'Run 3, Białka Tatrzańska', hc2_t: 'Day film is ready', hc2_s: '14 runs of the whole crew in 3D', hc3_t: 'Marek, 120 m ahead of you', hc3_s: '2 km to the end of the segment', hc4_t: 'Who’s leading today?', hc4_s: 'Kasia, 47 km/h on the descent', deck_label: 'Kaze in action', deck_next: 'Next photo',
     _title: 'Kaze: your whole crew on one map',
     skip: 'Skip to content', nav_label: 'Sections', nav_osrodki: 'Resorts', nav_ekipa: 'Crew', nav_film: 'Day film', nav_lato: 'Summer', nav_oboz: 'Camps', nav_faq: 'FAQ', top_cta: 'Sign up',
     hero_h1: 'Your whole crew on one map.',
@@ -92,13 +93,14 @@ window.KAZE_T = {
     q1: 'How much does it cost?', a1: 'The basic features are free. The first 500 people on the list also get Kaze Premium free.',
     q4: 'What’s in Premium?', a4: 'Day and crew films, full history with export, big crews and camps, and offline maps.',
     q2: 'Which phones?', a2: 'iPhone and Android. At launch in Polish, English, Czech, Slovak and German.',
-    q3: 'Who can see me?', a3: 'Only your crew, and only inside a resort. Ghost mode hides you with one tap.',
+    q3: 'Who can see me?', a3: 'When you record, other riders on the slope see only your first name or nickname, and your crew sees you on the map. One switch makes you visible to yourself only.',
     q5: 'Where does it work?', a5: 'Wherever you ride. The resort database starts with Poland, Czechia, Slovakia, the Alps and the Dolomites.',
     q6: 'Do I have to remember to switch it on?', a6: 'No. At a resort Kaze starts recording by itself, and anywhere else the Start button is enough.',
     final_h: 'Grab your spot before launch.', final_p: 'The first 500 people on the list get Kaze Premium free. We’ll email you before launch.',
     foot_by: 'Kaze is a BRAGO Brajan Goryl project.', foot_priv: 'Privacy policy', foot_contact: 'Contact'
   },
   cs: {
+    hc0_t: 'Sraz za 8 min', hc0_s: 'Dolní stanice, 4 ze 6 na cestě', hc1_t: 'Nový rekord dne', hc1_s: '3. jízda, Białka Tatrzańska', hc2_t: 'Film dne je hotový', hc2_s: '14 jízd celé party ve 3D', hc3_t: 'Marek, 120 m před tebou', hc3_s: 'Do konce segmentu 2 km', hc4_t: 'Kdo dnes vede?', hc4_s: 'Kasia, 47 km/h ve sjezdu', deck_label: 'Kaze v akci', deck_next: 'Další fotka',
     _title: 'Kaze: celá parta na jedné mapě',
     skip: 'Přejít na obsah', nav_label: 'Sekce', nav_osrodki: 'Střediska', nav_ekipa: 'Parta', nav_film: 'Film dne', nav_lato: 'Léto', nav_oboz: 'Tábory', nav_faq: 'Otázky', top_cta: 'Zapsat se',
     hero_h1: 'Celá parta na jedné mapě.',
@@ -175,13 +177,14 @@ window.KAZE_T = {
     q1: 'Kolik to stojí?', a1: 'Základní funkce jsou zdarma. Prvních 500 lidí ze seznamu dostane i Kaze Premium zdarma.',
     q4: 'Co je v Premium?', a4: 'Film dne a party, celá historie s exportem, velké party a tábory a offline mapy.',
     q2: 'Na jaké telefony?', a2: 'iPhone a Android. Při spuštění v polštině, angličtině, češtině, slovenštině a němčině.',
-    q3: 'Kdo mě vidí?', a3: 'Jen tvoje parta a jen ve středisku. Režim ducha tě jedním ťuknutím schová.',
+    q3: 'Kdo mě vidí?', a3: 'Když nahráváš, ostatní na svahu vidí jen tvoje jméno nebo přezdívku a parta tě vidí na mapě. Jedním přepínačem budeš viditelný jen pro sebe.',
     q5: 'Kde to funguje?', a5: 'Všude, kde jezdíš. Databázi středisek začínáme Polskem, Českem, Slovenskem, Alpami a Dolomity.',
     q6: 'Musím to zapínat?', a6: 'Ne. Ve středisku Kaze začne nahrávat sám a jinde stačí tlačítko Start.',
     final_h: 'Zajisti si místo před spuštěním.', final_p: 'Prvních 500 lidí ze seznamu dostane Kaze Premium zdarma. Před spuštěním ti napíšeme.',
     foot_by: 'Kaze je projekt BRAGO Brajan Goryl.', foot_priv: 'Ochrana soukromí', foot_contact: 'Kontakt'
   },
   sk: {
+    hc0_t: 'Zraz o 8 min', hc0_s: 'Dolná stanica, 4 zo 6 na ceste', hc1_t: 'Nový rekord dňa', hc1_s: '3. jazda, Białka Tatrzańska', hc2_t: 'Film dňa je hotový', hc2_s: '14 jázd celej partie v 3D', hc3_t: 'Marek, 120 m pred tebou', hc3_s: 'Do konca segmentu 2 km', hc4_t: 'Kto dnes vedie?', hc4_s: 'Kasia, 47 km/h v zjazde', deck_label: 'Kaze v akcii', deck_next: 'Ďalšia fotka',
     _title: 'Kaze: celá partia na jednej mape',
     skip: 'Prejsť na obsah', nav_label: 'Sekcie', nav_osrodki: 'Strediská', nav_ekipa: 'Partia', nav_film: 'Film dňa', nav_lato: 'Leto', nav_oboz: 'Tábory', nav_faq: 'Otázky', top_cta: 'Zapísať sa',
     hero_h1: 'Celá partia na jednej mape.',
@@ -258,13 +261,14 @@ window.KAZE_T = {
     q1: 'Koľko to stojí?', a1: 'Základné funkcie sú zadarmo. Prvých 500 ľudí zo zoznamu dostane aj Kaze Premium zadarmo.',
     q4: 'Čo je v Premium?', a4: 'Film dňa a partie, celá história s exportom, veľké partie a tábory a offline mapy.',
     q2: 'Na aké telefóny?', a2: 'iPhone a Android. Pri spustení po poľsky, anglicky, česky, slovensky a nemecky.',
-    q3: 'Kto ma vidí?', a3: 'Len tvoja partia a len v stredisku. Režim ducha ťa jedným ťuknutím skryje.',
+    q3: 'Kto ma vidí?', a3: 'Keď nahrávaš, ostatní na svahu vidia len tvoje meno alebo prezývku a partia ťa vidí na mape. Jedným prepínačom budeš viditeľný len pre seba.',
     q5: 'Kde to funguje?', a5: 'Všade, kde jazdíš. Databázu stredísk začíname Poľskom, Českom, Slovenskom, Alpami a Dolomitmi.',
     q6: 'Musím to zapínať?', a6: 'Nie. V stredisku Kaze začne nahrávať sám a inde stačí tlačidlo Start.',
     final_h: 'Zaisti si miesto pred spustením.', final_p: 'Prvých 500 ľudí zo zoznamu dostane Kaze Premium zadarmo. Pred spustením ti napíšeme.',
     foot_by: 'Kaze je projekt BRAGO Brajan Goryl.', foot_priv: 'Ochrana súkromia', foot_contact: 'Kontakt'
   },
   de: {
+    hc0_t: 'Treffen in 8 Min.', hc0_s: 'Talstation, 4 von 6 unterwegs', hc1_t: 'Neuer Tagesrekord', hc1_s: '3. Abfahrt, Białka Tatrzańska', hc2_t: 'Der Tagesfilm ist fertig', hc2_s: '14 Abfahrten der ganzen Crew in 3D', hc3_t: 'Marek, 120 m vor dir', hc3_s: 'Noch 2 km bis zum Segmentende', hc4_t: 'Wer führt heute?', hc4_s: 'Kasia, 47 km/h in der Abfahrt', deck_label: 'Kaze in Aktion', deck_next: 'Nächstes Foto',
     _title: 'Kaze: deine ganze Crew auf einer Karte',
     skip: 'Zum Inhalt', nav_label: 'Bereiche', nav_osrodki: 'Skigebiete', nav_ekipa: 'Crew', nav_film: 'Tagesfilm', nav_lato: 'Sommer', nav_oboz: 'Skilager', nav_faq: 'Fragen', top_cta: 'Eintragen',
     hero_h1: 'Deine ganze Crew auf einer Karte.',
@@ -341,7 +345,7 @@ window.KAZE_T = {
     q1: 'Was kostet das?', a1: 'Die Grundfunktionen sind kostenlos. Die ersten 500 auf der Liste bekommen auch Kaze Premium gratis.',
     q4: 'Was ist in Premium?', a4: 'Tages- und Crewfilme, die ganze Historie mit Export, große Crews und Skilager sowie Offline-Karten.',
     q2: 'Für welche Handys?', a2: 'iPhone und Android. Zum Start auf Polnisch, Englisch, Tschechisch, Slowakisch und Deutsch.',
-    q3: 'Wer sieht mich?', a3: 'Nur deine Crew und nur im Skigebiet. Der Geistmodus versteckt dich mit einem Tipp.',
+    q3: 'Wer sieht mich?', a3: 'Während du aufzeichnest, sehen andere auf der Piste nur deinen Vornamen oder Spitznamen, und deine Crew sieht dich auf der Karte. Mit einem Schalter bist du nur noch für dich sichtbar.',
     q5: 'Wo funktioniert es?', a5: 'Überall, wo du fährst. Die Datenbank der Skigebiete beginnt mit Polen, Tschechien, der Slowakei, den Alpen und den Dolomiten.',
     q6: 'Muss ich daran denken, es einzuschalten?', a6: 'Nein. Im Skigebiet startet Kaze die Aufnahme von selbst, sonst reicht der Start-Knopf.',
     final_h: 'Sichere dir deinen Platz vor dem Start.', final_p: 'Die ersten 500 auf der Liste bekommen Kaze Premium gratis. Wir schreiben dir vor dem Start.',
