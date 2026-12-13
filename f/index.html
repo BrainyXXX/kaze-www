@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Kaze: zaproszenie do znajomych</title>
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/tokens.css">
+<style>
+  html, body { margin: 0; background: var(--surface); color: var(--ink); font-family: "Archivo", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  * { box-sizing: border-box; }
+  ::selection { background: var(--accent); color: var(--on-accent); }
+  .top { background: var(--brand); color: var(--on-brand); padding: max(16px, env(safe-area-inset-top)) 20px 64px; }
+  .bar { display: flex; align-items: center; gap: 10px; max-width: 480px; margin: 0 auto; }
+  .bar img { height: 22px; }
+  .bar span { opacity: .75; font-size: 14px; margin-left: auto; }
+  main { max-width: 480px; margin: -48px auto 0; padding: 0 16px 40px; }
+  .card { background: var(--surface-raised); border-radius: 22px; box-shadow: 0 10px 30px rgba(11, 21, 51, .14); padding: 24px 20px 20px; }
+  h1 { font: 800 24px/1.2 "Archivo Expanded", sans-serif; margin: 0; letter-spacing: -.01em; text-wrap: balance; }
+  .lead { margin: 8px 0 0; font-size: 16px; line-height: 1.5; color: var(--ink-muted); text-wrap: pretty; }
+  .code { margin: 22px 0 20px; padding: 18px 12px; border-radius: 16px; background: var(--mist); text-align: center;
+    font: 800 34px/1.1 "Archivo Expanded", sans-serif; letter-spacing: .08em; font-variant-numeric: tabular-nums; color: var(--brand-text); }
+  .actions { display: grid; gap: 10px; }
+  .btn { display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 14px; border: 0; font: 600 16px "Archivo", sans-serif;
+    text-decoration: none; cursor: pointer; transition: transform .14s cubic-bezier(.2,.8,.2,1); }
+  .btn:active { transform: scale(.97); }
+  .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .p { background: var(--brand); color: var(--on-brand); }
+  .s { background: var(--mist); color: var(--brand-text); }
+  .note { font-size: 14px; line-height: 1.5; color: var(--ink-muted); margin: 16px 4px 0; text-wrap: pretty; }
+  @media (prefers-reduced-motion: reduce) { .btn { transition: none } }
+</style>
+</head>
+<body>
+<div class="top"><div class="bar"><img src="/img/kaze-napis-bialy.svg" alt="Kaze"><span id="lbl">znajomi</span></div></div>
+<main>
+  <div class="card" id="card">
+    <h1 id="h1">…</h1>
+    <p class="lead" id="lead"></p>
+    <div class="code" id="code" hidden></div>
+    <div class="actions" id="actions" hidden>
+      <a class="btn p" id="open" href="#">Otwórz w Kaze</a>
+      <button class="btn s" id="copy" type="button">Skopiuj kod</button>
+    </div>
+  </div>
+  <p class="note" id="note"></p>
+</main>
+<script>
+(function () {
+  var en = !/^pl/i.test(navigator.language || 'pl');
+  var L = en ? {
+    lbl: 'friends', t: 'Friend invite in Kaze', d: 'Add this code in Kaze and you’ll see each other on the slope.',
+    open: 'Open in Kaze', copy: 'Copy code', copied: 'Code copied', bad: 'This link is incomplete', badD: 'Ask your friend to send it again.',
+    note: 'The button opens Kaze and adds the code. You can also paste it in Crew → Friends. Kaze is in testing on iPhone right now.'
+  } : {
+    lbl: 'znajomi', t: 'Zaproszenie do znajomych w Kaze', d: 'Dodaj ten kod w Kaze, a zobaczycie się na stoku.',
+    open: 'Otwórz w Kaze', copy: 'Skopiuj kod', copied: 'Skopiowano', bad: 'Ten link jest niepełny', badD: 'Poproś znajomego, żeby wysłał go jeszcze raz.',
+    note: 'Przycisk otworzy Kaze i doda kod. Możesz go też wkleić w Ekipa → Znajomi. Kaze jest teraz w testach na iPhonie.'
+  };
+  if (en) document.documentElement.lang = 'en';
+  var $ = function (id) { return document.getElementById(id); };
+  $('lbl').textContent = L.lbl;
+  var c = (new URLSearchParams(location.search).get('c') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (!/^[A-Z2-9]{8}$/.test(c)) { $('h1').textContent = L.bad; $('lead').textContent = L.badD; return; }
+  document.title = 'Kaze: ' + L.t;
+  $('h1').textContent = L.t;
+  $('lead').textContent = L.d;
+  $('code').textContent = c.slice(0, 4) + ' ' + c.slice(4);
+  $('code').hidden = false;
+  $('actions').hidden = false;
+  $('open').textContent = L.open;
+  $('open').href = 'kaze://f?c=' + c;
+  $('copy').textContent = L.copy;
+  $('copy').addEventListener('click', function () {
+    var done = function () { $('copy').textContent = L.copied; setTimeout(function () { $('copy').textContent = L.copy; }, 1800); };
+    if (navigator.clipboard) navigator.clipboard.writeText(c).then(done, function () {}); else done();
+  });
+  $('note').textContent = L.note;
+})();
+</script>
+</body>
+</html>
