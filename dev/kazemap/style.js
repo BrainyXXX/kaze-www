@@ -178,11 +178,11 @@ export function resortLayers({ sel = null, dark = false, sat = false, closed = [
     { id: 'kz-area-edge', type: 'line', source: 'kz-areas', minzoom: 11.5,
       layout: { 'line-join': 'round' },
       paint: { 'line-color': dark ? '#050A14' : '#5F78A3', 'line-width': ['interpolate', ['linear'], ['zoom'], 12, 2, 16, 9], 'line-blur': ['interpolate', ['linear'], ['zoom'], 12, 2, 16, 9],
-        'line-opacity': dark ? 0.3 : sat ? 0.2 : 0.3 } },
+        'line-opacity': dark ? 0.32 : sat ? 0.2 : 0.42 } },
     { id: 'kz-area-fill', type: 'fill', source: 'kz-areas',
       paint: { 'fill-color': dark ? '#D3DEF4' : '#FFFFFF', 'fill-opacity': sel ? (dark ? 0.32 : 0.6) : dark ? 0.52 : sat ? 0.38 : 0.94, 'fill-antialias': true } },
-    { id: 'kz-area-rim', type: 'line', source: 'kz-areas', minzoom: 13.5,
-      paint: { 'line-color': dark ? 'rgba(220,230,250,0.55)' : 'rgba(95,120,163,0.35)', 'line-width': 0.8 } },
+    { id: 'kz-area-rim', type: 'line', source: 'kz-areas', minzoom: 12.5,
+      paint: { 'line-color': dark ? 'rgba(220,230,250,0.55)' : 'rgba(80,104,150,0.5)', 'line-width': ['interpolate', ['linear'], ['zoom'], 12.5, 0.5, 16, 1.1] } },
   );
   // trasy biegowe (fiolet, przerywane), saneczkowe (brąz, kropki) i skiturowe (morska zieleń, kreska-kropka) — inny wzór
   // niż trasy zjazdowe, także w legendzie listy
@@ -269,12 +269,12 @@ export function resortLayers({ sel = null, dark = false, sat = false, closed = [
       paint: { 'text-color': dark || sat ? '#FFFFFF' : '#1A2236', 'text-halo-color': halo, 'text-halo-width': 1.4, 'text-opacity': dim } },
     // 0.8: podpis z boku trasy (długość · spadek · nachylenie, oświetlona / naśnieżana). Mapbox sam chowa podpis, który
     // zasłaniałby inny napis albo pastylkę, więc widać go tylko tam, gdzie jest miejsce; zaznaczona trasa — zawsze
-    { id: 'kz-run-info', type: 'symbol', source: 'kz-runs', minzoom: 14.6, filter: ['all', ['has', 'info'], ['!=', ['get', 'id'], sel || '__']],
+    { id: 'kz-run-info', type: 'symbol', source: 'kz-runs', minzoom: 15, filter: ['all', ['has', 'info'], ['>=', ['get', 'len'], 250], ['!=', ['get', 'id'], sel || '__']],
       layout: { 'symbol-placement': 'line-center', 'text-field': ['case', ['has', 'info2'], ['format', ['get', 'info'], {}, '\n', {}, ['get', 'info2'], { 'font-scale': 0.92 }], ['get', 'info']],
         'text-font': F_REG, 'text-size': 10.5, 'text-line-height': 1.25, 'text-anchor': 'left', 'text-offset': [1.6, 0], 'text-justify': 'left', 'text-max-width': 14,
         'icon-image': dark || sat ? 'kz-card-dark' : 'kz-card-light', 'icon-text-fit': 'both', 'icon-text-fit-padding': [4, 7, 4, 7],
         'text-rotation-alignment': 'viewport', 'icon-rotation-alignment': 'viewport', 'symbol-sort-key': ['-', 0, ['get', 'len']], 'text-padding': 6 },
-      paint: { 'text-color': dark || sat ? '#EEF2FB' : '#1A2236', 'text-opacity': ['interpolate', ['linear'], ['zoom'], 14.6, 0, 15, 1], 'icon-opacity': ['interpolate', ['linear'], ['zoom'], 14.6, 0, 15, 1] } },
+      paint: { 'text-color': dark || sat ? '#EEF2FB' : '#1A2236', 'text-opacity': ['interpolate', ['linear'], ['zoom'], 15, 0, 15.4, 1], 'icon-opacity': ['interpolate', ['linear'], ['zoom'], 15, 0, 15.4, 1] } },
     { id: 'kz-run-info-sel', type: 'symbol', source: 'kz-runs', minzoom: 12.5, filter: ['all', ['has', 'info'], ['==', ['get', 'id'], sel || '__']],
       layout: { 'symbol-placement': 'line-center', 'text-field': ['case', ['has', 'info2'], ['format', ['get', 'info'], {}, '\n', {}, ['get', 'info2'], { 'font-scale': 0.92 }], ['get', 'info']],
         'text-font': F_BOLD, 'text-size': 11.5, 'text-line-height': 1.25, 'text-anchor': 'left', 'text-offset': [1.6, 0], 'text-justify': 'left', 'text-max-width': 14,
