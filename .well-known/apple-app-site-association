@@ -1,0 +1,14 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["C69HB57A3X.pl.kazeapp.app"],
+        "components": [
+          { "/": "/e/*", "comment": "zaproszenie do ekipy" },
+          { "/": "/f/*", "comment": "dodaj znajomego" },
+          { "/": "/f", "comment": "dodaj znajomego" }
+        ]
+      }
+    ]
+  }
+}
