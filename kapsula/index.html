@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Kaze: Kapsuła Wyjazdu</title>
+<meta property="og:title" content="Kapsuła Wyjazdu · Kaze">
+<meta property="og:image" content="https://kazeapp.pl/img/og.png">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/css/tokens.css">
+<style>
+  html, body { margin: 0; background: var(--surface); color: var(--ink); font-family: "Archivo", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  * { box-sizing: border-box; }
+  ::selection { background: var(--accent); color: var(--on-accent); }
+  .top { background: linear-gradient(160deg, #113285, #05091a); color: var(--on-brand); padding: max(16px, env(safe-area-inset-top)) 20px 96px; position: relative; overflow: hidden; }
+  .top::after { content: ""; position: absolute; inset: auto -10% -60px -10%; height: 140px; background: var(--surface); border-radius: 50% 50% 0 0 / 100% 100% 0 0; }
+  .bar { display: flex; align-items: center; gap: 10px; max-width: 560px; margin: 0 auto; position: relative; z-index: 1; }
+  .bar img { height: 22px; }
+  .bar span { opacity: .75; font-size: 14px; margin-left: auto; }
+  .hero { max-width: 560px; margin: 28px auto 0; position: relative; z-index: 1; }
+  .over { font: 700 12px "Archivo", sans-serif; letter-spacing: .12em; text-transform: uppercase; opacity: .7; margin: 0 0 8px; }
+  h1 { font: 800 clamp(30px, 9vw, 44px)/1.02 "Archivo Expanded", sans-serif; margin: 0; letter-spacing: -.02em; overflow-wrap: anywhere; text-wrap: balance; }
+  .when { margin: 10px 0 0; font-size: 15px; opacity: .85; }
+  main { max-width: 560px; margin: -56px auto 0; padding: 0 16px 40px; position: relative; z-index: 2; }
+  .card { background: var(--surface-raised); border-radius: 22px; box-shadow: 0 10px 30px rgba(11, 21, 51, .14); overflow: hidden; }
+  .sum { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sum > div { padding: 16px 18px; }
+  .sum > div:nth-child(2n) { border-left: 1px solid var(--line); }
+  .sum > div:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .big > div:first-child { grid-column: 1 / -1; border-left: 0; padding-top: 20px; }
+  .big > div:first-child .v { font-size: clamp(40px, 13vw, 58px); color: var(--brand-text); }
+  .big > div:nth-child(2) { border-top: 1px solid var(--line); border-left: 0; }
+  .big > div:nth-child(3) { border-left: 1px solid var(--line); }
+  .k { font-size: 12px; color: var(--ink-muted); }
+  .v { font: 800 24px/1.1 "Archivo Expanded", sans-serif; font-variant-numeric: tabular-nums; margin-top: 2px; }
+  .v small { font: 600 13px "Archivo", sans-serif; color: var(--ink-muted); margin-left: 3px; }
+  h2 { font: 800 15px "Archivo Expanded", sans-serif; margin: 26px 4px 10px; letter-spacing: .01em; }
+  .days { padding: 6px 0; }
+  .day { display: grid; grid-template-columns: 92px 1fr auto; gap: 12px; align-items: center; padding: 10px 18px; }
+  .day + .day { border-top: 1px solid var(--line); }
+  .dn { font-size: 13px; line-height: 1.25; }
+  .dn b { display: block; font-weight: 700; font-size: 14px; }
+  .track { height: 10px; border-radius: 99px; background: var(--mist); overflow: hidden; }
+  .fill { height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, var(--brand), var(--accent)); transition: width .9s cubic-bezier(.2,.8,.2,1); }
+  .dv { font: 700 14px "Archivo", sans-serif; font-variant-numeric: tabular-nums; text-align: right; min-width: 74px; }
+  .dv small { display: block; font-weight: 500; font-size: 12px; color: var(--ink-muted); }
+  .aw { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .a { background: var(--surface-raised); border-radius: 18px; padding: 14px 16px; box-shadow: var(--shadow-card); }
+  .a .k { font-weight: 600; }
+  .a .who { font: 800 17px/1.2 "Archivo Expanded", sans-serif; margin-top: 6px; overflow-wrap: anywhere; }
+  .a .val { font-size: 13px; color: var(--ink-muted); margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .cta { margin-top: 26px; background: var(--brand); color: var(--on-brand); border-radius: 22px; padding: 20px; display: flex; gap: 14px; align-items: center; text-decoration: none; transition: transform .14s cubic-bezier(.2,.8,.2,1); }
+  .cta:active { transform: scale(.98); }
+  .cta:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .cta img { width: 44px; height: 44px; flex: none; }
+  .cta b { display: block; font: 800 17px "Archivo Expanded", sans-serif; }
+  .cta span { font-size: 14px; opacity: .85; }
+  .note { font-size: 13px; line-height: 1.5; color: var(--ink-muted); margin: 14px 4px 0; text-wrap: pretty; }
+  .empty { padding: 28px 20px 30px; text-align: center; }
+  .empty p { color: var(--ink-muted); margin: 8px 0 0; line-height: 1.5; }
+  .rise { opacity: 0; transform: translateY(10px); animation: rise .6s cubic-bezier(.2,.8,.2,1) forwards; }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .rise { animation: none; opacity: 1; transform: none; } .fill { transition: none; } }
+  @media (prefers-color-scheme: dark) { :root { color-scheme: dark; } }
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="bar"><img src="/img/kaze-napis-bialy.svg" alt="Kaze"><span id="lbl"></span></div>
+  <div class="hero"><p class="over" id="over"></p><h1 id="title">…</h1><p class="when" id="when"></p></div>
+</div>
+<main id="main"></main>
+<script>
+(function () {
+  // dane leżą w samym linku (#base64url z JSON): { n, r, a, b, d: [[data, metry w dół, zjazdy, km]], w: [[klucz, imię, wartość]] }
+  if (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.setAttribute('data-theme', 'dark');
+  var langs = {
+    pl: { lbl: 'Kapsuła Wyjazdu', over: 'Wyjazd', of: 'Wyjazd · {n}', trip: 'Wyjazd', down: 'Metrów w dół', runs: 'Zjazdów', km: 'Kilometrów', days: 'Dni na stoku', perDay: 'Dzień po dniu', avg: 'Zjazdów dziennie', awards: 'Nagrody wyjazdu',
+      aw_down: 'Najwięcej w dół', aw_runs: 'Najwięcej zjazdów', aw_explorer: 'Odkrywca tras', aw_early: 'Pierwsze krzesło', run1: 'zjazd', runN: 'zjazdy', runM: 'zjazdów',
+      cta: 'Twój następny wyjazd w Kaze', ctaD: 'Ekipa na mapie, Twoje zjazdy i takie podsumowanie po każdym wyjeździe.', note: 'Te liczby są zapisane w samym linku. Strona niczego nie przechowuje i nikogo nie śledzi.',
+      none: 'Ten link jest pusty', noneD: 'Otwórz Kapsułę Wyjazdu w aplikacji Kaze i udostępnij ją jeszcze raz.', loc: 'pl-PL' },
+    en: { lbl: 'Trip Capsule', over: 'Trip', of: "{n}'s trip", trip: 'Trip', down: 'Metres down', runs: 'Runs', km: 'Kilometres', days: 'Days on snow', perDay: 'Day by day', avg: 'Runs per day', awards: 'Trip awards',
+      aw_down: 'Most metres down', aw_runs: 'Most runs', aw_explorer: 'Run explorer', aw_early: 'First chair', run1: 'run', runN: 'runs', runM: 'runs',
+      cta: 'Your next trip with Kaze', ctaD: 'Your crew on the map, your runs, and a recap like this after every trip.', note: 'These numbers live in the link itself. The page stores nothing and tracks no one.',
+      none: 'This link is empty', noneD: 'Open the Trip Capsule in the Kaze app and share it again.', loc: 'en-GB' },
+    de: { lbl: 'Reise-Kapsel', over: 'Reise', of: 'Reise von {n}', trip: 'Reise', down: 'Meter abwärts', runs: 'Abfahrten', km: 'Kilometer', days: 'Tage im Schnee', perDay: 'Tag für Tag', avg: 'Abfahrten pro Tag', awards: 'Reise-Awards',
+      aw_down: 'Meiste Meter abwärts', aw_runs: 'Meiste Abfahrten', aw_explorer: 'Pisten-Entdecker:in', aw_early: 'Erster Sessel', run1: 'Abfahrt', runN: 'Abfahrten', runM: 'Abfahrten',
+      cta: 'Deine nächste Reise mit Kaze', ctaD: 'Deine Crew auf der Karte, deine Abfahrten und so ein Rückblick nach jeder Reise.', note: 'Diese Zahlen stecken im Link selbst. Die Seite speichert nichts und verfolgt niemanden.',
+      none: 'Dieser Link ist leer', noneD: 'Öffne die Reise-Kapsel in der Kaze-App und teile sie erneut.', loc: 'de-DE' },
+    cs: { lbl: 'Kapsle výjezdu', over: 'Výjezd', of: 'Výjezd · {n}', trip: 'Výjezd', down: 'Metrů dolů', runs: 'Jízd', km: 'Kilometrů', days: 'Dní na sněhu', perDay: 'Den po dni', avg: 'Jízd za den', awards: 'Ceny výjezdu',
+      aw_down: 'Nejvíc dolů', aw_runs: 'Nejvíc jízd', aw_explorer: 'Objevitel tras', aw_early: 'První sedačka', run1: 'jízda', runN: 'jízdy', runM: 'jízd',
+      cta: 'Tvůj další výjezd s Kaze', ctaD: 'Parta na mapě, tvoje jízdy a takové shrnutí po každém výjezdu.', note: 'Tato čísla jsou uložená přímo v odkazu. Stránka nic neukládá a nikoho nesleduje.',
+      none: 'Tento odkaz je prázdný', noneD: 'Otevři Kapsli výjezdu v aplikaci Kaze a sdílej ji znovu.', loc: 'cs-CZ' },
+    sk: { lbl: 'Kapsula výjazdu', over: 'Výjazd', of: 'Výjazd · {n}', trip: 'Výjazd', down: 'Metrov dole', runs: 'Zjazdov', km: 'Kilometrov', days: 'Dní na snehu', perDay: 'Deň po dni', avg: 'Zjazdov za deň', awards: 'Ceny výjazdu',
+      aw_down: 'Najviac dole', aw_runs: 'Najviac zjazdov', aw_explorer: 'Objaviteľ tratí', aw_early: 'Prvá sedačka', run1: 'zjazd', runN: 'zjazdy', runM: 'zjazdov',
+      cta: 'Tvoj ďalší výjazd s Kaze', ctaD: 'Partia na mape, tvoje zjazdy a takéto zhrnutie po každom výjazde.', note: 'Tieto čísla sú uložené priamo v odkaze. Stránka nič neukladá a nikoho nesleduje.',
+      none: 'Tento odkaz je prázdny', noneD: 'Otvor Kapsulu výjazdu v aplikácii Kaze a zdieľaj ju znova.', loc: 'sk-SK' }
+  };
+  var code = (navigator.language || 'pl').slice(0, 2).toLowerCase();
+  var L = langs[code] || langs.en;
+  document.documentElement.lang = langs[code] ? code : 'en';
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function num(n, d) { return Number(n || 0).toLocaleString(L.loc, { maximumFractionDigits: d || 0, minimumFractionDigits: d || 0 }); }
+  function runs(n) { if (n === 1) return L.run1; var t = n % 10, h = n % 100; return (code === 'pl' || code === 'cs' || code === 'sk') && t >= 2 && t <= 4 && (h < 12 || h > 14) ? L.runN : L.runM; }
+  function dayName(iso, long) { var d = new Date(iso + 'T12:00:00'); return isNaN(d) ? '' : d.toLocaleDateString(L.loc, long ? { day: 'numeric', month: 'long' } : { weekday: 'short' }); }
+  function decode(h) {
+    try {
+      var s = h.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '=';
+      var bin = atob(s), bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i += 1) bytes[i] = bin.charCodeAt(i);
+      var o = JSON.parse(new TextDecoder().decode(bytes));
+      return o && Array.isArray(o.d) ? o : null;
+    } catch (e) { return null; }
+  }
+  $('lbl').textContent = L.lbl;
+  var p = decode((location.hash || '').slice(1).slice(0, 20000));
+  var main = $('main');
+  if (!p || !p.d.length) {
+    $('title').textContent = L.lbl; $('over').textContent = 'Kaze';
+    main.innerHTML = '<div class="card"><div class="empty"><h2 style="margin:0">' + esc(L.none) + '</h2><p>' + esc(L.noneD) + '</p></div></div>';
+    return;
+  }
+  var days = p.d.filter(function (x) { return Array.isArray(x) && /^\d{4}-\d{2}-\d{2}$/.test(x[0]); }).slice(0, 60);
+  var sum = days.reduce(function (a, x) { return { down: a.down + (+x[1] || 0), runs: a.runs + (+x[2] || 0), km: a.km + (+x[3] || 0) }; }, { down: 0, runs: 0, km: 0 });
+  var title = String(p.r || '').slice(0, 60) || L.trip;
+  document.title = 'Kaze: ' + title;
+  $('over').textContent = p.n ? L.of.replace('{n}', String(p.n).slice(0, 40)) : L.over;
+  $('title').textContent = title;
+  $('when').textContent = dayName(p.a, true) + (p.b && p.b !== p.a ? ' – ' + dayName(p.b, true) : '') + ' · ' + new Date((p.b || p.a) + 'T12:00:00').getFullYear();
+  var max = Math.max.apply(null, days.map(function (x) { return +x[1] || 0; }).concat([1]));
+  var html = '<div class="card rise"><div class="sum big">'
+    + '<div><div class="k">' + esc(L.down) + '</div><div class="v" id="downV">0<small>m</small></div></div>'
+    + '<div><div class="k">' + esc(L.runs) + '</div><div class="v">' + num(sum.runs) + '</div></div>'
+    + '<div><div class="k">' + esc(L.km) + '</div><div class="v">' + num(sum.km, 1) + '<small>km</small></div></div>'
+    + '</div><div class="sum" style="border-top:1px solid var(--line)"><div><div class="k">' + esc(L.days) + '</div><div class="v">' + days.length + '</div></div>'
+    + '<div><div class="k">' + esc(L.avg) + '</div><div class="v">' + num(sum.runs / days.length, 1) + '</div></div></div></div>';
+  if (days.length > 1) {
+    html += '<h2 class="rise" style="animation-delay:.08s">' + esc(L.perDay) + '</h2><div class="card days rise" style="animation-delay:.12s">';
+    days.forEach(function (x) {
+      html += '<div class="day"><div class="dn"><b>' + esc(dayName(x[0])) + '</b>' + esc(dayName(x[0], true)) + '</div><div class="track"><div class="fill" data-w="' + Math.round(100 * (+x[1] || 0) / max) + '"></div></div>'
+        + '<div class="dv">' + num(x[1]) + ' m<small>' + num(x[2]) + ' ' + esc(runs(+x[2] || 0)) + '</small></div></div>';
+    });
+    html += '</div>';
+  }
+  var aw = (Array.isArray(p.w) ? p.w : []).filter(function (a) { return Array.isArray(a) && L[a[0]]; }).slice(0, 6);
+  if (aw.length) {
+    html += '<h2 class="rise" style="animation-delay:.16s">' + esc(L.awards) + '</h2><div class="aw rise" style="animation-delay:.2s">';
+    aw.forEach(function (a) { html += '<div class="a"><div class="k">' + esc(L[a[0]]) + '</div><div class="who">' + esc(String(a[1]).slice(0, 40)) + '</div><div class="val">' + esc(String(a[2]).slice(0, 20)) + '</div></div>'; });
+    html += '</div>';
+  }
+  html += '<a class="cta rise" style="animation-delay:.24s" href="/"><img src="/img/kaze-znak-bialy.svg" alt=""><div><b>' + esc(L.cta) + '</b><span>' + esc(L.ctaD) + '</span></div></a>'
+    + '<p class="note">' + esc(L.note) + '</p>';
+  main.innerHTML = html;
+  // licznik metrów w dół i paski dni wjeżdżają po wejściu
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var el = $('downV'), target = Math.round(sum.down), t0 = null;
+  function tick(ts) {
+    if (!t0) t0 = ts;
+    var k = reduce ? 1 : Math.min(1, (ts - t0) / 1100), e = 1 - Math.pow(1 - k, 3);
+    el.innerHTML = num(Math.round(target * e)) + '<small>m</small>';
+    if (k < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+  setTimeout(function () { [].forEach.call(document.querySelectorAll('.fill'), function (f) { f.style.width = f.getAttribute('data-w') + '%'; }); }, reduce ? 0 : 250);
+})();
+</script>
+</body>
+</html>
