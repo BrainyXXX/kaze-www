@@ -44,10 +44,16 @@
   const ray = (p, d, rings) => { let best = Infinity; for (const r of rings) for (let i = 1; i < r.length; i++) { const ax = r[i - 1][0] - p[0], ay = r[i - 1][1] - p[1], bx = r[i][0] - r[i - 1][0], by = r[i][1] - r[i - 1][1], den = d[0] * by - d[1] * bx; if (Math.abs(den) < 1e-9) continue; const t = (ax * by - ay * bx) / den, s = (ax * d[1] - ay * d[0]) / den; if (t > 0 && s >= 0 && s <= 1 && t < best) best = t; } return best; };
   const smooth = (a) => { const m = a.map((_, i) => { const x = a.slice(Math.max(0, i - 1), i + 2).sort((p, q) => p - q); return x[x.length >> 1]; }); return m.map((_, i) => { const x = m.slice(Math.max(0, i - 1), i + 2); return x.reduce((p, q) => p + q, 0) / x.length; }); };
 
-  K.one = async (R, { token, dry, trees = 5200 } = {}) => {
+  // duże ośrodki (Ski amadé, Dolomiti Superski): trasy dzielone na kratki 0,12°, każda liczona osobno; drzewa z największych kratek
+  K.big = async (R, o) => {
+    const P = await K.list(R.id), G = new Map(); P.forEach((p) => { const m = p.geom[p.geom.length >> 1]; const k = Math.floor(m[0] / 0.09) + ':' + Math.floor(m[1] / 0.12); if (!G.has(k)) G.set(k, []); G.get(k).push(p.id); });
+    const sum = { runs: 0, osm: 0, forest: 0, typ: 0 }; for (const ids of G.values()) { const r = await K.one(R, { ...o, trees: 0, only: new Set(ids) }); for (const k in sum) sum[k] += r[k] || 0; } return sum;
+  };
+  K.list = async (rid) => { const out = []; for (let o = 0; ; o += 1000) { const j = await (await fetch(`${SB}/rest/v1/pistes?resort_id=eq.${encodeURIComponent(rid)}&select=id,geom&order=id&offset=${o}&limit=1000`, { headers: H })).json(); out.push(...j); if (j.length < 1000) return out.filter((p) => p.geom?.length > 1); } };
+  K.one = async (R, { token, dry, trees = 5200, only = null } = {}) => {
     const id = encodeURIComponent(R.id);
     const get = async (t, sel) => { const out = []; for (let o = 0; ; o += 1000) { const j = await (await fetch(`${SB}/rest/v1/${t}?resort_id=eq.${id}&select=${sel}&order=id&offset=${o}&limit=1000`, { headers: H })).json(); out.push(...j); if (j.length < 1000) return out; } };
-    const P = (await get('pistes', 'id,difficulty,geom')).filter((p) => p.geom?.length > 1), A = await get('piste_areas', 'id,geom');
+    const P = (await get('pistes', 'id,difficulty,geom')).filter((p) => p.geom?.length > 1 && (!only || only.has(p.id))), A = await get('piste_areas', 'id,geom');
     if (!P.length) return { runs: 0 };
     let a = 90, b = 180, c = -90, e = -180; P.forEach((p) => p.geom.forEach(([la, lo]) => { a = Math.min(a, la); c = Math.max(c, la); b = Math.min(b, lo); e = Math.max(e, lo); }));
     const mpp = PX * Math.cos(((a + c) / 2) * rad), M = Math.ceil(170 / mpp);
