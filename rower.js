@@ -138,13 +138,13 @@ const incOf = (t) => { const v = String(t.incline || ''); if (/^(down|-\s*\d)/.t
 /** Suma metrów w dół i w górę z wygładzonego profilu; drgania mniejsze niż `eps` m to szum modelu terenu, nie górki. */
 function upDown(ele, eps = 4) {
   const e = ele.map((v, i) => { if (!i || i === ele.length - 1) return v; const w = ele.slice(Math.max(0, i - 1), i + 2); return w.reduce((a, b) => a + b, 0) / w.length; });
-  let up = 0, down = 0, ref = e[0], dir = 0, ext = e[0];
+  let up = 0, down = 0, ref = e[0], ext = e[0], dir = 0;
+  const close = () => { if (dir > 0) up += ext - ref; else if (dir < 0) down += ref - ext; };
   for (const v of e) {
-    if (dir >= 0) { if (v > ext) ext = v; else if (ext - v >= eps) { if (ext > ref) up += ext - ref; ref = ext; ext = v; dir = -1; } }
-    if (dir <= 0) { if (v < ext) ext = v; else if (v - ext >= eps) { if (ref > ext) down += ref - ext; ref = ext; ext = v; dir = 1; } }
-    if (dir === 0) { if (v - ref >= eps) { dir = 1; ext = v; } else if (ref - v >= eps) { dir = -1; ext = v; } }
+    if (!dir) { if (Math.abs(v - ref) >= eps) { dir = Math.sign(v - ref); ext = v; } } else if ((v - ext) * dir > 0) ext = v;
+    else if (Math.abs(v - ext) >= eps) { close(); ref = ext; ext = v; dir = -dir; }
   }
-  if (dir > 0) up += ext - ref; else if (dir < 0) down += ref - ext;
+  close();
   return { up: Math.round(up), down: Math.round(down) };
 }
 
@@ -390,6 +390,8 @@ function applyOfficial(files, parks, trails, resorts = []) {
     const cand = parks.filter((p) => !outP.some((q) => q.id === p.id) && ((f.resort_id && p.resort_id === f.resort_id) || (f.lat != null && dist([p.lat, p.lng], [f.lat, f.lng]) < 4000) || score(p) >= Math.max(3, list.length * 0.5)))
       .map((p) => ({ p, s: score(p), n: nameKey(p.name) === nameKey(f.name) ? 1 : 0 })).filter((x) => x.s > 0 || x.n || !list.length).sort((a, b) => b.s - a.s || b.n - a.n);
     let p = cand[0]?.p;
+    // jedyny park w tym ośrodku to ten sam park, nawet gdy nazwy tras w OSM są inne niż na liście
+    if (!p && f.resort_id && files.filter((q) => q.resort_id === f.resort_id).length === 1) p = parks.filter((q) => q.resort_id === f.resort_id && !outP.some((x) => x.id === q.id)).sort((a, b) => (b.trails || 0) - (a.trails || 0))[0];
     if (!p) {
       if (!list.length) { notes.push(`${f.name}: strona nie wymienia tras, pominięty`); continue; } // Bachledka: operator nie potwierdza bike parku
       const r = resorts.find((x) => x.id === f.resort_id);
@@ -400,7 +402,7 @@ function applyOfficial(files, parks, trails, resorts = []) {
     const m = matchOfficial(list, trails.filter((x) => x.park_id === p.id));
     for (const [o, x] of m.both) if (o.color && o.color !== x.color) outT.push({ ...x, color: o.color, scale: /^IMBA/.test(x.scale || '') ? null : x.scale });
     const facts = {}; for (const [k, v] of Object.entries(F)) if (v && v.v != null) facts[k] = { v: v.v, src: v.src || null, until: v.until || null };
-    if (list.length) facts.trails = { v: list.map((o) => { const hit = m.both.find((b) => b[0] === o); return { ...(hit ? { id: hit[1].id } : null), name: hit?.[1].name || prettyOfficial(o.name), color: o.color || null, length_m: o.length_m || null, drop_m: o.drop_m || null, kind: o.kind || null }; }), src: F.url_map?.v || list[0].src || F.url?.v || null, until: null };
+    if (list.length) facts.trails = { v: list.map((o) => { const hit = m.both.find((b) => b[0] === o); return { ...(hit ? { id: hit[1].id } : null), name: hit?.[1].name || prettyOfficial(o.name), color: o.color || hit?.[1].color || null, length_m: o.length_m || null, drop_m: o.drop_m || null, kind: o.kind || null }; }), src: F.url_map?.v || list[0].src || F.url?.v || null, until: null };
     const sources = [...new Set([...Object.values(F).map((v) => v?.src), ...list.map((o) => o.src)].filter(Boolean))].slice(0, 20);
     outP.push({ ...p, name: f.name, kind: f.kind || p.kind, resort_id: p.resort_id || f.resort_id || null, uplift: typeof F.uplift?.v === 'boolean' ? F.uplift.v : null, trails: list.length ? m.both.length + m.only.length + m.extra.filter((x) => x.name && x.kind !== 'uphill').length : p.trails, website: clip(F.url?.v, 300) || p.website, facts, sources, checked_at: f.checked_at });
     if (m.only.length) notes.push(`${f.name}: bez przebiegu w OSM: ${m.only.map((o) => prettyOfficial(o.name)).join(', ')}`);

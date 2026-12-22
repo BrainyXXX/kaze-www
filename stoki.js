@@ -83,9 +83,9 @@
           if (o !== null) {
             const edge = (s) => { for (let m = 1.5; m <= 75; m += 1.5) { const k = o + s * m, X = c0[0] + (nl[0] * k) / mpp, Y = c0[1] + (nl[1] * k) / mpp; if (wood(X, Y) && wood(X + (nl[0] * s * 4.5) / mpp, Y + (nl[1] * s * 4.5) / mpp)) return m; } return null; };
             let x = edge(1), y = edge(-1);
-            if (x != null && y != null && x + y <= 140) { S.forest++; return [Math.max(2, x + o), Math.max(2, y - o)]; }
+            if (x != null && y != null && x + y <= 140) { S.forest++; return [x + o, y - o]; }
             if (x != null && x > 42) x = null; if (y != null && y > 42) y = null;
-            if (x != null || y != null) { S.forest++; if (x == null) x = Math.max(T / 3, T - y); else y = Math.max(T / 3, T - x); return [Math.max(2, x + o), Math.max(2, y - o)]; }
+            if (x != null || y != null) { S.forest++; if (x == null) x = Math.max(T / 3, T - y); else y = Math.max(T / 3, T - x); return [x + o, y - o]; }
           }
         }
         S.typ++; return [T / 2, T / 2];
