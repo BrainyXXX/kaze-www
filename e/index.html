@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#2347d8">
+<title>Zaproszenie do ekipy w Kaze</title>
+<!-- karta linku w WhatsAppie i iMessage: bez imion, bo tę stronę dostaje każdy bot -->
+<meta property="og:title" content="Zaproszenie do ekipy w Kaze">
+<meta property="og:description" content="Dołącz, a zobaczycie się na mapie stoku.">
+<meta property="og:image" content="https://kazeapp.pl/img/og.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preload" href="/fonts/ArchivoExpanded.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://jkjuuslfqgvywtmrsuwy.supabase.co" crossorigin>
+<script>try{if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<link rel="stylesheet" href="/css/tokens.css">
+<style>
+  html, body { margin: 0; background: var(--surface); color: var(--ink); font-family: var(--font-text); -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  ::selection { background: var(--accent); color: var(--on-accent); }
+  body { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; background: #2347d8; }
+  [data-theme="dark"] body { background: #132e86; }
+  .top { flex: 1 0 auto; width: 100%; max-width: 520px; margin: 0 auto; padding: max(18px, env(safe-area-inset-top)) 24px 26px; color: #fffffb; display: flex; flex-direction: column; }
+  .logo { height: 24px; width: 85px; display: block; }
+  .scene { flex: 1 1 150px; min-height: 130px; max-height: 260px; margin: 18px 0 16px; position: relative; }
+  .scene svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .over { margin: 0; font: 600 19px/1.35 var(--font-text); opacity: .88; text-wrap: balance; }
+  h1 { margin: 6px 0 0; font: 800 clamp(1.9rem, 9.4vw, 2.75rem)/1.08 var(--font-display); letter-spacing: -.02em; text-wrap: balance; overflow-wrap: anywhere; }
+  .lead { margin: 10px 0 0; font-size: 17px; line-height: 1.45; opacity: .88; text-wrap: pretty; }
+  .sheet { background: var(--surface); color: var(--ink); border-radius: 28px 28px 0 0; padding: 22px 0 max(22px, env(safe-area-inset-bottom)); }
+  .in { max-width: 520px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .code { display: block; width: 100%; border: 0; border-radius: 18px; background: var(--mist); color: var(--ink); padding: 14px 10px 12px; text-align: center; cursor: pointer; font: inherit; transition: transform var(--dur-fast) var(--ease-out); }
+  .code b { display: block; font: 800 clamp(1.4rem, 7.9vw, 2.25rem)/1.15 var(--font-display); letter-spacing: .04em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .code i { font-style: normal; display: inline-block; width: .4em; }
+  .code span { display: block; margin-top: 5px; font: 500 14px/1.3 var(--font-text); color: var(--ink-muted); }
+  .btn { display: flex; align-items: center; justify-content: center; min-height: 58px; padding: 8px 18px; border: 0; border-radius: 16px; font: 700 17px/1.2 var(--font-text); text-align: center; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform var(--dur-fast) var(--ease-out); }
+  .btn:active, .code:active { transform: scale(.98); }
+  .btn:focus-visible, .code:focus-visible, a:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+  .p { background: var(--brand); color: var(--on-brand); }
+  .s { background: transparent; color: var(--brand-text); box-shadow: inset 0 0 0 1.5px var(--line); }
+  .note { margin: 2px 0 0; font-size: 15px; line-height: 1.5; color: var(--ink-muted); text-wrap: pretty; }
+  .foot { margin: 4px 0 0; font-size: 13px; line-height: 1.5; color: var(--ink-muted); }
+  .foot a { color: inherit; }
+  .wait .over, .wait h1 { color: transparent; background: rgba(255,255,251,.2); border-radius: 10px; width: max-content; max-width: 100%; }
+  @media (prefers-reduced-motion: no-preference) {
+    .r { offset-rotate: 0deg; animation: ride var(--d) linear var(--w, 0s) infinite; }
+    .r1 { offset-path: path("M228 40 L262 74 L236 108 L282 146 L258 186"); --d: 5.2s; }
+    .r2 { offset-path: path("M196 42 L164 78 L198 112 L146 150 L168 186"); --d: 6.4s; --w: -2s; }
+    .r3 { offset-path: path("M72 186 L200 34"); --d: 7s; --w: -3.4s; }
+    .r1, .r2, .r3 { transform: none; }
+    @keyframes ride { 0% { offset-distance: 0%; opacity: 0 } 6% { opacity: 1 } 92% { opacity: 1 } 100% { offset-distance: 100%; opacity: 0 } }
+    .known .over, .known h1, .known .lead { animation: up .42s var(--ease-out) both; }
+    .known h1 { animation-delay: .04s } .known .lead { animation-delay: .08s }
+    @keyframes up { from { opacity: 0; transform: translateY(10px) } }
+  }
+  @media (prefers-reduced-motion: reduce) { .btn, .code { transition: none } }
+</style>
+</head>
+<body>
+<div class="top wait" id="top">
+  <a href="/" aria-label="Kaze"><img class="logo" src="/img/kaze-napis-bialy.svg" alt="Kaze" width="85" height="24"></a>
+  <div class="scene" aria-hidden="true">
+    <svg viewBox="0 0 340 200" preserveAspectRatio="xMidYMid meet">
+      <path d="M0 200 L0 128 L204 18 L340 96 L340 200 Z" fill="#fffffb"/><path d="M204 18 L340 96 L340 200 L252 200 Z" fill="#e3e9fa"/>
+      <g fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M196 42 L164 78 L198 112 L146 150 L168 186" stroke="#0ea5e9"/><path d="M212 40 L206 78 L190 120 L212 186" stroke="#18181b"/><path d="M228 40 L262 74 L236 108 L282 146 L258 186" stroke="#ef4444"/></g>
+      <path d="M72 186 L200 34" stroke="#0b1533" stroke-width="1.5"/>
+      <g class="r r1" transform="translate(262 74)"><circle r="11" fill="#fffffb"/><circle r="9" fill="#b3282d"/></g>
+      <g class="r r2" transform="translate(198 112)"><circle r="11" fill="#fffffb"/><circle r="9" fill="#1d7a46"/></g>
+      <g class="r r3" transform="translate(136 110)"><circle r="10" fill="#fffffb"/><circle r="8" fill="#7056b8"/></g>
+      <g transform="translate(200 98)"><circle r="14" fill="#fffffb"/><circle r="11" fill="#f596aa"/></g>
+    </svg>
+  </div>
+  <p class="over" id="over">Zaproszenie</p>
+  <h1 id="h1">Ekipa w Kaze</h1>
+  <p class="lead" id="lead"></p>
+</div>
+<main class="sheet"><div class="in">
+  <button class="code" id="code" type="button" hidden><b id="num"></b><span id="cap" aria-live="polite"></span></button>
+  <a class="btn p" id="get" href="/pobierz/">Pobierz Kaze</a>
+  <a class="btn s" id="open" href="/" hidden></a>
+  <p class="note" id="note"></p>
+  <p class="foot"><span id="priv"></span> <a id="privA" href="/aplikacja/prywatnosc/"></a></p>
+  <noscript><p class="note">Skopiuj kod z końca adresu tej strony, zainstaluj Kaze i wklej go po zalogowaniu.</p></noscript>
+</div></main>
+<script src="/js/live.js"></script>
+<script>
+(function () {
+  // /e/?c=KOD (z apki) i /e/KOD (przez 404.html). Z zainstalowanym Kaze iPhone otwiera od razu apkę, ta strona jest dla reszty.
+  var API = 'https://jkjuuslfqgvywtmrsuwy.supabase.co/rest/v1/rpc/invite_peek', KEY = 'sb_publishable_B35ph5XyCe3YZtds4O1lnw_lZm8JNqf';
+  var T = {
+    pl: { from: '{n} zaprasza do ekipy', any: 'Zaproszenie do ekipy', anyT: 'Dołącz do ekipy w Kaze', lead: 'Zobaczycie się na mapie stoku, gdy jeździcie.', cap: 'Kod zaproszenia. Dotknij, żeby skopiować', capSix: 'Kod ekipy. Dotknij, żeby skopiować', copied: 'Skopiowano',
+      get: 'Skopiuj kod i pobierz Kaze', copy: 'Skopiuj kod', open: 'Mam już Kaze', note: 'Po instalacji wklej kod i zaloguj się. {n} wpuści cię jednym dotknięciem.', noteAny: 'Po instalacji wklej kod i zaloguj się. Ktoś z ekipy cię wpuści.',
+      android: 'Kaze działa na razie tylko na iPhonie. Zostaw e-mail, a damy znać, gdy będzie wersja na Androida.', androidB: 'Zostaw e-mail', desk: 'Otwórz ten link na iPhonie albo wklej tam kod.',
+      dead: 'To zaproszenie już nie działa', deadP: 'Link jest ważny 7 dni albo ktoś go wyłączył.', deadN: 'Poproś o nowy link osobę, która cię zaprosiła.', bad: 'Ten link jest niepełny', badP: 'Poproś o wysłanie go jeszcze raz.', getOnly: 'Pobierz Kaze',
+      priv: 'Ta strona zna tylko imię i nazwę ekipy.', privA: 'Prywatność', url: '/aplikacja/prywatnosc/' },
+    en: { from: '{n} invites you to a crew', any: 'Crew invite', anyT: 'Join the crew on Kaze', lead: 'You’ll see each other on the slope map while riding.', cap: 'Invite code. Tap to copy', capSix: 'Crew code. Tap to copy', copied: 'Copied',
+      get: 'Copy the code and get Kaze', copy: 'Copy the code', open: 'I already have Kaze', note: 'After installing, paste the code and sign in. {n} lets you in with one tap.', noteAny: 'After installing, paste the code and sign in. Someone in the crew will let you in.',
+      android: 'Kaze is only on iPhone for now. Leave your email and we’ll tell you when the Android version is ready.', androidB: 'Leave your email', desk: 'Open this link on an iPhone or paste the code there.',
+      dead: 'This invite no longer works', deadP: 'Links last 7 days, or someone turned this one off.', deadN: 'Ask the person who invited you for a new link.', bad: 'This link is incomplete', badP: 'Ask them to send it again.', getOnly: 'Get Kaze',
+      priv: 'This page only knows the first name and the crew name.', privA: 'Privacy', url: '/aplikacja/privacy/' },
+    de: { from: '{n} lädt dich in eine Crew ein', any: 'Crew-Einladung', anyT: 'Komm in die Crew bei Kaze', lead: 'Beim Fahren seht ihr euch auf der Pistenkarte.', cap: 'Einladungscode. Zum Kopieren tippen', capSix: 'Crew-Code. Zum Kopieren tippen', copied: 'Kopiert',
+      get: 'Code kopieren und Kaze laden', copy: 'Code kopieren', open: 'Ich habe Kaze schon', note: 'Nach der Installation den Code einfügen und anmelden. {n} lässt dich mit einem Tipp rein.', noteAny: 'Nach der Installation den Code einfügen und anmelden. Jemand aus der Crew lässt dich rein.',
+      android: 'Kaze gibt es vorerst nur fürs iPhone. Hinterlass deine E-Mail, wir melden uns, sobald die Android-Version da ist.', androidB: 'E-Mail hinterlassen', desk: 'Öffne diesen Link auf dem iPhone oder füge den Code dort ein.',
+      dead: 'Diese Einladung gilt nicht mehr', deadP: 'Links gelten 7 Tage, oder jemand hat diesen abgeschaltet.', deadN: 'Bitte die Person, die dich eingeladen hat, um einen neuen Link.', bad: 'Dieser Link ist unvollständig', badP: 'Lass ihn dir noch einmal schicken.', getOnly: 'Kaze laden',
+      priv: 'Diese Seite kennt nur den Vornamen und den Namen der Crew.', privA: 'Datenschutz', url: '/aplikacja/privacy/' },
+    cs: { from: '{n} tě zve do party', any: 'Pozvánka do party', anyT: 'Přidej se k partě v Kaze', lead: 'Když jezdíte, uvidíte se na mapě svahu.', cap: 'Kód pozvánky. Klepnutím ho zkopíruješ', capSix: 'Kód party. Klepnutím ho zkopíruješ', copied: 'Zkopírováno',
+      get: 'Zkopírovat kód a stáhnout Kaze', copy: 'Zkopírovat kód', open: 'Kaze už mám', note: 'Po instalaci vlož kód a přihlas se. {n} tě pustí jedním klepnutím.', noteAny: 'Po instalaci vlož kód a přihlas se. Někdo z party tě pustí.',
+      android: 'Kaze je zatím jen pro iPhone. Nech nám e-mail a dáme vědět, až bude verze pro Android.', androidB: 'Nechat e-mail', desk: 'Otevři tenhle odkaz na iPhonu nebo tam vlož kód.',
+      dead: 'Tahle pozvánka už neplatí', deadP: 'Odkaz platí 7 dní, nebo ho někdo vypnul.', deadN: 'Požádej o nový odkaz toho, kdo tě pozval.', bad: 'Tenhle odkaz není celý', badP: 'Ať ti ho pošlou ještě jednou.', getOnly: 'Stáhnout Kaze',
+      priv: 'Tahle stránka zná jen křestní jméno a název party.', privA: 'Soukromí', url: '/aplikacja/privacy/' },
+    sk: { from: '{n} ťa pozýva do partie', any: 'Pozvánka do partie', anyT: 'Pridaj sa k partii v Kaze', lead: 'Keď jazdíte, uvidíte sa na mape svahu.', cap: 'Kód pozvánky. Ťuknutím ho skopíruješ', capSix: 'Kód partie. Ťuknutím ho skopíruješ', copied: 'Skopírované',
+      get: 'Skopírovať kód a stiahnuť Kaze', copy: 'Skopírovať kód', open: 'Kaze už mám', note: 'Po inštalácii vlož kód a prihlás sa. {n} ťa pustí jedným ťuknutím.', noteAny: 'Po inštalácii vlož kód a prihlás sa. Niekto z partie ťa pustí.',
+      android: 'Kaze je zatiaľ len pre iPhone. Nechaj nám e-mail a dáme vedieť, keď bude verzia pre Android.', androidB: 'Nechať e-mail', desk: 'Otvor tento odkaz na iPhone alebo tam vlož kód.',
+      dead: 'Táto pozvánka už neplatí', deadP: 'Odkaz platí 7 dní alebo ho niekto vypol.', deadN: 'Popros o nový odkaz toho, kto ťa pozval.', bad: 'Tento odkaz nie je celý', badP: 'Nech ti ho pošlú ešte raz.', getOnly: 'Stiahnuť Kaze',
+      priv: 'Táto stránka pozná len krstné meno a názov partie.', privA: 'Súkromie', url: '/aplikacja/privacy/' }
+  };
+  var q = new URLSearchParams(location.search), lang = '';
+  try { lang = q.get('lang') || localStorage.getItem('kaze-lang') || ''; } catch (e) {}
+  if (!T[lang]) lang = [].concat(navigator.languages || [], navigator.language || []).map(function (l) { return String(l).slice(0, 2).toLowerCase().replace('cz', 'cs'); }).filter(function (l) { return T[l]; })[0] || 'en';
+  var L = T[lang], $ = function (id) { return document.getElementById(id); }, put = function (id, x) { $(id).textContent = x; };
+  document.documentElement.lang = lang;
+  var ua = navigator.userAgent, android = /Android/i.test(ua), ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var code = (q.get('c') || '').toUpperCase().replace(/[^A-Z0-9]/g, ''), ten = /^[A-HJKMNP-Z2-9]{10}$/.test(code), six = /^[A-HJKMNP-Z2-9]{6}$/.test(code);
+  document.title = 'Kaze: ' + L.any.toLowerCase();
+  put('priv', L.priv); put('privA', L.privA); $('privA').href = L.url; put('get', L.getOnly);
+
+  function show(cls, over, h, lead) { var t = $('top'); t.className = 'top ' + cls; $('over').hidden = !over; put('over', over || ''); put('h1', h); put('lead', lead); }
+  function dead(h, p, n) { show('known', '', h, p); $('code').hidden = $('open').hidden = true; $('note').textContent = n || ''; $('get').onclick = null; $('get').href = store(); put('get', L.getOnly); }
+  function store() { return window.KAZE_LIVE ? 'https://apps.apple.com/app/id6846825416' : '/pobierz/'; }
+  function names(by, crew) {
+    show('known', by ? L.from.replace('{n}', by) : L.any, crew, L.lead);
+    if (ios) put('note', by ? L.note.replace('{n}', by) : L.noteAny);
+    document.title = 'Kaze: ' + crew;
+  }
+  if (!ten && !six) { dead(L.bad, L.badP); return; }
+
+  $('num').innerHTML = ten ? code.slice(0, 5) + '<i></i>' + code.slice(5) : code; // tylko znaki z alfabetu kodów
+  $('code').setAttribute('aria-label', (ten ? L.cap : L.capSix) + ': ' + code.split('').join(' '));
+  put('cap', ten ? L.cap : L.capSix); $('code').hidden = false;
+  function copy() {
+    var old = function () { var a = document.createElement('textarea'); a.value = code; a.style.cssText = 'position:fixed;top:0;opacity:0;font-size:16px'; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); } catch (e) {} a.remove(); };
+    var done = function () { put('cap', L.copied); setTimeout(function () { put('cap', ten ? L.cap : L.capSix); }, 2200); };
+    try { return navigator.clipboard.writeText(code).catch(old).then(done); } catch (e) { old(); done(); return Promise.resolve(); }
+  }
+  $('code').onclick = copy;
+  if (ios) {
+    put('get', L.get); $('get').href = store();
+    $('get').onclick = function (e) { e.preventDefault(); var go = function () { location.href = store(); }, tm = setTimeout(go, 900); copy().then(function () { clearTimeout(tm); setTimeout(go, 120); }); };
+    put('open', L.open); $('open').href = 'kaze://e/' + code; $('open').hidden = false;
+    put('note', L.noteAny);
+  } else if (android) { put('get', L.androidB); $('get').href = '/#zapis'; put('note', L.android); }
+  else { put('get', L.copy); $('get').href = '#'; $('get').onclick = function (e) { e.preventDefault(); copy(); }; put('note', L.desk); }
+
+  // stały kod ekipy nie zdradza nikomu, czyja to ekipa
+  if (six) { show('known', L.any, L.anyT, L.lead); return; }
+  var shown = false, plain = setTimeout(function () { if (!shown) show('known', L.any, L.anyT, L.lead); }, 3500);
+  fetch(API, { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_token: code }), cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw r; return r.json(); })
+    .then(function (rows) { shown = true; clearTimeout(plain); var x = rows && rows[0]; if (x && x.crew_name) names(x.by_name || '', x.crew_name); else dead(L.dead, L.deadP, L.deadN); })
+    .catch(function () { shown = true; clearTimeout(plain); show('known', L.any, L.anyT, L.lead); });
+})();
+</script>
+</body>
+</html>

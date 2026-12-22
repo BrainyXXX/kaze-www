@@ -108,9 +108,10 @@
     <a href="/" data-t="home">Strona główna</a>
   </footer>
 </div>
+<script src="/js/live.js"></script>
 <script>
-// Gdy Apple zatwierdzi Kaze: LIVE = true (przycisk prowadzi do App Store, na komputerze widać kod QR).
-const LIVE = false;
+// Gdy Apple zatwierdzi Kaze: KAZE_LIVE = true w js/live.js (przycisk prowadzi do App Store, na komputerze widać kod QR).
+const LIVE = window.KAZE_LIVE === true;
 const STORE = 'https://apps.apple.com/app/id6846825416';
 const T = {
   pl: {},
