@@ -7,7 +7,7 @@
 // Postęp: __kz25.stat, dziennik: __kz25.log
 (function () {
   const OSM = 'https://tiles.openskimap.org/geojson/';
-  const OVER = ['https://overpass.private.coffee/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter'];
+  const OVER = ['https://overpass-api.de/api/interpreter', 'https://overpass-api.de/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter'];
   const SB = 'https://jkjuuslfqgvywtmrsuwy.supabase.co', KEY = 'sb_publishable_B35ph5XyCe3YZtds4O1lnw_lZm8JNqf';
   const H = { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' };
   const DEAD = new Set(['abandoned', 'disused', 'proposed', 'planned', 'construction']);
@@ -143,15 +143,20 @@
     const rs = (await table('id,kind,country,min_lat,min_lng,max_lat,max_lng')).filter((r) => r.min_lat != null && r.max_lng - r.min_lng < 1.5);
     const T = new Map();
     rs.forEach((r) => { const k = `${Math.floor((r.min_lat + r.max_lat) / 2)},${Math.floor((r.min_lng + r.max_lng) / 2)}`; if (!T.has(k)) T.set(k, []); T.get(k).push(r); });
-    const tiles = [...T.entries()].sort((a, b) => b[1].length - a[1].length); S.tiles = tiles.length;
+    const W = { PL: 0, SK: 1, CZ: 1, AT: 2, IT: 2, SI: 3, CH: 3, DE: 3, FR: 3, AD: 4, ES: 4, UA: 4, RO: 4, BG: 4, HR: 4, SE: 5, NO: 5, FI: 5 };
+    const rank = (l) => Math.min(...l.map((r) => W[r.country] ?? 9));
+    const tiles = [...T.entries()].sort((a, b) => rank(a[1]) - rank(b[1]) || b[1].length - a[1].length); S.tiles = tiles.length;
     const seen = new Set(); let out = [];
     const flush = async (force) => { while (out.length >= 500 || (force && out.length)) { const part = out.splice(0, 500); if (!dry) S.sent += await rpc(token, { p_places: part }); } };
     let srv = 0;
     for (let i = from; i < tiles.length && i < from + max; i++) {
       const [key, list] = tiles[i], [la, lo] = key.split(',').map(Number); S.at = i;
-      const sel = (kv, bb) => { const [k, v] = kv.split('='); return `nwr["${k}"="${v}"](${bb});`; };
-      const near = list.map((r) => [r.min_lat - 0.008, r.min_lng - 0.012, r.max_lat + 0.008, r.max_lng + 0.012].map((x) => x.toFixed(4)).join(','));
-      const q = `[out:json][timeout:90];(${FAR.map((x) => sel(x, `${la},${lo},${la + 1},${lo + 1}`)).join('')}${near.flatMap((bb) => NEAR.map((x) => sel(x, bb))).join('')});out center tags 6000;`;
+      const grp = (list) => { const m = {}; list.forEach((x) => { const [k, v] = x.split('='); (m[k] = m[k] || []).push(v); }); return m; };
+      const sel = (list, bb) => Object.entries(grp(list)).map(([k, v]) => (v.length > 1 ? `nwr["${k}"~"^(${v.join('|')})$"](${bb});` : `nwr["${k}"="${v[0]}"](${bb});`)).join('');
+      // prostokąty ośrodków, które na siebie zachodzą, łączymy w jeden
+      let box = list.map((r) => [r.min_lat - 0.008, r.min_lng - 0.012, r.max_lat + 0.008, r.max_lng + 0.012]);
+      for (let again = true; again;) { again = false; outer: for (let p = 0; p < box.length; p++) for (let q = p + 1; q < box.length; q++) { const A = box[p], B = box[q]; if (A[0] <= B[2] && B[0] <= A[2] && A[1] <= B[3] && B[1] <= A[3]) { box[p] = [Math.min(A[0], B[0]), Math.min(A[1], B[1]), Math.max(A[2], B[2]), Math.max(A[3], B[3])]; box.splice(q, 1); again = true; break outer; } } }
+      const q = `[out:json][timeout:60];(${sel(FAR, `${la},${lo},${la + 1},${lo + 1}`)}${box.map((bb) => sel(NEAR, bb.map((x) => x.toFixed(4)).join(','))).join('')});out center tags 9000;`;
       let j = null;
       for (let t = 0; t < 6 && !j; t++) {
         try { const r = await fetch(OVER[srv % OVER.length], { method: 'POST', body: 'data=' + encodeURIComponent(q), headers: { 'Content-Type': 'application/x-www-form-urlencoded' } }); if (r.ok) j = await r.json(); else { srv++; await sleep(4000 + t * 4000); } } catch (e) { srv++; await sleep(4000); }
