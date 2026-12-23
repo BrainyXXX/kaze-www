@@ -191,9 +191,10 @@
   }
   var slow = 0, seenF = 0;
   function pace(dt) { // rozdzielczość pod możliwości telefonu; 30 kl./s z trybu oszczędzania to jeszcze nie „za wolno”
-    if (!risen || D.hidden || !running) return; seenF++; slow = mix(slow || dt, dt, 0.05); if (seenF < 60) return;
-    var q = quality; if (slow > 0.043 && quality > 0.64) { if (lastSlow && slow > lastSlow * 0.93) { seenF = -600; lastSlow = 0; q = Math.min(1, quality / 0.8); } else { lastSlow = slow; q = Math.max(0.64, quality * 0.8); } } else if (slow < 0.019 && quality < 1 && seenF > 400) q = Math.min(1, quality / 0.9); else return;
-    if (q === quality) return; quality = q; seenF = Math.min(seenF, 0); G.size(stage.clientWidth, stage.clientHeight, dpr());
+    if (!risen || D.hidden || !running) return; seenF++; slow = mix(slow || dt, dt, 0.05); if (seenF < 60) return; var q = quality;
+    if (slow > 0.043) { if (lastSlow && slow > lastSlow * 0.93) { q = Math.min(1, quality / 0.8); seenF = -900; lastSlow = 0; } else if (quality > 0.65) { lastSlow = slow; q = Math.max(0.64, quality * 0.8); seenF = 0; } else return; }
+    else { lastSlow = 0; if (slow < 0.019 && quality < 1 && seenF > 400) { q = Math.min(1, quality / 0.9); seenF = 0; } else return; }
+    if (q === quality) return; quality = q; G.size(stage.clientWidth, stage.clientHeight, dpr());
   }
   var lastSlow = 0;
   function step(dt, now) {
@@ -303,7 +304,7 @@
   function filmUI() { scrub.value = film.t; scrub.style.setProperty('--p', ((film.t - 540) / 4).toFixed(2) + '%'); set(reelT, hhmm(film.t)); scrub.setAttribute('aria-valuetext', hhmm(film.t)); }
   play.addEventListener('click', function () { film.user = true; if (!film.play && film.t >= 939) film.t = 540; setPlay(!film.play); });
   scrub.addEventListener('input', function () { film.user = true; setPlay(false); film.t = +scrub.value; filmUI(); tick(); });
-  function filmStep(dt) { if (film.play && !paused) { film.t += dt * 17; if (film.t >= 940) { film.t = 940; setPlay(false); } filmUI(); if (cur.i === IX.film) set(hourEl, hhmm(film.t)); } }
+  function filmStep(dt) { if (film.play) { film.t += dt * 17; if (film.t >= 940) { film.t = 940; setPlay(false); } filmUI(); if (cur.i === IX.film) set(hourEl, hhmm(film.t)); } }
   renders.push(function () { setPlay(film.play); });
 
   /* ---------- pora roku ---------- */
@@ -313,13 +314,13 @@
   var seaBox = $('.season'), seaW = 0;
   function seasonFit(st) { // koniec suwaka = brzeg makiety, więc kropka stoi dokładnie nad granicą śniegu
     var a = G.project(st.tx - st.wd[0] * 2.72, st.ty - st.wd[1] * 2.72, 0.3), b = G.project(st.tx + st.wd[0] * 2.72, st.ty + st.wd[1] * 2.72, 0.3); if (!a || !b) return;
-    var l = Math.max(mob ? 20 : 24, a.x - 14), r = Math.min(stage.clientWidth - (mob ? 20 : 24), b.x + 14), k = Math.round(l) + '|' + Math.round(r); if (k === seaW) return; seaW = k; seaBox.style.marginLeft = (l - (innerWidth - seaBox.parentNode.clientWidth) / 2 - parseFloat(getComputedStyle(seaBox.parentNode).paddingLeft)).toFixed(0) + 'px'; seaBox.style.width = (r - l).toFixed(0) + 'px';
+    var l = Math.max(mob ? 20 : 24, a.x - 14), r = Math.min(stage.clientWidth - (mob ? 20 : vh <= 500 ? 70 : 24), b.x + 14), k = Math.round(l) + '|' + Math.round(r); if (k === seaW) return; seaW = k; seaBox.style.marginLeft = (l - (innerWidth - seaBox.parentNode.clientWidth) / 2 - parseFloat(getComputedStyle(seaBox.parentNode).paddingLeft)).toFixed(0) + 'px'; seaBox.style.width = (r - l).toFixed(0) + 'px';
   }
   function autoSeason() { if (RM) { wipe = 60; sea.value = 60; seaUI(); return; } var t0 = performance.now(); (function f(n) { if (seasonUser) return; var u = clamp((n - t0) / 2600, 0, 1); u = u * u * (3 - 2 * u); wipe = u * 64; sea.value = wipe; seaUI(); if (u < 1) requestAnimationFrame(f); })(t0); }
   renders.push(seaUI);
 
   /* ---------- palec i mysz ---------- */
-  stage.addEventListener('pointerdown', function (e) { if (!G || e.button) return; held = { x: e.clientX, y: e.clientY, d: drag, t: performance.now(), lx: e.clientX, lt: performance.now(), mv: false }; dragV = 0; try { stage.setPointerCapture(e.pointerId); } catch (x) {} });
+  stage.addEventListener('pointerdown', function (e) { if (!G || e.button || e.target.closest('.ctl')) return; held = { x: e.clientX, y: e.clientY, d: drag, t: performance.now(), lx: e.clientX, lt: performance.now(), mv: false }; dragV = 0; try { stage.setPointerCapture(e.pointerId); } catch (x) {} });
   stage.addEventListener('pointermove', function (e) { if (!held) return; var dx = e.clientX - held.x, n = performance.now(); if (Math.abs(dx) > 6) { held.mv = true; stage.classList.add('is-drag'); if (hint) hint.classList.add('is-gone'); } if (!held.mv) return; var k = mob ? 0.42 : 0.2; drag = held.d + dx * k; dragV = mix(dragV, (e.clientX - held.lx) * k / Math.max(0.008, (n - held.lt) / 1000), 0.4); held.lx = e.clientX; held.lt = n; });
   function up(e) { if (!held) return; var h = held; held = null; stage.classList.remove('is-drag'); if (performance.now() - h.lt > 90) dragV = 0; dragV = clamp(dragV, -160, 160); if (e.type === 'pointerup' && !h.mv && Math.abs(e.clientY - h.y) < 10 && cur && CH[cur.i].k === 'zbiorka' && cur.u < 0.5) { var r = stage.getBoundingClientRect(), p = G.pick(e.clientX - r.left, e.clientY - r.top); if (p) setMeet(p[0], p[1]); } }
   stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
@@ -328,22 +329,23 @@
   var pBtn = $('[data-pause]'); function pUI() { pBtn.setAttribute('aria-label', t(paused ? 'ctl_g' : 'ctl_p')); $('[data-pause-i]').setAttribute('d', paused ? 'M8 5l11 7-11 7z' : 'M8.5 5v14M15.5 5v14'); story.classList.toggle('is-paused', paused); }
   pBtn.addEventListener('click', function () { paused = !paused; if (paused) setPlay(false); pUI(); }); renders.push(pUI);
   // klawiatura: fokus w scenie, której nie widać, przewija do niej
-  story.addEventListener('focusin', function (e) { var c = CH.filter(function (x) { return x.el.contains(e.target); })[0]; if (c && !mob && c.on !== 1 && c !== CH[0]) scrollTo({ top: c.a + 4, behavior: 'auto' }); });
+  story.addEventListener('focusin', function (e) { var c = CH.filter(function (x) { return x.el.contains(e.target); })[0]; if (c && !mob && c.on !== 1 && c !== CH[0] && e.target.matches(':focus-visible')) scrollTo({ top: c.a + 4, behavior: 'auto' }); });
 
   /* ---------- start ---------- */
   function sync() { var r = story.getBoundingClientRect(), go = !!G && G.ready && !D.hidden && r.bottom > 0; if (go && !running) { running = true; last = 0; requestAnimationFrame(frame); } if (!go) running = false; }
   var tk = false; addEventListener('scroll', function () { if (tk) return; tk = true; requestAnimationFrame(function () { tk = false; tick(); sync(); }); }, { passive: true });
   var rz = 0, rw = 0; addEventListener('resize', function () { if (mob && innerWidth === rw && Math.abs(innerHeight - vh) < 130) return; rw = innerWidth; clearTimeout(rz); rz = setTimeout(layout, 120); }); D.addEventListener('visibilitychange', sync);
+  var lostT = 0, swapped = false;
   function fail() {
-    G = null; loaded = false; running = false; story.classList.remove('on3d'); story.classList.add('no3d'); $$('[data-no3d]').forEach(function (e) { e.setAttribute('data-i18n', e.getAttribute('data-no3d')); e.innerHTML = t(e.getAttribute('data-no3d')); });
+    G = null; loaded = false; running = false; story.classList.remove('on3d'); story.classList.add('no3d'); if (!swapped) $$('[data-no3d]').forEach(function (e) { e.setAttribute('data-was', e.getAttribute('data-i18n')); }); swapped = true; $$('[data-no3d]').forEach(function (e) { e.setAttribute('data-i18n', e.getAttribute('data-no3d')); e.innerHTML = t(e.getAttribute('data-no3d')); });
     set(rSpd, 66); set(rDown, 377); set(rAlt, 634); layout();
   }
-  function make() { try { return W.KazeGora(cv, { base: 'gora/', v: W.KAZE_V, small: Math.min(innerWidth, innerHeight) < 600, onLost: function () { G = null; loaded = false; running = false; story.classList.remove('on3d'); }, onBack: start3d, keep: /[?&]kadr/.test(location.search) }); } catch (e) { return null; } }
-  function start3d() { g0 = make(); if (!g0) { fail(); return; } var me = g0; me.load.then(function () { if (me !== g0) return; loaded = true; begin(); }).catch(function (e) { if (W.console) console.warn('Kaze 3D:', e && e.message); if (me === g0) fail(); }); }
+  function make() { try { return W.KazeGora(cv, { base: 'gora/', v: W.KAZE_V, small: Math.min(innerWidth, innerHeight) < 600, onLost: function () { G = null; loaded = false; running = false; story.classList.remove('on3d'); clearTimeout(lostT); lostT = setTimeout(fail, 4000); }, onBack: function () { clearTimeout(lostT); start3d(); }, keep: /[?&]kadr/.test(location.search) }); } catch (e) { return null; } }
+  function start3d() { g0 = make(); if (!g0) { fail(); return; } var me = g0; me.load.then(function () { if (me !== g0) return; loaded = true; begin(); }).catch(function (e) { if (W.console) console.warn('Kaze 3D:', e && e.message); if (me === g0 && !(e && e.message === 'gl')) fail(); }); }
   var g0 = null;
   var introDone = !H.classList.contains('intro'), loaded = false;
   function begin() {
-    if (!introDone || !loaded || G || !g0 || !g0.ready) return; G = g0; camS = null;
+    if (!introDone || !loaded || G || !g0 || !g0.ready) return; G = g0; camS = null; clearTimeout(lostT); story.classList.remove('no3d'); if (risen) { G.state.rise = 1; G.state.map = 0; } if (swapped) { swapped = false; $$('[data-no3d]').forEach(function (e) { e.setAttribute('data-i18n', e.getAttribute('data-was')); }); apply(lang); }
     G.stripe = function (n, p) { G.raw(n, p); };
     buildRun(); CREW.forEach(function (c, i) { ppl[c] = buildDay(c, [0, 7, 3, 12][i]); });
     var B = G.data.bikes, off = { you: ['Otik', 0.1], kasia: ['Bestyja', 0.35], marek: ['Skrzyczne', 0.4] }; Object.keys(off).forEach(function (c) { var l = 0, b = null; B.forEach(function (x) { if (x.n === off[c][0] && x.g.length > l) { l = x.g.length; b = x; } }); if (!b) return; var p = G.pairs(b.g), s = [0], i; for (i = 1; i < p.length; i++) s.push(s[i - 1] + Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1])); bikeP[c] = { p: p, s: s, L: s[s.length - 1], off: off[c][1] }; });

@@ -344,7 +344,7 @@
     /* reszta pór dnia dociąga się po starcie */
     api.rest = function () {
       function one(k, n) { return image(LM[k] + m + '.webp').then(function (i) { if (!dead) setTex(k, i); }).catch(function () { if (n < 4 && !dead) return new Promise(function (ok) { setTimeout(ok, 1500 * (n + 1)); }).then(function () { return one(k, n + 1); }); }); }
-      return ['B', 'C', 'D', 'L'].reduce(function (p, k) { return p.then(function () { return one(k, 0); }); }, Promise.resolve());
+      return Promise.all(['B', 'C', 'D', 'L'].map(function (k) { return one(k, 0); }));
     };
     api.DAY = DAY; api.R = function () { return R; };
     return api;
