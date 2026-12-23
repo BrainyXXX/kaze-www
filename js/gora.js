@@ -183,7 +183,7 @@
       var af = gl.getExtension('EXT_texture_filter_anisotropic'); if (af && mip) gl.texParameterf(gl.TEXTURE_2D, af.TEXTURE_MAX_ANISOTROPY_EXT, 4);
     }
     function setTex(name, img) { gl.activeTexture(gl.TEXTURE0 + tex[name].u); gl.bindTexture(gl.TEXTURE_2D, tex[name].t); gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE); gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, gl.RED, gl.UNSIGNED_BYTE, img); par(true); tex[name].on = true; }
-    function image(f) { return new Promise(function (ok, no) { var i = new Image(); i.decoding = 'async'; i.onload = function () { ok(i); }; i.onerror = no; i.src = base + f + q; }); }
+    function image(f) { return new Promise(function (ok, no) { var i = new Image(); i.decoding = 'async'; i.crossOrigin = 'anonymous'; i.onload = function () { ok(i); }; i.onerror = no; i.src = base + f + q; }); }
 
     /* wysokość z siatki (km, z przewyższeniem) */
     function hz(x, y) {
