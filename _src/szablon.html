@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="pl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{_title}}</title>
+<meta name="description" content="Kaze nagrywa twoje zjazdy i pokazuje, gdzie jest reszta ekipy. Narty zimą, bike park latem. Premiera na iPhonie 18 stycznia 2027.">
+<meta name="theme-color" content="#2347d8">
+<link rel="canonical" href="https://kazeapp.pl/">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:title" content="Kaze: cała ekipa na jednej mapie">
+<meta property="og:description" content="Tracker na narty i rower, z ekipą na żywo na mapie. Pierwsze 500 osób dostaje Premium za darmo.">
+<meta property="og:image" content="https://kazeapp.pl/img/og-gora.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://kazeapp.pl/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/ArchivoExpanded.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Archivo.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(h){h.classList.add('js');try{if(matchMedia('(prefers-color-scheme: dark)').matches)h.dataset.theme='dark';if(!sessionStorage.getItem('kaze-intro')&&!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('intro');setTimeout(function(){h.classList.remove('intro')},5200)}catch(e){}})(document.documentElement)</script>
+<link rel="stylesheet" href="css/tokens.css?v={{v}}">
+<link rel="stylesheet" href="css/kz.css?v={{v}}">
+<link rel="stylesheet" href="css/strona.css?v={{v}}">
+</head>
+<body>
+{{ikony}}
+{{intro}}
+<a class="skip" href="#tresc" data-i18n="skip">{{skip}}</a>
+
+<header class="top is-light" data-top>
+  <div class="wrap top__in">
+    <a class="top__home" href="/" aria-label="Kaze"><img class="top__logo top__logo--light" src="img/kaze-napis.svg" alt="Kaze" width="92" height="26"><img class="top__logo top__logo--dark" src="img/kaze-napis-bialy.svg" alt="" width="92" height="26"></a>
+    <span class="hour num" data-hour-el aria-hidden="true">7:10</span>
+    <nav class="top__nav" aria-label="{{nav_label}}" data-i18n-aria="nav_label">
+      <a href="#zjazd" data-i18n="nav_zjazd">{{nav_zjazd}}</a><a href="#ekipa" data-i18n="nav_ekipa">{{nav_ekipa}}</a><a href="#film" data-i18n="nav_film">{{nav_film}}</a><a href="#lato" data-i18n="nav_lato">{{nav_lato}}</a><a href="#oboz" data-i18n="nav_oboz">{{nav_oboz}}</a><a href="#pytania" data-i18n="nav_faq">{{nav_faq}}</a>
+    </nav>
+    <div class="langs" role="group" aria-label="{{lang_label}}" data-i18n-aria="lang_label">
+      <button type="button" data-lang="pl" aria-pressed="true">PL</button><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="cs" aria-pressed="false">CZ</button><button type="button" data-lang="sk" aria-pressed="false">SK</button><button type="button" data-lang="de" aria-pressed="false">DE</button>
+    </div>
+    <label class="langsel"><span class="sr" data-i18n="lang_label">{{lang_label}}</span><select data-langsel><option value="pl">PL</option><option value="en">EN</option><option value="cs">CZ</option><option value="sk">SK</option><option value="de">DE</option></select></label>
+    <a class="kz-btn kz-btn--small top__cta" href="#zapis" data-i18n="top_cta">{{top_cta}}</a>
+  </div>
+</header>
+
+<main id="tresc">
+<div class="story" data-story data-hour="07:10">
+  <div class="track"><div class="stage" data-stage>
+    <img class="stage__img" src="gora/makieta.webp" width="1600" height="1100" alt="{{stage_alt}}" data-i18n-alt="stage_alt">
+    <canvas class="stage__cv" data-cv role="img" aria-label="{{stage_alt}}" data-i18n-aria="stage_alt"></canvas>
+    <div class="fog" aria-hidden="true"><i></i><i></i></div>
+    <div class="pins" data-pins aria-hidden="true">
+      <span class="pin pin--meet" data-pin="meet" hidden><i></i><b data-i18n="zb_pin">{{zb_pin}}</b></span>
+      <span class="pin" data-pin="ola"><span class="av av--fuji"><svg><use href="#e-tsuki"/></svg></span><b></b></span>
+      <span class="pin" data-pin="marek"><span class="av av--asagi"><svg><use href="#e-yama"/></svg></span><b></b></span>
+      <span class="pin" data-pin="kasia"><span class="av av--yamabuki"><svg><use href="#e-hoshi"/></svg></span><b></b></span>
+      <span class="pin pin--you" data-pin="you"><span class="av av--you"></span><b></b></span>
+    </div>
+    <p class="hint" data-hint data-i18n="hint_drag">{{hint_drag}}</p>
+    <div class="ctl need3d" role="group" aria-label="3D">
+      <button type="button" data-turn="-1" aria-label="{{ctl_l}}" data-i18n-aria="ctl_l"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5 3.5 9.5 8 14M4 9.5h9.5a6 6 0 0 1 0 12H11"/></svg></button><button type="button" data-pause aria-label="{{ctl_p}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path data-pause-i d="M8.5 5v14M15.5 5v14"/></svg></button><button type="button" data-turn="1" aria-label="{{ctl_r}}" data-i18n-aria="ctl_r"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5l4.500 4.500L16 14M20 9.500h-9.500a6 6 0 0 0 0 12H13"/></svg></button>
+    </div>
+  </div></div>
+
+  <section class="ch ch--hero" data-ch="hero">
+    <div class="ch__in wrap">
+      <div class="ch__txt">
+        <h1 data-i18n="hero_h1">{{hero_h1}}</h1>
+        <p class="lead" data-i18n="hero_lead">{{hero_lead}}</p>
+        {{form1}}
+        <p class="launch" data-launch>Premiera na iPhonie 18&nbsp;stycznia 2027.</p>
+        <p class="seats" data-i18n="seats">{{seats}}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch ch--zjazd" data-ch="zjazd" id="zjazd">
+    <div class="ch__in wrap">
+      <div class="ch__txt">
+        <h2 data-i18n="zj_h">{{zj_h}}</h2>
+        <p data-i18n="zj_p" data-no3d="zj_p2">{{zj_p}}</p>
+        <div class="run" data-run>
+          <div class="run__n"><b class="num" data-r-spd>0</b><span data-i18n="zj_spd">{{zj_spd}}</span></div>
+          <div class="run__n"><b class="num" data-r-down>0</b><span data-i18n="zj_down">{{zj_down}}</span></div>
+          <div class="run__n"><b class="num" data-r-alt>1011</b><span data-i18n="zj_alt">{{zj_alt}}</span></div>
+          <svg class="run__p" viewBox="0 0 400 96" preserveAspectRatio="none" role="img" aria-label="{{zj_chart}}" data-i18n-aria="zj_chart"><path class="run__fill" data-r-fill d="M0 12 L400 84 L400 96 L0 96Z"/><path class="run__base" data-r-base d="M0 12 L400 84"/><path class="run__ink" data-r-ink d=""/></svg>
+          <i class="run__dot" data-r-dot></i>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch ch--ekipa ch--r" data-ch="ekipa" id="ekipa">
+    <div class="ch__in wrap">
+      <div class="ch__txt">
+        <h2 data-i18n="ek_h">{{ek_h}}</h2>
+        <p data-i18n="ek_p">{{ek_p}}</p>
+        <div class="acts need3d">
+          <button class="kz-btn kz-btn--primary" type="button" data-ping><svg width="20" height="20" aria-hidden="true"><use href="#i-gdzie"/></svg><span data-i18n="ek_btn">{{ek_btn}}</span></button>
+          <p class="acts__st" role="status" data-ping-st></p>
+        </div>
+        <div class="kz-setting need3d">
+          <div class="kz-setting__text"><div class="kz-setting__title" id="ghost-t" data-i18n="ghost_t">{{ghost_t}}</div><div class="kz-setting__sub" data-i18n="ghost_s">{{ghost_s}}</div></div>
+          <button class="kz-switch" type="button" role="switch" aria-checked="false" aria-labelledby="ghost-t" data-ghost></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch ch--zbiorka" data-ch="zbiorka" id="zbiorka">
+    <div class="ch__in wrap">
+      <div class="ch__txt">
+        <h2 data-i18n="zb_h">{{zb_h}}</h2>
+        <p data-i18n="zb_p" data-no3d="zb_p2">{{zb_p}}</p>
+        <div class="meet need3d" data-meet>
+          <div class="meet__t" role="status"><b data-meet-t data-i18n="zb_none">{{zb_none}}</b><span class="num" data-meet-s></span></div>
+          <ul class="meet__l" data-meet-l aria-hidden="true">
+            <li data-m="you"><span class="av av--you"></span><i></i></li><li data-m="kasia"><span class="av av--yamabuki"><svg><use href="#e-hoshi"/></svg></span><i></i></li><li data-m="marek"><span class="av av--asagi"><svg><use href="#e-yama"/></svg></span><i></i></li><li data-m="ola"><span class="av av--fuji"><svg><use href="#e-tsuki"/></svg></span><i></i></li>
+          </ul>
+          <button class="kz-btn kz-btn--primary" type="button" data-meet-btn data-i18n="zb_btn">{{zb_btn}}</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch ch--film" data-ch="film" id="film">
+    <div class="ch__in wrap">
+      <div class="ch__txt">
+        <h2 data-i18n="fi_h">{{fi_h}}</h2>
+        <p data-i18n="fi_p">{{fi_p}}</p>
+      </div>
+      <div class="reel need3d" data-reel>
+        <button class="reel__b" type="button" aria-pressed="false" data-play aria-label="{{fi_play}}"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
+        <input class="reel__r" type="range" min="540" max="940" step="1" value="540" data-scrub aria-label="{{fi_scrub}}" data-i18n-aria="fi_scrub">
+        <span class="reel__t num" data-reel-t aria-hidden="true">9:00</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch ch--noc ch--r" data-ch="noc" id="pieczatka">
+    <div class="ch__in wrap">
+      <div class="ch__txt">
+        <h2 data-i18n="no_h">{{no_h}}</h2>
+        <p data-i18n="no_p">{{no_p}}</p>
+        <article class="stamp" data-stamp>
+          <div class="stamp__seal" aria-hidden="true"><span>風</span>SZ<small>18.01</small></div>
+          <div class="stamp__over" data-i18n="st_over">{{st_over}}</div>
+          <div class="stamp__place">Szczyrk</div>
+          <svg class="stamp__map" viewBox="0 0 300 110" aria-hidden="true"><path class="stamp__lift" data-st-lift d=""/><path data-st-path d=""/><circle data-st-end r="6" cx="-20" cy="0"/></svg>
+          <dl class="stamp__n"><div><dt data-i18n="st_runs">{{st_runs}}</dt><dd class="num" data-st-runs>18</dd></div><div><dt data-i18n="st_down">{{st_down}}</dt><dd class="num" data-st-down>6900</dd></div><div><dt data-i18n="st_km">{{st_km}}</dt><dd class="num" data-st-km>28</dd></div></dl>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch ch--lato" data-ch="lato" id="lato">
+    <div class="ch__in wrap">
+      <div class="ch__txt">
+        <h2 data-i18n="la_h">{{la_h}}</h2>
+        <p data-i18n="la_p" data-no3d="la_p2">{{la_p}}</p>
+      </div>
+      <div class="season need3d">
+        <input type="range" min="0" max="100" value="0" step="1" data-season aria-label="{{la_label}}" data-i18n-aria="la_label">
+        <span data-i18n="la_w">{{la_w}}</span><span data-i18n="la_s">{{la_s}}</span>
+      </div>
+    </div>
+  </section>
+</div>
+
+<section class="apps" id="aplikacja">
+  <div class="wrap"><h2 data-i18n="ap_h">{{ap_h}}</h2></div>
+  <div class="apps__pic"><img src="gora/telefony-pl.webp" data-lang-src="gora/telefony-{l}.webp" width="2000" height="880" loading="lazy" alt="{{ap_alt}}" data-i18n-alt="ap_alt"></div>
+  <ol class="apps__l wrap">
+    <li><b data-i18n="ap1_t">{{ap1_t}}</b><span data-i18n="ap1_s">{{ap1_s}}</span></li>
+    <li><b data-i18n="ap2_t">{{ap2_t}}</b><span data-i18n="ap2_s">{{ap2_s}}</span></li>
+    <li><b data-i18n="ap3_t">{{ap3_t}}</b><span data-i18n="ap3_s">{{ap3_s}}</span></li>
+    <li><b data-i18n="ap4_t">{{ap4_t}}</b><span data-i18n="ap4_s">{{ap4_s}}</span></li>
+  </ol>
+  <p class="wrap apps__note" data-i18n="ap_note">{{ap_note}}</p>
+</section>
+
+<div class="below">
+
+<section class="wrap sec campsec" id="oboz">
+  <div class="campsec__t">
+    <h2 data-i18n="s5_h">{{s5_h}}</h2>
+    <p data-i18n="s5_p">{{s5_p}}</p>
+    <p data-i18n="s5_p2">{{s5_p2}}</p>
+    <p data-i18n="s5_mail">{{s5_mail}}</p>
+  </div>
+  <div class="campsec__p">
+    <div class="camp" data-camp>
+      <div class="camp__top"><b data-i18n="camp_title">{{camp_title}}</b><span class="camp__pres num" data-cpres>5/5</span></div>
+      <div class="seg" role="tablist" aria-label="{{camp_groups}}" data-i18n-aria="camp_groups" data-ctabs>
+        <button role="tab" type="button" aria-selected="true" data-i18n="camp_g1">{{camp_g1}}</button><button role="tab" type="button" aria-selected="false" tabindex="-1" data-i18n="camp_g2">{{camp_g2}}</button><button role="tab" type="button" aria-selected="false" tabindex="-1" data-i18n="camp_g3">{{camp_g3}}</button>
+      </div>
+      <ul class="kids" role="tabpanel" data-kids></ul>
+      <div class="roll"><button class="kz-btn kz-btn--primary" type="button" data-roll data-i18n="roll_b">{{roll_b}}</button><p role="status" data-roll-s data-i18n="roll_i">{{roll_i}}</p></div>
+    </div>
+    <div class="fam">
+      <span class="av av--fuji av--36"><svg><use href="#e-tsuki"/></svg></span><div><b data-i18n="fam_t">{{fam_t}}</b><small data-i18n="fam_s">{{fam_s}}</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap sec more" id="wiecej">
+  <h2 data-i18n="more_h">{{more_h}}</h2>
+  <dl class="more__l">
+    <div><dt data-i18n="w1_t">{{w1_t}}</dt><dd data-i18n="w1_s">{{w1_s}}</dd></div>
+    <div><dt data-i18n="w2_t">{{w2_t}}</dt><dd data-i18n="w2_s">{{w2_s}}</dd></div>
+    <div><dt data-i18n="w3_t">{{w3_t}}</dt><dd data-i18n="w3_s">{{w3_s}}</dd></div>
+    <div><dt data-i18n="w4_t">{{w4_t}}</dt><dd data-i18n="w4_s">{{w4_s}}</dd></div>
+    <div><dt data-i18n="w5_t">{{w5_t}}</dt><dd data-i18n="w5_s">{{w5_s}}</dd></div>
+    <div><dt data-i18n="w6_t">{{w6_t}}</dt><dd data-i18n="w6_s">{{w6_s}}</dd></div>
+  </dl>
+</section>
+
+<section class="wrap sec faqsec" id="pytania">
+  <h2 data-i18n="faq_h">{{faq_h}}</h2>
+  <div class="faq">
+    <details><summary data-i18n="q1">{{q1}}</summary><p data-i18n="a1">{{a1}}</p></details>
+    <details><summary data-i18n="q2">{{q2}}</summary><p data-i18n="a2">{{a2}}</p></details>
+    <details><summary data-i18n="q3">{{q3}}</summary><p data-i18n="a3">{{a3}}</p></details>
+    <details><summary data-i18n="q5">{{q5}}</summary><p data-i18n="a5">{{a5}}</p></details>
+    <details><summary data-i18n="q6">{{q6}}</summary><p data-i18n="a6">{{a6}}</p></details>
+  </div>
+</section>
+
+</div>
+
+<section class="final" id="zapis">
+  <picture class="final__bg"><source media="(max-width: 860px)" srcset="gora/znak-m.webp"><img src="gora/znak.webp" width="2000" height="1125" loading="lazy" alt="{{final_alt}}" data-i18n-alt="final_alt"></picture>
+  <div class="wrap final__in">
+    <div class="final__t">
+      <h2 data-i18n="final_h">{{final_h}}</h2>
+      <p data-i18n="final_p">{{final_p}}</p>
+      {{form2}}
+      <p class="launch" data-launch>Premiera na iPhonie 18&nbsp;stycznia 2027.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <p><span data-i18n="foot_by">{{foot_by}}</span></p>
+    <nav><a href="pomoc/" data-i18n="foot_help">{{foot_help}}</a><a href="prywatnosc.html" data-i18n="foot_priv">{{foot_priv}}</a><a href="mailto:kontakt@scootino.pl" data-i18n="foot_contact">{{foot_contact}}</a></nav>
+    <p class="foot__src" data-i18n="foot_src">{{foot_src}}</p>
+  </div>
+</footer>
+<script src="js/teksty.js?v={{v}}" defer></script>
+<script src="js/gora.js?v={{v}}" defer></script>
+<script src="js/strona.js?v={{v}}" defer></script>
+</body>
+</html>
