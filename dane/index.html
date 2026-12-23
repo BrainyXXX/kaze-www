@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dane map: Kaze</title>
+<meta name="description" content="Dane map, na których działa Kaze, do pobrania na licencji ODbL: szerokości stoków, trasy rowerowe, słupy i stacje wyciągów.">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<script>try{if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/kz.css">
+<link rel="stylesheet" href="/css/site.css">
+<style>.doc .lang{float:right;font-size:14px}.doc h2{scroll-margin-top:24px}.doc hr{border:0;border-top:1px solid var(--line);margin:56px 0 0}.dl{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0}.dl button{min-height:52px;padding:10px 20px;border:0;border-radius:16px;background:var(--brand);color:var(--on-brand);font:700 16px/1.2 var(--font-text);cursor:pointer}.dl button[disabled]{opacity:.55;cursor:default}.dl button:focus-visible{outline:2px solid var(--focus);outline-offset:3px}#st{min-height:1.5em}.doc table{border-collapse:collapse;width:100%;font-size:15px}.doc td{padding:8px 12px 8px 0;border-top:1px solid var(--line);vertical-align:top}.doc td:first-child{font-weight:700;white-space:nowrap}</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top__in">
+    <a class="top__home" href="/" aria-label="Kaze, strona główna"><img class="top__logo top__logo--light" src="/img/kaze-napis.svg" alt="Kaze" width="92" height="26"><img class="top__logo top__logo--dark" src="/img/kaze-napis-bialy.svg" alt="" width="92" height="26"></a>
+  </div>
+</header>
+<main class="wrap doc">
+  <a class="lang" href="#en" hreflang="en">English</a>
+  <h1>Dane map</h1>
+  <p>Mapa w&nbsp;Kaze powstaje z&nbsp;otwartych danych. Tam, gdzie coś do nich dołożyliśmy, oddajemy wynik na tej samej licencji.</p>
+  <h2>Pobierz</h2>
+  <p>Pliki CSV powstają w&nbsp;twojej przeglądarce prosto z&nbsp;naszej bazy, więc zawsze są aktualne. Największy ma kilkanaście megabajtów.</p>
+  <div class="dl"><button type="button" data-t="pistes">Szerokości stoków</button><button type="button" data-t="trails">Trasy rowerowe</button><button type="button" data-t="map_objects">Słupy i stacje</button></div>
+  <p id="st" role="status" aria-live="polite"></p>
+  <h2>Co jest w&nbsp;środku</h2>
+  <table>
+    <tr><td>Szerokości stoków</td><td>Dla każdej trasy odległość od osi do lewego (wl) i&nbsp;prawego (wr) brzegu w&nbsp;metrach, co 25&nbsp;m od początku trasy. Kolumna w_src mówi, skąd: osm to obrys z&nbsp;OpenStreetMap, forest to brzeg lasu z&nbsp;mapy wysokości drzew.</td></tr>
+    <tr><td>Trasy rowerowe</td><td>Przebieg, kierunek, kolor i&nbsp;wysokość tras z&nbsp;OpenStreetMap, połączonych w&nbsp;całość i&nbsp;przypisanych do bike parków.</td></tr>
+    <tr><td>Słupy i&nbsp;stacje</td><td>Podpory i&nbsp;stacje wyciągów z&nbsp;OpenStreetMap, dopasowane do wyciągu.</td></tr>
+  </table>
+  <h2>Licencja i&nbsp;źródła</h2>
+  <p>Pliki są dostępne na <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License (ODbL) 1.0</a>. Jeśli ich użyjesz, podpisz „© autorzy OpenStreetMap”.</p>
+  <ul>
+    <li><a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> i&nbsp;<a href="https://openskimap.org">OpenSkiMap</a>, ODbL: trasy, wyciągi, stoki, miejsca przy ośrodkach.</li>
+    <li>High Resolution Canopy Height Maps, Meta i&nbsp;World Resources Institute, CC&nbsp;BY&nbsp;4.0: brzeg lasu i&nbsp;drzewa przy stokach.</li>
+    <li><a href="https://registry.opendata.aws/terrain-tiles/">Terrain Tiles</a> na AWS: wysokości tras rowerowych.</li>
+  </ul>
+  <p>Widzisz błąd na mapie? Najszybciej poprawisz go w&nbsp;<a href="https://www.openstreetmap.org">OpenStreetMap</a>, a&nbsp;my weźmiemy poprawkę przy następnym odświeżeniu.</p>
+  <hr>
+  <div id="en" lang="en">
+    <h1>Map data</h1>
+    <p>The Kaze map is built from open data. Where we added something, we give the result back under the same licence. The buttons above build CSV files in your browser, straight from our database: slope widths (left and right distance from the run’s centre line in metres, every 25&nbsp;m), bike trails, and lift pylons and stations.</p>
+    <p>Licence: <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>. Please credit “© OpenStreetMap contributors”. Forest edges come from the High Resolution Canopy Height Maps by Meta and the World Resources Institute (CC&nbsp;BY&nbsp;4.0).</p>
+  </div>
+<script>
+(function () {
+  var API = 'https://jkjuuslfqgvywtmrsuwy.supabase.co/rest/v1/', KEY = 'sb_publishable_B35ph5XyCe3YZtds4O1lnw_lZm8JNqf', st = document.getElementById('st'), busy = false;
+  var T = {
+    pistes: ['kaze-szerokosci-stokow.csv', 'id,resort_id,w_src,wl,wr', '&w_src=in.(osm,forest)'],
+    trails: ['kaze-trasy-rowerowe.csv', 'id,park_id,name,kind,color,scale,oneway,length_m,drop_m,geom', ''],
+    map_objects: ['kaze-slupy-i-stacje.csv', 'id,resort_id,lift_id,k,lat,lng', '']
+  };
+  var cell = function (v) { if (v == null) return ''; var s = Array.isArray(v) ? (Array.isArray(v[0]) ? JSON.stringify(v) : v.join(' ')) : String(v); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  document.querySelectorAll('.dl button').forEach(function (b) { b.addEventListener('click', async function () {
+    if (busy) return; busy = true; b.disabled = true;
+    var t = b.dataset.t, d = T[t], cols = d[1].split(','), out = [cols.join(',')], last = '';
+    try {
+      for (;;) {
+        var r = await fetch(API + t + '?select=' + d[1] + d[2] + '&order=id&limit=1000' + (last ? '&id=gt.' + encodeURIComponent(last) : ''), { headers: { apikey: KEY } });
+        if (!r.ok) throw new Error(r.status);
+        var j = await r.json(); j.forEach(function (x) { out.push(cols.map(function (c) { return cell(x[c]); }).join(',')); });
+        st.textContent = 'Pobrano wierszy: ' + (out.length - 1).toLocaleString('pl-PL');
+        if (j.length < 1000) break; last = j[j.length - 1].id;
+      }
+      var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + out.join('\n')], { type: 'text/csv' })); a.download = d[0]; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 60000);
+      st.textContent = 'Gotowe: ' + d[0] + ', wierszy: ' + (out.length - 1).toLocaleString('pl-PL') + '.';
+    } catch (e) { st.textContent = 'Nie udało się pobrać. Spróbuj za chwilę albo napisz na kontakt@scootino.pl.'; }
+    busy = false; b.disabled = false;
+  }); });
+})();
+</script>
+</main>
+<footer class="wrap foot">
+  <span>Kaze to projekt BRAGO Brajan Goryl.</span>
+  <nav><a href="mailto:kontakt@scootino.pl">Kontakt</a></nav>
+</footer>
+</body>
+</html>
