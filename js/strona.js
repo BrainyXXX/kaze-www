@@ -95,7 +95,7 @@
   };
   var MOB = matchMedia('(max-width: 860px) and (min-height: 501px)'), mob = MOB.matches, vh = 0, stH = 0, G = null, cur = null, SW = 1, SH = 1, sTop = 0, sEnd = 0, rW = 0, rH = 0, sky = $('[data-sky]');
   function layout() {
-    mob = MOB.matches; vh = innerHeight; stH = stage.offsetHeight; SW = stage.clientWidth; SH = stage.clientHeight; var y0 = story.getBoundingClientRect().top + scrollY; sTop = y0; sEnd = y0 + story.offsetHeight; rW = rP.clientWidth; rH = rP.clientHeight;
+    mob = MOB.matches; vh = innerHeight; stH = stage.offsetHeight; SW = stage.clientWidth; SH = stage.clientHeight; var y0 = story.getBoundingClientRect().top + scrollY; sTop = y0; sEnd = y0 + story.offsetHeight; rW = rP.clientWidth; rH = rP.clientHeight; var sp = seaBox.parentNode; seaX = (innerWidth - sp.clientWidth) / 2 + parseFloat(getComputedStyle(sp).paddingLeft);
     CH.forEach(function (c) {
       var r = c.el.offsetTop + y0, h = c.el.offsetHeight, bh = c.box.offsetHeight, topAt = mob ? stH : 0;
       if (c.k === 'hero') { c.a = 0; c.b = Math.max(0, r + h - bh - topAt) + (mob ? 60 : 0); } else { c.a = r - topAt; c.b = r + h - topAt - bh; }
@@ -191,8 +191,9 @@
   // na telefonie, gdy nic się nie dzieje, wystarcza co druga klatka: telefon się nie grzeje i nie zwalnia
   var busyT = 0, odd = 0, dirty = false; function busy(ms) { busyT = Math.max(busyT, performance.now() + (ms || 900)); }
   function calm() { return risen && now0 > busyT && !held && !film.play && !meet && !ping && Math.abs(dragV) < 2; } var now0 = 0;
+  var raf = 0; // zawsze najwyżej jedna zamówiona klatka, także po powrocie do karty
   function frame(now) {
-    if (!running) return; requestAnimationFrame(frame); now0 = now; if (dirty) { dirty = false; tick(); sync(); if (!running) return; }
+    if (!running) return; raf = requestAnimationFrame(frame); now0 = now; if (dirty) { dirty = false; tick(); sync(); if (!running) return; }
     var idle = mob && calm(); if (idle) { odd = (odd + 1) % (weak ? 4 : 2); if (odd) return; } else odd = 0;
     var raw = last ? (now - last) / 1000 : 0.016; last = now; if (!idle && !was) pace(raw); was = idle; step(Math.min(idle ? 0.15 : 0.05, raw), now);
   }
@@ -204,7 +205,7 @@
   function keep() { try { sessionStorage.setItem('kaze-jakosc', lvl); } catch (e) {} } // zapamiętane dopiero, gdy obniżka naprawdę pomogła
   function pace(dt) {
     if (locked || D.hidden || dt > 0.4 || (rise0 < 0.5 && !risen)) return; if (++seenF < 1) return; slow = slow ? mix(slow, dt, 0.09) : dt; if (seenF < 24) return;
-    if (before && slow > before * 0.92) { locked = true; weak = lvl === 2 && slow > 0.045; if (weak) keep(); else setLv(lvl - 1); return; }
+    if (before && slow > before * 0.92) { locked = true; weak = lvl === 2 && slow > 0.045; if (!weak) setLv(lvl - 1); keep(); return; }
     if (slow > 0.0215) { if (lvl < 2) { before = slow; setLv(lvl + 1); } else { locked = true; weak = slow > 0.036; keep(); } } else if (before) { before = 0; keep(); }
   }
   // mapa światła wchodzi na kartę dopiero, gdy palec odpocznie (najdłużej po 1,5 s), i zawsze jedna na raz
@@ -322,10 +323,10 @@
   var sea = $('[data-season]');
   function seaUI() { sea.style.setProperty('--p', wipe.toFixed(1) + '%'); sea.setAttribute('aria-valuetext', t(wipe < 50 ? 'la_w' : 'la_s')); }
   sea.addEventListener('input', function () { busy(); seasonUser = true; wipe = +sea.value; seaUI(); });
-  var seaBox = $('.season'), seaW = 0;
+  var seaBox = $('.season'), seaW = 0, seaX = 0;
   function seasonFit(st) { // koniec suwaka = brzeg makiety, więc kropka stoi dokładnie nad granicą śniegu
     var a = G.project(st.tx - st.wd[0] * 2.72, st.ty - st.wd[1] * 2.72, 0.3), b = G.project(st.tx + st.wd[0] * 2.72, st.ty + st.wd[1] * 2.72, 0.3); if (!a || !b) return;
-    var l = Math.max(mob ? 20 : 24, a.x - 14), r = Math.min(SW - (mob ? 20 : vh <= 500 ? 70 : 24), b.x + 14), k = Math.round(l) + '|' + Math.round(r); if (k === seaW) return; seaW = k; seaBox.style.marginLeft = (l - (innerWidth - seaBox.parentNode.clientWidth) / 2 - parseFloat(getComputedStyle(seaBox.parentNode).paddingLeft)).toFixed(0) + 'px'; seaBox.style.width = (r - l).toFixed(0) + 'px';
+    var l = Math.max(mob ? 20 : 24, a.x - 14), r = Math.min(SW - (mob ? 20 : vh <= 500 ? 70 : 24), b.x + 14), k = Math.round(l) + '|' + Math.round(r); if (k === seaW) return; seaW = k; seaBox.style.marginLeft = (l - seaX).toFixed(0) + 'px'; seaBox.style.width = (r - l).toFixed(0) + 'px';
   }
   function autoSeason() { if (RM) { wipe = 60; sea.value = 60; seaUI(); return; } var t0 = performance.now(); (function f(n) { if (seasonUser) return; busy(); var u = clamp((n - t0) / 2600, 0, 1); u = u * u * (3 - 2 * u); wipe = u * 64; sea.value = wipe; seaUI(); if (u < 1) requestAnimationFrame(f); })(t0); }
   renders.push(seaUI);
@@ -343,7 +344,7 @@
   story.addEventListener('focusin', function (e) { var c = CH.filter(function (x) { return x.el.contains(e.target); })[0]; if (c && !mob && c.on !== 1 && c !== CH[0] && e.target.matches(':focus-visible')) scrollTo({ top: c.a + 4, behavior: 'auto' }); });
 
   /* ---------- start ---------- */
-  function sync() { var go = !!G && G.ready && !D.hidden && scrollY < sEnd; if (go && !running) { running = true; last = 0; requestAnimationFrame(frame); } if (!go) running = false; }
+  function sync() { var go = !!G && G.ready && !D.hidden && scrollY < sEnd; if (go && !running) { running = true; last = 0; cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); } if (!go) running = false; }
   var tk = false; addEventListener('scroll', function () { busy(); if (running) { dirty = true; return; } if (tk) return; tk = true; requestAnimationFrame(function () { tk = false; tick(); sync(); }); }, { passive: true });
   var rz = 0, rw = 0; addEventListener('resize', function () { if (mob && innerWidth === rw && Math.abs(innerHeight - vh) < 130) return; rw = innerWidth; clearTimeout(rz); rz = setTimeout(layout, 120); }); D.addEventListener('visibilitychange', sync);
   var lostT = 0, swapped = false;
