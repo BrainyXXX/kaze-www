@@ -101,7 +101,7 @@
       if (c.k === 'hero') { c.a = 0; c.b = Math.max(0, r + h - bh - topAt) + (mob ? 60 : 0); } else { c.a = r - topAt; c.b = r + h - topAt - bh; }
       if (c.b < c.a) c.b = c.a;
     });
-    if (G) { G.size(SW, SH, dpr()); G.sky.top = mob ? 84 : 130; }
+    if (G) { busy(); G.size(SW, SH, dpr()); G.sky.top = mob ? 84 : 130; }
     tick(true);
   }
   // gdzie jesteśmy w dniu: rozdział i, przejście u (0..1) do i+1, p = postęp w środku rozdziału
@@ -173,12 +173,12 @@
     var w = where(), A = PAL[CH[w.i].k], B = PAL[CH[w.j].k], u = sm(0.38, 0.62, w.u); cur = w;
     if (scrollY < sEnd + 50 || force) {
       // kolory nieba idą do WebGL i na jedną warstwę za tekstem; style całej strony ruszają się najwyżej kilka razy na przejście
-      var ca = mix3(A.a, B.a, u), cb = mix3(A.b, B.b, u), fq = Math.round(sm(0.46, 0.54, w.u) * 3) / 3; if (G) { G.sky.a = ca.map(n255); G.sky.b = cb.map(n255); } else put(stage, 'background', 'linear-gradient(' + css(ca) + ',' + css(cb) + ')');
+      var ca = mix3(A.a, B.a, u), cb = mix3(A.b, B.b, u), fq = Math.round(sm(0.46, 0.54, w.u) * 3) / 3; if (G) { G.sky.a = ca.map(n255); G.sky.b = cb.map(n255); } else { put(stage, 'background', 'linear-gradient(' + css(ca) + ',' + css(cb) + ')'); prop(story, '--bga', css(ca)); prop(story, '--bgb', css(cb)); }
       put(sky, 'backgroundColor', css(cb)); prop(stage, '--bgb', css(cb)); prop(story, '--fg', css(mix3(A.f, B.f, fq))); prop(story, '--fg2', css(mix3(A.f2, B.f2, fq)));
       CH.forEach(function (c, i) { var o = 1; if (!mob) { if (i === w.i && w.i !== w.j) o = 1 - sm(0.16, 0.4, w.u); else if (i === w.j && w.i !== w.j) o = sm(0.6, 0.84, w.u); else if (i !== w.i) o = 0; } var off = o <= 0.01; if (c.on !== o) { c.on = o; c.box.style.setProperty('--o', o.toFixed(3)); c.el.classList.toggle('is-off', off); } });
       var min = w.i === IX.film && w.i === w.j ? film.t : mix(A.min, B.min, w.u); prop(top, '--houro', (w.i === IX.film && w.u < 0.5) || (w.j === IX.film && w.u >= 0.5) || CH[w.i].k === 'lato' || (CH[w.j].k === 'lato' && w.u > 0.5) ? 0 : 1); set(hourEl, hhmm(min));
       var sideR = CH[w.i].el.classList.contains('ch--r'), sideRj = CH[w.j].el.classList.contains('ch--r'), mg = { hero: 0.55, zjazd: 1, ekipa: 0.9, zbiorka: 0.95, film: 0.5, noc: 0.92, lato: 0.75 }, um = sm(0.3, 0.7, w.u);
-      if (G) { G.sky.ml = mob ? 0 : mix(sideR ? 0 : mg[CH[w.i].k], sideRj ? 0 : mg[CH[w.j].k], um); G.sky.mr = mob ? 0 : mix(sideR ? mg[CH[w.i].k] : 0, sideRj ? mg[CH[w.j].k] : 0, um); }
+      var ml = mob ? 0 : mix(sideR ? 0 : mg[CH[w.i].k], sideRj ? 0 : mg[CH[w.j].k], um), mr = mob ? 0 : mix(sideR ? mg[CH[w.i].k] : 0, sideRj ? mg[CH[w.j].k] : 0, um); if (G) { G.sky.ml = ml; G.sky.mr = mr; } else { prop(story, '--ml', ml.toFixed(3)); prop(story, '--mr', mr.toFixed(3)); }
       hint.classList.toggle('is-off', !(w.i === 0 && w.u < 0.25));
       stage.classList.toggle('is-tap', CH[w.i].k === 'zbiorka' && w.u < 0.4);
     }
@@ -194,17 +194,18 @@
   function frame(now) {
     if (!running) return; requestAnimationFrame(frame); now0 = now; if (dirty) { dirty = false; tick(); sync(); if (!running) return; }
     var idle = mob && calm(); if (idle) { odd = (odd + 1) % (weak ? 4 : 2); if (odd) return; } else odd = 0;
-    var raw = last ? (now - last) / 1000 : 0.016; last = now; if (!idle && !was) pace(raw); was = idle; step(Math.min(0.05, raw), now);
+    var raw = last ? (now - last) / 1000 : 0.016; last = now; if (!idle && !was) pace(raw); was = idle; step(Math.min(idle ? 0.15 : 0.05, raw), now);
   }
   // rozdzielczość pod możliwości telefonu: poniżej ok. 46 kl./s schodzimy w dół od razu, a gdy to nic nie daje (telefon sam trzyma 30), wracamy
   var LV = [1, 0.8, 0.64], lvl = 0, seenF = -30, slow = 0, before = 0, locked = false, weak = false, was = false, quality = 1;
   try { lvl = Math.min(2, +sessionStorage.getItem('kaze-jakosc') || 0); quality = LV[lvl]; } catch (e) {}
   function dpr() { return Math.min(W.devicePixelRatio || 1, mob || Math.min(SW, SH) < 501 ? 1.6 : 1.75) * quality; }
-  function setLv(i) { lvl = i; quality = LV[i]; seenF = -6; slow = 0; G.size(SW, SH, dpr()); try { sessionStorage.setItem('kaze-jakosc', i); } catch (e) {} }
+  function setLv(i) { lvl = i; quality = LV[i]; seenF = -6; slow = 0; G.size(SW, SH, dpr()); }
+  function keep() { try { sessionStorage.setItem('kaze-jakosc', lvl); } catch (e) {} } // zapamiętane dopiero, gdy obniżka naprawdę pomogła
   function pace(dt) {
     if (locked || D.hidden || dt > 0.4 || (rise0 < 0.5 && !risen)) return; if (++seenF < 1) return; slow = slow ? mix(slow, dt, 0.09) : dt; if (seenF < 24) return;
-    if (before && slow > before * 0.92) { locked = true; weak = lvl === 2 && slow > 0.045; if (!weak) setLv(lvl - 1); return; }
-    if (slow > 0.0215) { if (lvl < 2) { before = slow; setLv(lvl + 1); } else { locked = true; weak = slow > 0.036; } } else before = 0;
+    if (before && slow > before * 0.92) { locked = true; weak = lvl === 2 && slow > 0.045; if (weak) keep(); else setLv(lvl - 1); return; }
+    if (slow > 0.0215) { if (lvl < 2) { before = slow; setLv(lvl + 1); } else { locked = true; weak = slow > 0.036; keep(); } } else if (before) { before = 0; keep(); }
   }
   // mapa światła wchodzi na kartę dopiero, gdy palec odpocznie (najdłużej po 1,5 s), i zawsze jedna na raz
   var queue = Promise.resolve(); function rest1() { return queue = queue.then(function () { return new Promise(function (ok) { var t0 = performance.now(); (function f() { if (performance.now() > busyT - 600 || performance.now() - t0 > 1500) setTimeout(ok, 60); else setTimeout(f, 80); })(); }); }); }
@@ -350,7 +351,7 @@
     G = null; loaded = false; running = false; story.classList.remove('on3d'); story.classList.add('no3d'); if (!swapped) $$('[data-no3d]').forEach(function (e) { e.setAttribute('data-was', e.getAttribute('data-i18n')); }); swapped = true; $$('[data-no3d]').forEach(function (e) { e.setAttribute('data-i18n', e.getAttribute('data-no3d')); e.innerHTML = t(e.getAttribute('data-no3d')); });
     set(rSpd, 66); set(rDown, 377); set(rAlt, 634); layout();
   }
-  function make() { try { return W.KazeGora(cv, { base: 'gora/', v: W.KAZE_V, small: Math.min(innerWidth, innerHeight) < 600, calm: rest1, onLost: function () { G = null; loaded = false; running = false; story.classList.remove('on3d'); clearTimeout(lostT); lostT = setTimeout(fail, 4000); }, onBack: function () { clearTimeout(lostT); start3d(); }, keep: /[?&]kadr/.test(location.search) }); } catch (e) { return null; } }
+  function make() { try { return W.KazeGora(cv, { base: 'gora/', v: W.KAZE_V, small: Math.min(innerWidth, innerHeight) < 600, calm: rest1, onLost: function () { G = null; loaded = false; running = false; story.classList.remove('on3d'); put(pinBox, 'opacity', 0); tick(true); clearTimeout(lostT); lostT = setTimeout(fail, 4000); }, onBack: function () { clearTimeout(lostT); start3d(); }, keep: /[?&]kadr/.test(location.search) }); } catch (e) { return null; } }
   function start3d() { g0 = make(); if (!g0) { fail(); return; } var me = g0; me.load.then(function () { return prep(me); }).then(function () { if (me !== g0) return; loaded = true; begin(); }).catch(function (e) { if (W.console) console.warn('Kaze 3D:', e && e.message); if (me === g0 && !(e && e.message === 'gl')) fail(); }); }
   var g0 = null;
   var introDone = !H.classList.contains('intro'), loaded = false;

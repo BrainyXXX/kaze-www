@@ -60,7 +60,7 @@ a { color: var(--brand-text); text-underline-offset: 3px; }
 .on3d .stage__cv { opacity: 1; }
 .stage__img { display: none; position: absolute; right: 0; top: 50%; width: min(64%, 1000px); height: auto; transform: translateY(-50%); }
 .no3d .stage__img, html:not(.js) .stage__img { display: block; }
-.no3d .stage__cv, .no3d .pins, .no3d .need3d, 
+.no3d .stage__cv, .no3d .pins, .no3d .need3d { display: none; }
 .no3d .ch { height: 130vh; } .no3d .run__p, .no3d .run__dot { display: none; }
 .no3d .hint, html:not(.js) .need3d, html:not(.js) .hint { display: none; }
 .stage.is-tap { cursor: crosshair; }
