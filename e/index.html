@@ -6,9 +6,9 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#2347d8">
-<title>Zaproszenie do ekipy w Kaze</title>
+<title>Zaproszenie w Kaze</title>
 <!-- karta linku w WhatsAppie i iMessage: bez imion, bo tę stronę dostaje każdy bot -->
-<meta property="og:title" content="Zaproszenie do ekipy w Kaze">
+<meta property="og:title" content="Zaproszenie w Kaze">
 <meta property="og:description" content="Dołącz, a zobaczycie się na mapie stoku.">
 <meta property="og:image" content="https://kazeapp.pl/img/og.png">
 <meta property="og:type" content="website">
@@ -36,6 +36,7 @@
   .in { max-width: 520px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .code { display: block; width: 100%; border: 0; border-radius: 18px; background: var(--mist); color: var(--ink); padding: 14px 10px 12px; text-align: center; cursor: pointer; font: inherit; transition: transform var(--dur-fast) var(--ease-out); }
   .code b { display: block; font: 800 clamp(1.4rem, 7.9vw, 2.25rem)/1.15 var(--font-display); letter-spacing: .04em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .code.long b { font-size: clamp(1.2rem, 7.1vw, 2.05rem); }
   .code i { font-style: normal; display: inline-block; width: .4em; }
   .code span { display: block; margin-top: 5px; font: 500 14px/1.3 var(--font-text); color: var(--ink-muted); }
   .btn { display: flex; align-items: center; justify-content: center; min-height: 58px; padding: 8px 18px; border: 0; border-radius: 16px; font: 700 17px/1.2 var(--font-text); text-align: center; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform var(--dur-fast) var(--ease-out); }
@@ -91,33 +92,38 @@
 <script>
 (function () {
   // /e/?c=KOD (z apki) i /e/KOD (przez 404.html). Z zainstalowanym Kaze iPhone otwiera od razu apkę, ta strona jest dla reszty.
-  var API = 'https://jkjuuslfqgvywtmrsuwy.supabase.co/rest/v1/rpc/invite_peek', KEY = 'sb_publishable_B35ph5XyCe3YZtds4O1lnw_lZm8JNqf';
+  var API = 'https://jkjuuslfqgvywtmrsuwy.supabase.co/rest/v1/rpc/', KEY = 'sb_publishable_B35ph5XyCe3YZtds4O1lnw_lZm8JNqf';
   var T = {
     pl: { from: '{n} zaprasza do ekipy', any: 'Zaproszenie do ekipy', anyT: 'Dołącz do ekipy w Kaze', lead: 'Zobaczycie się na mapie stoku, gdy jeździcie.', cap: 'Kod zaproszenia. Dotknij, żeby skopiować', capSix: 'Kod ekipy. Dotknij, żeby skopiować', copied: 'Skopiowano',
       get: 'Skopiuj kod i pobierz Kaze', copy: 'Skopiuj kod', open: 'Mam już Kaze', note: 'Po instalacji wklej kod i zaloguj się. {n} wpuści cię jednym dotknięciem.', noteAny: 'Po instalacji wklej kod i zaloguj się. Ktoś z ekipy cię wpuści.',
       android: 'Kaze działa na razie tylko na iPhonie. Zostaw e-mail, a damy znać, gdy będzie wersja na Androida.', androidB: 'Zostaw e-mail', desk: 'Otwórz ten link na iPhonie albo wklej tam kod.',
       dead: 'To zaproszenie już nie działa', deadP: 'Link jest ważny 7 dni albo ktoś go wyłączył.', deadN: 'Poproś o nowy link osobę, która cię zaprosiła.', bad: 'Ten link jest niepełny', badP: 'Poproś o wysłanie go jeszcze raz.', getOnly: 'Pobierz Kaze',
-      priv: 'Ta strona zna tylko imię i nazwę ekipy.', privA: 'Prywatność', url: '/aplikacja/prywatnosc/' },
+      priv: 'Ta strona zna tylko imię i nazwę ekipy.', privA: 'Prywatność', url: '/aplikacja/prywatnosc/',
+      rAny: 'Zaproszenie na jazdę', rFrom: '{n} zaprasza cię na wspólną jazdę', rAnyT: 'Jedziecie dziś razem', rLead: 'Do końca dnia widzicie się na jednej mapie stoku. Potem dostęp sam wygasa.', rCap: 'Kod na jedną osobę. Dotknij, żeby skopiować', rNote: 'Po instalacji wróć tu i dotknij linku jeszcze raz albo wklej kod przy logowaniu.', rDead: 'Ten kod już nie działa', rDeadP: 'Działa raz i tylko do końca jazdy.', rDeadN: 'Poproś o nowy kod osobę, która cię zaprosiła. To jedno dotknięcie.', rPriv: 'Ta strona zna tylko imię.' },
     en: { from: '{n} invites you to a crew', any: 'Crew invite', anyT: 'Join the crew on Kaze', lead: 'You’ll see each other on the slope map while riding.', cap: 'Invite code. Tap to copy', capSix: 'Crew code. Tap to copy', copied: 'Copied',
       get: 'Copy the code and get Kaze', copy: 'Copy the code', open: 'I already have Kaze', note: 'After installing, paste the code and sign in. {n} lets you in with one tap.', noteAny: 'After installing, paste the code and sign in. Someone in the crew will let you in.',
       android: 'Kaze is only on iPhone for now. Leave your email and we’ll tell you when the Android version is ready.', androidB: 'Leave your email', desk: 'Open this link on an iPhone or paste the code there.',
       dead: 'This invite no longer works', deadP: 'Links last 7 days, or someone turned this one off.', deadN: 'Ask the person who invited you for a new link.', bad: 'This link is incomplete', badP: 'Ask them to send it again.', getOnly: 'Get Kaze',
-      priv: 'This page only knows the first name and the crew name.', privA: 'Privacy', url: '/aplikacja/privacy/' },
+      priv: 'This page only knows the first name and the crew name.', privA: 'Privacy', url: '/aplikacja/privacy/',
+      rAny: 'Ride invite', rFrom: '{n} invites you to ride together', rAnyT: 'Ride together today', rLead: 'You’ll see each other on one slope map until the end of the day. Then access ends by itself.', rCap: 'Code for one person. Tap to copy', rNote: 'After installing, come back here and tap the link again, or paste the code when signing in.', rDead: 'This code no longer works', rDeadP: 'It works once and only until the ride ends.', rDeadN: 'Ask the person who invited you for a new one. It takes one tap.', rPriv: 'This page only knows the first name.' },
     de: { from: '{n} lädt dich in eine Crew ein', any: 'Crew-Einladung', anyT: 'Komm in die Crew bei Kaze', lead: 'Beim Fahren seht ihr euch auf der Pistenkarte.', cap: 'Einladungscode. Zum Kopieren tippen', capSix: 'Crew-Code. Zum Kopieren tippen', copied: 'Kopiert',
       get: 'Code kopieren und Kaze laden', copy: 'Code kopieren', open: 'Ich habe Kaze schon', note: 'Nach der Installation den Code einfügen und anmelden. {n} lässt dich mit einem Tipp rein.', noteAny: 'Nach der Installation den Code einfügen und anmelden. Jemand aus der Crew lässt dich rein.',
       android: 'Kaze gibt es vorerst nur fürs iPhone. Hinterlass deine E-Mail, wir melden uns, sobald die Android-Version da ist.', androidB: 'E-Mail hinterlassen', desk: 'Öffne diesen Link auf dem iPhone oder füge den Code dort ein.',
       dead: 'Diese Einladung gilt nicht mehr', deadP: 'Links gelten 7 Tage, oder jemand hat diesen abgeschaltet.', deadN: 'Bitte die Person, die dich eingeladen hat, um einen neuen Link.', bad: 'Dieser Link ist unvollständig', badP: 'Lass ihn dir noch einmal schicken.', getOnly: 'Kaze laden',
-      priv: 'Diese Seite kennt nur den Vornamen und den Namen der Crew.', privA: 'Datenschutz', url: '/aplikacja/privacy/' },
+      priv: 'Diese Seite kennt nur den Vornamen und den Namen der Crew.', privA: 'Datenschutz', url: '/aplikacja/privacy/',
+      rAny: 'Einladung zur Fahrt', rFrom: '{n} lädt dich zu einer gemeinsamen Fahrt ein', rAnyT: 'Heute zusammen unterwegs', rLead: 'Bis zum Ende des Tages seht ihr euch auf einer Pistenkarte. Danach endet der Zugang von selbst.', rCap: 'Code für eine Person. Zum Kopieren tippen', rNote: 'Komm nach der Installation hierher zurück und tippe noch einmal auf den Link oder füge den Code beim Anmelden ein.', rDead: 'Dieser Code gilt nicht mehr', rDeadP: 'Er gilt einmal und nur bis zum Ende der Fahrt.', rDeadN: 'Bitte die Person, die dich eingeladen hat, um einen neuen. Das ist ein Tipp.', rPriv: 'Diese Seite kennt nur den Vornamen.' },
     cs: { from: '{n} tě zve do party', any: 'Pozvánka do party', anyT: 'Přidej se k partě v Kaze', lead: 'Když jezdíte, uvidíte se na mapě svahu.', cap: 'Kód pozvánky. Klepnutím ho zkopíruješ', capSix: 'Kód party. Klepnutím ho zkopíruješ', copied: 'Zkopírováno',
       get: 'Zkopírovat kód a stáhnout Kaze', copy: 'Zkopírovat kód', open: 'Kaze už mám', note: 'Po instalaci vlož kód a přihlas se. {n} tě pustí jedním klepnutím.', noteAny: 'Po instalaci vlož kód a přihlas se. Někdo z party tě pustí.',
       android: 'Kaze je zatím jen pro iPhone. Nech nám e-mail a dáme vědět, až bude verze pro Android.', androidB: 'Nechat e-mail', desk: 'Otevři tenhle odkaz na iPhonu nebo tam vlož kód.',
       dead: 'Tahle pozvánka už neplatí', deadP: 'Odkaz platí 7 dní, nebo ho někdo vypnul.', deadN: 'Požádej o nový odkaz toho, kdo tě pozval.', bad: 'Tenhle odkaz není celý', badP: 'Ať ti ho pošlou ještě jednou.', getOnly: 'Stáhnout Kaze',
-      priv: 'Tahle stránka zná jen křestní jméno a název party.', privA: 'Soukromí', url: '/aplikacja/privacy/' },
+      priv: 'Tahle stránka zná jen křestní jméno a název party.', privA: 'Soukromí', url: '/aplikacja/privacy/',
+      rAny: 'Pozvánka na jízdu', rFrom: '{n} tě zve na společnou jízdu', rAnyT: 'Dnes jedete spolu', rLead: 'Do konce dne se vidíte na jedné mapě svahu. Pak přístup sám skončí.', rCap: 'Kód pro jednoho člověka. Klepnutím ho zkopíruješ', rNote: 'Po instalaci se sem vrať a klepni na odkaz ještě jednou, nebo vlož kód při přihlášení.', rDead: 'Tenhle kód už neplatí', rDeadP: 'Platí jednou a jen do konce jízdy.', rDeadN: 'Požádej o nový kód toho, kdo tě pozval. Je to jedno klepnutí.', rPriv: 'Tahle stránka zná jen křestní jméno.' },
     sk: { from: '{n} ťa pozýva do partie', any: 'Pozvánka do partie', anyT: 'Pridaj sa k partii v Kaze', lead: 'Keď jazdíte, uvidíte sa na mape svahu.', cap: 'Kód pozvánky. Ťuknutím ho skopíruješ', capSix: 'Kód partie. Ťuknutím ho skopíruješ', copied: 'Skopírované',
       get: 'Skopírovať kód a stiahnuť Kaze', copy: 'Skopírovať kód', open: 'Kaze už mám', note: 'Po inštalácii vlož kód a prihlás sa. {n} ťa pustí jedným ťuknutím.', noteAny: 'Po inštalácii vlož kód a prihlás sa. Niekto z partie ťa pustí.',
       android: 'Kaze je zatiaľ len pre iPhone. Nechaj nám e-mail a dáme vedieť, keď bude verzia pre Android.', androidB: 'Nechať e-mail', desk: 'Otvor tento odkaz na iPhone alebo tam vlož kód.',
       dead: 'Táto pozvánka už neplatí', deadP: 'Odkaz platí 7 dní alebo ho niekto vypol.', deadN: 'Popros o nový odkaz toho, kto ťa pozval.', bad: 'Tento odkaz nie je celý', badP: 'Nech ti ho pošlú ešte raz.', getOnly: 'Stiahnuť Kaze',
-      priv: 'Táto stránka pozná len krstné meno a názov partie.', privA: 'Súkromie', url: '/aplikacja/privacy/' }
+      priv: 'Táto stránka pozná len krstné meno a názov partie.', privA: 'Súkromie', url: '/aplikacja/privacy/',
+      rAny: 'Pozvánka na jazdu', rFrom: '{n} ťa pozýva na spoločnú jazdu', rAnyT: 'Dnes jazdíte spolu', rLead: 'Do konca dňa sa vidíte na jednej mape svahu. Potom prístup sám skončí.', rCap: 'Kód pre jedného človeka. Ťuknutím ho skopíruješ', rNote: 'Po inštalácii sa sem vráť a ťukni na odkaz ešte raz, alebo vlož kód pri prihlásení.', rDead: 'Tento kód už neplatí', rDeadP: 'Platí raz a len do konca jazdy.', rDeadN: 'Popros o nový kód toho, kto ťa pozval. Je to jedno ťuknutie.', rPriv: 'Táto stránka pozná len krstné meno.' }
   };
   var q = new URLSearchParams(location.search), lang = '';
   try { lang = q.get('lang') || localStorage.getItem('kaze-lang') || ''; } catch (e) {}
@@ -126,8 +132,10 @@
   document.documentElement.lang = lang;
   var ua = navigator.userAgent, android = /Android/i.test(ua), ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
   var code = (q.get('c') || '').toUpperCase().replace(/[^A-Z0-9]/g, ''), ten = /^[A-HJKMNP-Z2-9]{10}$/.test(code), six = /^[A-HJKMNP-Z2-9]{6}$/.test(code);
-  document.title = 'Kaze: ' + L.any.toLowerCase();
-  put('priv', L.priv); put('privA', L.privA); $('privA').href = L.url; put('get', L.getOnly);
+  var ride = /^[A-HJKMNP-Z2-9]{11}$/.test(code); // 1.1: jednorazowy kod wspólnej jazdy (ride_code_peek oddaje samo imię)
+  var cap = ride ? L.rCap : ten ? L.cap : L.capSix;
+  document.title = 'Kaze: ' + (ride ? L.rAny : L.any).toLowerCase();
+  put('priv', ride ? L.rPriv : L.priv); put('privA', L.privA); $('privA').href = L.url; put('get', L.getOnly);
 
   function show(cls, over, h, lead) { var t = $('top'); t.className = 'top ' + cls; $('over').hidden = !over; put('over', over || ''); put('h1', h); put('lead', lead); }
   function dead(h, p, n) { show('known', '', h, p); $('code').hidden = $('open').hidden = true; $('note').textContent = n || ''; $('get').onclick = null; $('get').href = store(); put('get', L.getOnly); }
@@ -137,14 +145,14 @@
     if (ios) put('note', by ? L.note.replace('{n}', by) : L.noteAny);
     document.title = 'Kaze: ' + crew;
   }
-  if (!ten && !six) { dead(L.bad, L.badP); return; }
+  if (!ten && !six && !ride) { dead(L.bad, L.badP); return; }
 
-  $('num').innerHTML = ten ? code.slice(0, 5) + '<i></i>' + code.slice(5) : code; // tylko znaki z alfabetu kodów
-  $('code').setAttribute('aria-label', (ten ? L.cap : L.capSix) + ': ' + code.split('').join(' '));
-  put('cap', ten ? L.cap : L.capSix); $('code').hidden = false;
+  $('num').innerHTML = ten || ride ? code.slice(0, ride ? 6 : 5) + '<i></i>' + code.slice(ride ? 6 : 5) : code; // tylko znaki z alfabetu kodów
+  $('code').setAttribute('aria-label', cap + ': ' + code.split('').join(' '));
+  put('cap', cap); $('code').hidden = false; if (ride) $('code').className = 'code long';
   function copy() {
     var old = function () { var a = document.createElement('textarea'); a.value = code; a.style.cssText = 'position:fixed;top:0;opacity:0;font-size:16px'; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); } catch (e) {} a.remove(); };
-    var done = function () { put('cap', L.copied); setTimeout(function () { put('cap', ten ? L.cap : L.capSix); }, 2200); };
+    var done = function () { put('cap', L.copied); setTimeout(function () { put('cap', cap); }, 2200); };
     try { return navigator.clipboard.writeText(code).catch(old).then(done); } catch (e) { old(); done(); return Promise.resolve(); }
   }
   $('code').onclick = copy;
@@ -152,17 +160,18 @@
     put('get', L.get); $('get').href = store();
     $('get').onclick = function (e) { e.preventDefault(); var go = function () { location.href = store(); }, tm = setTimeout(go, 900); copy().then(function () { clearTimeout(tm); setTimeout(go, 120); }); };
     put('open', L.open); $('open').href = 'kaze://e/' + code; $('open').hidden = false;
-    put('note', L.noteAny);
+    put('note', ride ? L.rNote : L.noteAny);
   } else if (android) { put('get', L.androidB); $('get').href = '/#zapis'; put('note', L.android); }
   else { put('get', L.copy); $('get').href = '#'; $('get').onclick = function (e) { e.preventDefault(); copy(); }; put('note', L.desk); }
 
   // stały kod ekipy nie zdradza nikomu, czyja to ekipa
   if (six) { show('known', L.any, L.anyT, L.lead); return; }
-  var shown = false, plain = setTimeout(function () { if (!shown) show('known', L.any, L.anyT, L.lead); }, 3500);
-  fetch(API, { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_token: code }), cache: 'no-store' })
+  var shown = false, any = function () { if (ride) show('known', L.rAny, L.rAnyT, L.rLead); else show('known', L.any, L.anyT, L.lead); };
+  var plain = setTimeout(function () { if (!shown) any(); }, 3500);
+  fetch(API + (ride ? 'ride_code_peek' : 'invite_peek'), { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(ride ? { p_code: code } : { p_token: code }), cache: 'no-store' })
     .then(function (r) { if (!r.ok) throw r; return r.json(); })
-    .then(function (rows) { shown = true; clearTimeout(plain); var x = rows && rows[0]; if (x && x.crew_name) names(x.by_name || '', x.crew_name); else dead(L.dead, L.deadP, L.deadN); })
-    .catch(function () { shown = true; clearTimeout(plain); show('known', L.any, L.anyT, L.lead); });
+    .then(function (rows) { shown = true; clearTimeout(plain); var x = rows && rows[0]; if (ride) { if (x) show('known', x.by_name ? L.rAny : '', x.by_name ? L.rFrom.replace('{n}', x.by_name) : L.rAnyT, L.rLead); else dead(L.rDead, L.rDeadP, L.rDeadN); } else if (x && x.crew_name) names(x.by_name || '', x.crew_name); else dead(L.dead, L.deadP, L.deadN); })
+    .catch(function () { shown = true; clearTimeout(plain); any(); });
 })();
 </script>
 </body>
