@@ -139,10 +139,11 @@
 
   function show(cls, over, h, lead) { var t = $('top'); t.className = 'top ' + cls; $('over').hidden = !over; put('over', over || ''); put('h1', h); put('lead', lead); }
   function dead(h, p, n) { show('known', '', h, p); $('code').hidden = $('open').hidden = true; $('note').textContent = n || ''; $('get').onclick = null; $('get').href = store(); put('get', L.getOnly); }
-  function store() { return window.KAZE_LIVE ? 'https://apps.apple.com/app/id6846825416' : '/pobierz/'; }
+  var droid = android && window.KAZE_ANDROID; // telefon z Androidem po premierze w Google Play zachowuje się jak iPhone: kopiuje kod i prowadzi do sklepu
+  function store() { return droid ? 'https://play.google.com/store/apps/details?id=pl.kazeapp.app' : window.KAZE_LIVE && !android ? 'https://apps.apple.com/app/id6846825416' : '/pobierz/'; }
   function names(by, crew) {
     show('known', by ? L.from.replace('{n}', by) : L.any, crew, L.lead);
-    if (ios) put('note', by ? L.note.replace('{n}', by) : L.noteAny);
+    if (ios || droid) put('note', by ? L.note.replace('{n}', by) : L.noteAny);
     document.title = 'Kaze: ' + crew;
   }
   if (!ten && !six && !ride) { dead(L.bad, L.badP); return; }
@@ -156,7 +157,7 @@
     try { return navigator.clipboard.writeText(code).catch(old).then(done); } catch (e) { old(); done(); return Promise.resolve(); }
   }
   $('code').onclick = copy;
-  if (ios) {
+  if (ios || droid) {
     put('get', L.get); $('get').href = store();
     $('get').onclick = function (e) { e.preventDefault(); var go = function () { location.href = store(); }, tm = setTimeout(go, 900); copy().then(function () { clearTimeout(tm); setTimeout(go, 120); }); };
     put('open', L.open); $('open').href = 'kaze://e/' + code; $('open').hidden = false;
