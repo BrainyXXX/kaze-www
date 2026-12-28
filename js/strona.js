@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var D = document, H = D.documentElement, W = window, T = W.KAZE_T || { pl: {} };
-  var RM = matchMedia('(prefers-reduced-motion: reduce)').matches, LAUNCH = new Date(2027, 0, 18).getTime();
+  var RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   function $(s, r) { return (r || D).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || D).querySelectorAll(s)); }
   function clamp(x, a, b) { return x < a ? a : x > b ? b : x; }
@@ -23,7 +23,7 @@
     $('[data-langsel]').value = lang;
     $$('[data-lang-src]').forEach(function (i) { var s = i.getAttribute('data-lang-src').replace('{l}', lang); if (i.getAttribute('src') !== s) i.src = s; });
     if (left !== null) setLeft(left);
-    var d = Math.ceil((LAUNCH - Date.now()) / 864e5), s = d > 1 ? t('launch', { d: d }) : d === 1 ? t('launch1') : t('launch0');
+    var s = t('launch');
     $$('[data-launch]').forEach(function (e) { e.textContent = s; });
     renders.forEach(function (f) { f(); }); try { localStorage.setItem('kaze-lang', lang); } catch (e) {}
   }
