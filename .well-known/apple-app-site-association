@@ -5,7 +5,7 @@
         "appIDs": ["C69HB57A3X.pl.kazeapp.app"],
         "components": [
           { "/": "/e", "comment": "zaproszenie do ekipy: /e?c=KOD" },
-          { "/": "/e/*", "comment": "zaproszenie do ekipy: /e/?c=KOD i /e/KOD" },
+          { "/": "/e/*", "comment": "zaproszenie do ekipy i na jazdę: /e/?c=KOD i /e/KOD" },
           { "/": "/f", "comment": "dodaj znajomego: /f?c=KOD" },
           { "/": "/f/*", "comment": "dodaj znajomego: /f/?c=KOD" }
         ]

@@ -111,8 +111,9 @@
 <script src="/js/live.js"></script>
 <script>
 // Gdy Apple zatwierdzi Kaze: KAZE_LIVE = true w js/live.js (przycisk prowadzi do App Store, na komputerze widać kod QR).
-const LIVE = window.KAZE_LIVE === true;
-const STORE = 'https://apps.apple.com/app/id6846825416';
+const LIVE = window.KAZE_LIVE === true || (window.KAZE_ANDROID === true && /Android/i.test(navigator.userAgent));
+const DROID = window.KAZE_ANDROID === true && /Android/i.test(navigator.userAgent); // telefon z Androidem dostaje Google Play
+const STORE = DROID ? 'https://play.google.com/store/apps/details?id=pl.kazeapp.app' : 'https://apps.apple.com/app/id6846825416';
 const T = {
   pl: {},
   en: { h1: 'Kaze for iPhone', lead: 'Free. Records your day on the slopes and shows your whole crew on the map.', btn: 'Download on the App Store', btn_soon: 'Coming soon to the App Store', qr: 'Scan with your iPhone camera',
@@ -136,6 +137,8 @@ const T = {
     req: 'Funguje na iPhone s iOS 16.4 alebo novším. Apple Watch od watchOS 10, widgety od iOS 17.', by: 'Kaze je projekt BRAGO Brajan Goryl.', priv: 'Súkromie', help: 'Pomoc', home: 'Úvod',
     alt: 'Telefón s Kaze v ruke v rukavici: partia na mape svahu a nápis „Zraz o 8 min“', title: 'Stiahni Kaze pre iPhone', privUrl: '/aplikacja/privacy/' },
 };
+const G = { pl: ['Pobierz z Google Play', 'Kaze na Androida', 'Działa na telefonach z Androidem 8 lub nowszym.'], en: ['Get it on Google Play', 'Kaze for Android', 'Works on phones with Android 8 or later.'], de: ['Bei Google Play laden', 'Kaze für Android', 'Läuft auf Handys ab Android 8.'],
+  cs: ['Stáhnout z Google Play', 'Kaze pro Android', 'Funguje na telefonech s Androidem 8 nebo novějším.'], sk: ['Stiahnuť z Google Play', 'Kaze pre Android', 'Funguje na telefónoch s Androidom 8 alebo novším.'] };
 const pl = { btn_soon: 'Wkrótce w\u00a0App Store', title: document.title };
 let lang = 'pl';
 try { lang = new URLSearchParams(location.search).get('lang') || localStorage.getItem('kz-lang') || (navigator.language || 'pl').slice(0, 2); } catch (e) {}
@@ -151,7 +154,10 @@ function apply(l) {
   document.title = l === 'pl' ? pl.title : d.title;
   document.getElementById('priv').href = l === 'pl' ? '/aplikacja/prywatnosc/' : d.privUrl;
   const store = document.getElementById('store');
-  if (LIVE) { store.href = STORE; document.getElementById('qr').hidden = false; }
+  if (LIVE) {
+    store.href = STORE; document.getElementById('qr').hidden = DROID;
+    if (DROID) { store.querySelector('span').textContent = G[l][0]; document.querySelector('h1').textContent = G[l][1]; document.querySelector('.req').textContent = G[l][2]; }
+  }
   else {
     store.querySelector('span').innerHTML = l === 'pl' ? pl.btn_soon : d.btn_soon;
     store.setAttribute('aria-disabled', 'true'); store.removeAttribute('href'); store.setAttribute('role', 'link');
