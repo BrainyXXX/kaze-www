@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kaze Premium: kup na stronie</title>
+<meta name="description" content="Premium do Kaze na rok, miesiąc albo 7 dni. Płacisz raz, działa na twoim koncie w telefonie.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="strict-origin">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://jkjuuslfqgvywtmrsuwy.supabase.co" crossorigin>
+<script>try{if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<link rel="stylesheet" href="/css/tokens.css">
+<style>
+  :root { --pass: #2347d8; --pass-deep: #113285; --pass-ink: #fffffb; --pass-soft: #d6ddf5; }
+  html, body { margin: 0; overflow-x: clip; background: var(--surface); color: var(--ink); font: 400 1.0625rem/1.55 var(--font-text); -webkit-font-smoothing: antialiased; }
+  * { box-sizing: border-box; } input { font-size: 1rem; }
+  [hidden] { display: none !important; }
+  ::selection { background: var(--accent); color: var(--on-accent); }
+  a { color: var(--brand-text); text-underline-offset: 3px; }
+  a:focus-visible, button:focus-visible, select:focus-visible, summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  .top { display: flex; align-items: center; gap: 12px; padding: max(18px, env(safe-area-inset-top)) 0 0; }
+  .top img { height: 26px; width: auto; display: block; }
+  .top .logo-d { display: none; } [data-theme="dark"] .top .logo-l { display: none; } [data-theme="dark"] .top .logo-d { display: block; }
+  .top select { margin-left: auto; min-height: 44px; font: 500 1rem var(--font-text); color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 6px 8px; }
+
+  .shop { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 380px); gap: 24px 72px; align-items: start; padding: 40px 0 56px; }
+  .say { grid-column: 1; } .form { grid-column: 1; } .side { grid-column: 2; grid-row: 1 / span 2; position: sticky; top: 24px; }
+  h1 { font: 800 clamp(2.125rem, 4.6vw, 3.25rem)/1.08 var(--font-display); letter-spacing: -0.02em; margin: 0; text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
+  .lead { font-size: 1.125rem; color: var(--ink-muted); margin: 14px 0 0; max-width: 44ch; text-wrap: pretty; }
+  h2 { font: 700 1.1875rem/1.3 var(--font-display); letter-spacing: -0.01em; margin: 0 0 12px; }
+
+  /* karnet: jedyny ozdobny element, pokazuje prawdziwy termin */
+  .pass { position: relative; isolation: isolate; overflow: hidden; border-radius: 24px; background: var(--pass); color: var(--pass-ink); padding: 54px 26px 24px; min-height: 460px; display: flex; flex-direction: column; box-shadow: 0 18px 40px rgba(17, 50, 133, .26); transform: rotate(1.6deg); }
+  .pass::before { content: ""; position: absolute; z-index: 1; top: 18px; left: 50%; width: 74px; height: 14px; margin-left: -37px; border-radius: 99px; background: var(--surface); }
+  .pass svg.ridge { position: absolute; z-index: -1; inset: auto 0 0; width: 100%; height: 62%; display: block; }
+  .pass img { height: 24px; width: auto; align-self: flex-start; }
+  .pass .plan { font: 800 3.25rem/1.02 var(--font-display); letter-spacing: -0.03em; margin: 26px 0 0; }
+  .pass .until { font-size: 1.0625rem; line-height: 1.4; margin: 10px 0 0; color: var(--pass-soft); }
+  .pass .until b { color: var(--pass-ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .pass .who { margin: auto 0 0; padding-top: 20px; font-size: 1rem; line-height: 1.4; overflow-wrap: anywhere; }
+  .punch { position: absolute; right: 24px; bottom: 24px; width: 30px; height: 30px; border-radius: 50%; background: var(--accent); }
+  .pass.turn .plan, .pass.turn .until { animation: slide var(--dur-base) var(--ease-out); }
+  .pass.done .punch { animation: punch 520ms var(--ease-spring); }
+  @keyframes slide { from { transform: translateY(10px); opacity: 0; } }
+  @keyframes punch { from { transform: scale(2.6); opacity: 0; } }
+
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  legend { padding: 0; }
+  .plans { display: grid; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: var(--surface-raised); }
+  .opt { position: relative; display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 2px 14px; align-items: center; padding: 16px 18px; cursor: pointer; transition: background-color var(--dur-fast) var(--ease-out); }
+  .opt + .opt { border-top: 1px solid var(--line); }
+  .opt:hover { background: var(--mist); }
+  .opt input { appearance: none; width: 22px; height: 22px; margin: 0; border: 2px solid var(--ink-muted); border-radius: 50%; display: grid; place-items: center; cursor: pointer; }
+  .opt input::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--on-brand); transform: scale(0); transition: transform var(--dur-fast) var(--ease-spring); }
+  .opt input:checked { background: var(--brand); border-color: var(--brand); } .opt input:checked::after { transform: scale(1); }
+  .opt input:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+  .opt:has(input:checked) { background: var(--mist); }
+  .opt .n { font-weight: 600; font-size: 1.125rem; line-height: 1.3; } .opt .d { grid-column: 2; font-size: 1rem; line-height: 1.4; color: var(--ink-muted); }
+  .opt .p { grid-column: 3; grid-row: 1; font: 700 1.25rem/1.2 var(--font-display); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+  .opt .a { grid-column: 3; grid-row: 2; font-size: 1rem; line-height: 1.4; color: var(--ink-muted); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+  .step { margin-top: 30px; }
+  label.f { display: block; font-weight: 600; margin: 0 0 6px; }
+  .row { display: flex; gap: 10px; }
+  .in { flex: 1; min-width: 0; min-height: 52px; padding: 0 14px; font: 500 1.0625rem var(--font-text); color: var(--ink); background: var(--surface-raised); border: 1.5px solid var(--line); border-radius: var(--radius-m); caret-color: var(--brand); }
+  .in:focus-visible { outline: 0; border-color: var(--focus); box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 24%, transparent); }
+  .in[aria-invalid="true"] { border-color: var(--danger); }
+  .in.code { font: 700 1.5rem var(--font-display); letter-spacing: .28em; font-variant-numeric: tabular-nums; max-width: 240px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 22px; border: 0; border-radius: var(--radius-m); background: var(--brand); color: var(--on-brand); font: 600 1.0625rem/1.2 var(--font-text); cursor: pointer; text-decoration: none; transition: transform var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out); }
+  .btn:hover { background: var(--brand-deep); } .btn:active { transform: scale(.97); }
+  .btn[disabled] { background: var(--mist); color: var(--ink-muted); cursor: default; transform: none; }
+  .btn.pay { width: 100%; min-height: 60px; font-size: 1.125rem; font-variant-numeric: tabular-nums; }
+  .btn.quiet { background: none; color: var(--brand-text); padding: 0; min-height: 44px; } .btn.quiet:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .hint { margin: 8px 0 0; font-size: 1rem; line-height: 1.5; color: var(--ink-muted); text-wrap: pretty; }
+  .err { margin: 10px 0 0; font-size: 1rem; line-height: 1.5; color: var(--danger); font-weight: 500; text-wrap: pretty; }
+  .agree { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 12px; margin: 0 0 16px; cursor: pointer; font-size: 1rem; line-height: 1.5; }
+  .agree input { appearance: none; width: 24px; height: 24px; margin: 0; border: 2px solid var(--ink-muted); border-radius: 7px; display: grid; place-items: center; cursor: pointer; }
+  .agree input:checked { background: var(--brand); border-color: var(--brand); }
+  .agree input:checked::after { content: ""; width: 6px; height: 11px; margin-top: -3px; border: solid var(--on-brand); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+  .agree input:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+  .msg h2 { font-size: 1.625rem; line-height: 1.2; margin: 0 0 10px; letter-spacing: -0.015em; text-wrap: balance; } .msg p { margin: 0 0 18px; max-width: 48ch; text-wrap: pretty; }
+
+  .more { border-top: 1px solid var(--line); padding: 12px 0 0; }
+  details { border-bottom: 1px solid var(--line); } summary { cursor: pointer; padding: 16px 0; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  summary::-webkit-details-marker { display: none; } summary::after { content: "+"; font: 500 1.5rem/1 var(--font-text); color: var(--ink-muted); } details[open] summary::after { content: "–"; }
+  details p, details ul { margin: 0 0 18px; max-width: 62ch; color: var(--ink-muted); text-wrap: pretty; } details ul { padding-left: 1.1em; }
+  footer { display: flex; flex-wrap: wrap; gap: 8px 22px; padding: 36px 0 max(32px, env(safe-area-inset-bottom)); font-size: 1rem; color: var(--ink-muted); } footer span { margin-right: auto; }
+
+  @media (max-width: 820px) {
+    .shop { grid-template-columns: minmax(0, 1fr); padding: 28px 0 40px; gap: 24px; }
+    .say, .form, .side { grid-column: 1; grid-row: auto; } .side { position: static; order: 1; } .say { order: 0; } .form { order: 2; }
+    .pass { min-height: 208px; padding: 42px 20px 18px; transform: none; border-radius: 20px; } .pass::before { top: 14px; width: 58px; height: 11px; margin-left: -29px; }
+    .pass svg.ridge { height: 50%; }
+    .pass .plan { font-size: 2.25rem; margin-top: 14px; } .pass .until { margin-top: 4px; } .pass .who { padding-top: 14px; padding-right: 48px; } .punch { right: 18px; bottom: 18px; width: 26px; height: 26px; }
+    .row.stack { flex-direction: column; } .row.stack .in { flex: none; }
+  }
+  @media (max-width: 400px) { .opt { padding: 14px; gap: 2px 10px; } .opt .n { font-size: 1.0625rem; } }
+  @media (prefers-reduced-motion: reduce) { .pass, .pass *, .btn, .opt, .opt input::after { animation: none !important; transition: none; } .btn:active { transform: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a href="/" aria-label="Kaze"><img class="logo-l" src="/img/kaze-napis.svg" alt="Kaze" width="92" height="26"><img class="logo-d" src="/img/kaze-napis-bialy.svg" alt="Kaze" width="92" height="26"></a>
+    <select id="lang" aria-label="Język / Language"><option value="pl">Polski</option><option value="en">English</option></select>
+  </header>
+  <main>
+    <div class="shop">
+      <div class="say"><h1 data-t="h1"></h1><p class="lead" data-t="lead"></p></div>
+      <aside class="side"><div class="pass" id="pass">
+        <svg class="ridge" viewBox="0 0 380 290" preserveAspectRatio="none" aria-hidden="true"><path fill="#1c3bb8" d="M0 150 46 96l34 26 62-86 44 52 40-24 58 62 40-34 56 60v138H0z"/><path fill="#113285" d="M0 214c70-44 124 16 196-24s128-22 184 8v92H0z"/></svg>
+        <img src="/img/kaze-napis-bialy.svg" alt="Kaze">
+        <p class="plan" id="pPlan"></p><p class="until" id="pUntil"></p><p class="who" id="pWho"></p><span class="punch" aria-hidden="true"></span>
+      </div></aside>
+      <div class="form">
+        <div id="buy">
+          <fieldset><legend><h2 data-t="pick"></h2></legend><div class="plans" id="plans"></div></fieldset>
+          <form class="step" id="fMail" novalidate>
+            <h2 data-t="acc"></h2><label class="f" for="mail" data-t="mail"></label>
+            <div class="row stack"><input class="in" id="mail" type="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" aria-describedby="mailH eMail"><button class="btn" data-t="send"></button></div>
+            <p class="hint" id="mailH" data-t="mailH"></p><p class="err" id="eMail" role="alert" hidden></p>
+          </form>
+          <form class="step" id="fCode" novalidate hidden>
+            <h2 data-t="codeT"></h2><label class="f" for="code" id="codeL"></label>
+            <div class="row"><input class="in code" id="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-describedby="eCode"><button class="btn" data-t="check"></button></div>
+            <p class="err" id="eCode" role="alert" hidden></p><button type="button" class="btn quiet" id="other" data-t="other"></button>
+          </form>
+          <form class="step" id="fPay" novalidate hidden>
+            <label class="agree"><input type="checkbox" id="agree" aria-describedby="ePay"><span data-h="agree"></span></label>
+            <button class="btn pay" id="pay"></button><p class="hint" data-t="payH"></p><p class="err" id="ePay" role="alert" hidden></p>
+            <button type="button" class="btn quiet" id="out" data-t="other"></button>
+          </form>
+        </div>
+        <div class="msg" id="msg" role="status" hidden><h2 id="mT"></h2><p id="mP"></p><a class="btn" id="mB" href="/pobierz/"></a></div>
+      </div>
+    </div>
+    <section class="more">
+      <details><summary data-t="q1"></summary><ul data-h="a1"></ul></details>
+      <details><summary data-t="q2"></summary><p data-t="a2"></p></details>
+      <details><summary data-t="q3"></summary><p data-h="a3"></p></details>
+    </section>
+  </main>
+  <footer><span data-t="own"></span><a id="fT" data-t="terms"></a><a id="fP" data-t="priv"></a><a href="mailto:kontakt@kazeapp.pl">kontakt@kazeapp.pl</a></footer>
+</div>
+<script>
+(function () {
+  var URL_ = 'https://jkjuuslfqgvywtmrsuwy.supabase.co', KEY = 'sb_publishable_B35ph5XyCe3YZtds4O1lnw_lZm8JNqf', $ = function (id) { return document.getElementById(id); }, Q = new URLSearchParams(location.search), N = '\u00a0';
+  var T = {
+    pl: { h1: 'Premium taniej niż w' + N + 'aplikacji', lead: 'Płacisz raz i' + N + 'nic się nie odnawia. Premium działa na twoim koncie w' + N + 'telefonie od razu po wpłacie.',
+      pick: 'Na jak długo?', year: 'Rok', month: 'Miesiąc', week: '7' + N + 'dni', yearD: 'Wychodzi {p} za miesiąc', monthD: 'Na ferie i' + N + 'kilka wyjazdów', weekD: 'Na jeden wyjazd', app: 'w' + N + 'apce {p}',
+      until: 'Ważny do <b>{d}</b>', nobody: 'Zaloguj się, a' + N + 'wpiszemy tu twoje konto',
+      acc: 'Twoje konto Kaze', mail: 'E-mail', send: 'Wyślij kod', mailH: 'Ten sam, którym logujesz się w' + N + 'aplikacji. Jeśli wchodzisz przez Apple z' + N + 'ukrytym adresem, kup Premium w' + N + 'aplikacji.',
+      codeT: 'Kod z' + N + 'maila', codeL: '6 cyfr wysłanych na {m}', check: 'Dalej', other: 'Inne konto',
+      agree: 'Akceptuję <a href="/aplikacja/regulamin/" target="_blank" rel="noopener">regulamin</a> i' + N + 'chcę mieć Premium od razu po wpłacie.', pay: 'Kupuję i' + N + 'płacę {p}', payH: 'BLIK, przelew albo karta. Płatność przyjmuje PayU.',
+      q1: 'Co daje Premium?', a1: '<li>do 25 osób z' + N + 'ekipy na mapie naraz zamiast 3,</li><li>krótkofalówka i' + N + 'rolka ekipy,</li><li>filmy dnia i' + N + 'mapy offline bez limitu,</li><li>słońce i' + N + 'cień na mapie 3D,</li><li>zakładanie obozów.</li>',
+      q2: 'Jak włączyć je w' + N + 'telefonie?', a2: 'Nic nie trzeba włączać. Otwórz Kaze na tym samym koncie, a' + N + 'Premium już tam będzie. Działa na iPhonie i' + N + 'Androidzie.',
+      q3: 'A' + N + 'jeśli się rozmyślę?', a3: 'Masz 14 dni na zwrot. Napisz na <a href="mailto:kontakt@kazeapp.pl">kontakt@kazeapp.pl</a>, a' + N + 'oddamy pieniądze tą samą drogą.',
+      own: 'Sprzedaje BRAGO Brajan Goryl, NIP 9442300117.', terms: 'Regulamin', priv: 'Prywatność', get: 'Pobierz Kaze', again: 'Spróbuj jeszcze raz',
+      closed: 'Sprzedaż na stronie jeszcze nie ruszyła', closedP: 'Kaze możesz mieć już teraz. Pierwsze 500 kont dostaje Premium na zawsze za darmo.',
+      founder: 'Masz już Premium na zawsze', founderP: 'Twoje konto ma numer {n} z' + N + 'pierwszych 500, więc nie musisz nic kupować.',
+      sub: 'Masz już subskrypcję', subP: 'Premium na tym koncie odnawia się samo w' + N + '{s}. Żeby nie płacić dwa razy, najpierw wyłącz odnawianie w' + N + 'ustawieniach sklepu.',
+      wait: 'Czekamy na potwierdzenie wpłaty', waitP: 'Zwykle trwa to kilka sekund, przelew czasem dłużej. Możesz zamknąć stronę, Premium włączy się samo.', done: 'Masz Premium', doneP: 'Działa do {d}. Otwórz Kaze na tym samym koncie i' + N + 'jedź.',
+      no: 'Płatność się nie udała', noP: 'Nic nie zostało kupione. Możesz spróbować jeszcze raz.',
+      eMail: 'Sprawdź adres, bo czegoś w' + N + 'nim brakuje.', eNone: 'Nie ma konta Kaze z' + N + 'tym adresem. Załóż je w' + N + 'aplikacji i' + N + 'wróć tutaj.', eMany: 'Za dużo prób. Odczekaj chwilę i' + N + 'spróbuj znowu.', eCode: 'Ten kod nie pasuje albo wygasł. Sprawdź najnowszy mail.', eAgree: 'Zaznacz zgodę na regulamin, żeby zapłacić.', eNet: 'Nie udało się połączyć. Spróbuj za chwilę.' },
+    en: { h1: 'Premium for less than in the app', lead: 'You pay once and nothing renews. Premium works on your account in the phone as soon as you pay.',
+      pick: 'For how long?', year: '1 year', month: '1 month', week: '7 days', yearD: '{p} a month', monthD: 'For a break and a few trips', weekD: 'For one trip', app: '{p} in the app',
+      until: 'Valid until <b>{d}</b>', nobody: 'Sign in and your account goes here',
+      acc: 'Your Kaze account', mail: 'Email', send: 'Send code', mailH: 'The one you use in the app. If you sign in with Apple and a hidden address, buy Premium in the app.',
+      codeT: 'Code from the email', codeL: '6 digits sent to {m}', check: 'Next', other: 'Different account',
+      agree: 'I accept the <a href="/aplikacja/terms/" target="_blank" rel="noopener">terms</a> and want Premium as soon as I pay.', pay: 'Buy and pay {p}', payH: 'BLIK, bank transfer or card, handled by PayU. Prices in Polish zloty.',
+      q1: 'What do I get?', a1: '<li>up to 25 crew members on the map at once instead of 3,</li><li>the walkie-talkie and the crew reel,</li><li>unlimited day films and offline maps,</li><li>sun and shade on the 3D map,</li><li>creating camps.</li>',
+      q2: 'How do I turn it on in my phone?', a2: 'There is nothing to turn on. Open Kaze on the same account and Premium is there, on iPhone and Android.',
+      q3: 'What if I change my mind?', a3: 'You have 14 days to return it. Write to <a href="mailto:kontakt@kazeapp.pl">kontakt@kazeapp.pl</a> and we refund you the same way you paid.',
+      own: 'Sold by BRAGO Brajan Goryl, tax ID PL9442300117.', terms: 'Terms', priv: 'Privacy', get: 'Get Kaze', again: 'Try again',
+      closed: 'Sales on the website have not started yet', closedP: 'You can get Kaze now. The first 500 accounts get Premium free forever.',
+      founder: 'You already have Premium forever', founderP: 'Your account is number {n} of the first 500, so there is nothing to buy.',
+      sub: 'You already have a subscription', subP: 'Premium on this account renews by itself in {s}. To avoid paying twice, turn off renewal in the store settings first.',
+      wait: 'Waiting for the payment to be confirmed', waitP: 'It usually takes a few seconds, a bank transfer can take longer. You can close this page, Premium turns on by itself.', done: 'You have Premium', doneP: 'It works until {d}. Open Kaze on the same account and go ride.',
+      no: 'The payment did not go through', noP: 'Nothing was bought. You can try again.',
+      eMail: 'Check the address, something is missing.', eNone: 'There is no Kaze account with this address. Create one in the app and come back.', eMany: 'Too many tries. Wait a moment and try again.', eCode: 'This code does not match or has expired. Check the latest email.', eAgree: 'Accept the terms to pay.', eNet: 'Could not connect. Try again in a moment.' } };
+  var L = Q.get('lang') === 'en' || (!Q.get('lang') && !/^(pl|$)/i.test(navigator.language || 'pl')) ? 'en' : 'pl', plan = ['year', 'month', 'week'].indexOf(Q.get('plan')) >= 0 ? Q.get('plan') : 'year', S = null, me = null, mail = '', offer = null, view = null;
+  var t = function (k, o) { return String(T[L][k]).replace(/\{(\w)\}/g, function (_, x) { return o && o[x] != null ? o[x] : ''; }); }, esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); };
+  var zl = function (g) { return new Intl.NumberFormat(L, { style: 'currency', currency: 'PLN' }).format(g / 100); }, day = function (d) { return new Date(d).toLocaleDateString(L === 'pl' ? 'pl' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).replace(/ /g, N); };
+  var keep = function (s) { S = s; try { s ? sessionStorage.setItem('kaze-sklep', JSON.stringify(s)) : sessionStorage.removeItem('kaze-sklep'); } catch (e) {} };
+  try { S = JSON.parse(sessionStorage.getItem('kaze-sklep')); if (S && S.end < Date.now()) S = null; } catch (e) {}
+
+  function post(path, body, auth) { return fetch(URL_ + path, { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json', Authorization: 'Bearer ' + (auth && S ? S.token : KEY) }, body: JSON.stringify(body) }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { d._s = r.status; return d; }); }); }
+  var shop = function (b) { return post('/functions/v1/sklep', b, true); };
+  function err(id, k) { var e = $(id); e.hidden = !k; e.textContent = k ? t(k) : ''; }
+  function busy(f, on) { var b = f.querySelector('button.btn:not(.quiet)'); b.disabled = on; f.setAttribute('aria-busy', on); }
+  function ends(p) { var from = me && me.why === 'plan' && me.store === 'web' && me.until ? new Date(me.until) : new Date(), d = new Date(from), m = d.getDate(); if (p === 'year') d.setFullYear(d.getFullYear() + 1); else if (p === 'month') { d.setMonth(d.getMonth() + 1); if (d.getDate() !== m) d.setDate(0); } else d.setDate(d.getDate() + 7); return d; }
+
+  function draw(turn) {
+    document.documentElement.lang = L; $('lang').value = L; document.title = 'Kaze Premium';
+    document.querySelectorAll('[data-t]').forEach(function (e) { e.textContent = t(e.dataset.t); }); document.querySelectorAll('[data-h]').forEach(function (e) { e.innerHTML = t(e.dataset.h); });
+    $('fT').href = L === 'pl' ? '/aplikacja/regulamin/' : '/aplikacja/terms/'; $('fP').href = L === 'pl' ? '/aplikacja/prywatnosc/' : '/aplikacja/privacy/'; $('codeL').textContent = t('codeL', { m: mail });
+    if (offer && offer.plans) {
+      var ids = ['year', 'month', 'week'].filter(function (p) { return offer.plans[p]; }); if (ids.indexOf(plan) < 0) plan = ids[0];
+      if (!$('plans').children.length || $('plans').dataset.l !== L) { $('plans').dataset.l = L;
+        $('plans').innerHTML = ids.map(function (p) { var x = offer.plans[p]; return '<label class="opt"><input type="radio" name="plan" value="' + p + '"' + (p === plan ? ' checked' : '') + '><span class="n">' + t(p) + '</span><span class="p">' + zl(x.web) + '</span><span class="d">' + t(p + 'D', { p: zl(Math.ceil(x.web / 12)) }) + '</span>' + (x.app > x.web ? '<span class="a">' + t('app', { p: zl(x.app) }) + '</span>' : '') + '</label>'; }).join(''); }
+      $('pay').textContent = t('pay', { p: zl(offer.plans[plan].web) });
+    }
+    $('pPlan').textContent = t(plan); $('pUntil').innerHTML = t('until', { d: day(view && view.until ? view.until : ends(plan)) }); $('pWho').textContent = S && S.mail ? S.mail : t('nobody');
+    if (turn) { var c = $('pass'); c.classList.remove('turn'); void c.offsetWidth; c.classList.add('turn'); }
+    $('fMail').hidden = !!S || !!mail; $('fCode').hidden = !!S || !mail; $('fPay').hidden = !S; $('buy').hidden = !!view; $('msg').hidden = !view;
+    if (view) { $('mT').textContent = t(view.k, view.o); $('mP').textContent = t(view.k + 'P', view.o); $('mB').hidden = view.k === 'wait' || view.k === 'sub'; $('mB').textContent = t(view.k === 'no' ? 'again' : 'get'); $('mB').href = view.k === 'no' ? '/premium/' + (L === 'en' ? '?lang=en' : '') : '/pobierz/'; }
+  }
+  function show(v) { view = v; draw(); }
+  function fromMe(m) { me = m; if (!m) return; if (Q.has('test')) return; if (m.why === 'founder') show({ k: 'founder', o: { n: m.no } }); else if (m.why === 'plan' && m.renew) show({ k: 'sub', o: { s: m.store === 'google' ? 'Google Play' : 'App Store' } }); }
+  function hello() { return shop({ do: 'me' }).then(function (r) { if (r._s === 401) { keep(null); draw(); return; } if (r.ok) fromMe(r.me); draw(); }); }
+
+  $('lang').onchange = function () { L = this.value; draw(); };
+  $('plans').onchange = function (e) { plan = e.target.value; draw(true); };
+  $('fMail').onsubmit = function (e) { e.preventDefault(); var f = this, v = $('mail').value.trim().toLowerCase(), bad = !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); $('mail').setAttribute('aria-invalid', bad); err('eMail', bad && 'eMail'); if (bad) { $('mail').focus(); return; }
+    busy(f, true); post('/auth/v1/otp', { email: v, create_user: false }).then(function (r) { if (r._s === 200) { mail = v; draw(); $('code').focus(); } else err('eMail', r._s === 429 ? 'eMany' : r._s >= 500 ? 'eNet' : 'eNone'); }).catch(function () { err('eMail', 'eNet'); }).then(function () { busy(f, false); }); };
+  $('code').oninput = function () { var v = this.value.replace(/\D/g, '').slice(0, 6); if (v !== this.value) this.value = v; if (v.length === 6) $('fCode').requestSubmit(); };
+  $('fCode').onsubmit = function (e) { e.preventDefault(); var f = this, v = $('code').value; if (f.getAttribute('aria-busy') === 'true') return; if (v.length !== 6) { err('eCode', 'eCode'); return; } err('eCode'); busy(f, true);
+    post('/auth/v1/verify', { type: 'email', email: mail, token: v }).then(function (r) { if (!r.access_token) { err('eCode', r._s === 429 ? 'eMany' : 'eCode'); $('code').value = ''; $('code').focus(); return; } keep({ token: r.access_token, mail: mail, end: Date.now() + (r.expires_in || 3600) * 1000 - 60000 }); mail = ''; $('code').value = ''; return hello(); }).catch(function () { err('eCode', 'eNet'); }).then(function () { busy(f, false); }); };
+  $('other').onclick = $('out').onclick = function () { mail = ''; me = null; keep(null); err('eMail'); err('eCode'); err('ePay'); draw(); $('mail').focus(); };
+  $('agree').onchange = function () { if (this.checked) err('ePay'); };
+  $('fPay').onsubmit = function (e) { e.preventDefault(); var f = this; if (!$('agree').checked) { err('ePay', 'eAgree'); $('agree').focus(); return; } err('ePay'); busy(f, true);
+    shop({ do: 'order', plan: plan, agree: true, lang: L, test: Q.has('test') }).then(function (r) {
+      if (r.ok && /^https:\/\/[\w.-]+\.payu\.com\//.test(r.url)) { location.href = r.url; return; } busy(f, false);
+      if (r._s === 401) { keep(null); draw(); return; } if (r.why === 'founder') return show({ k: 'founder', o: { n: r.no } }); if (r.why === 'sub') return show({ k: 'sub', o: { s: r.store === 'google' ? 'Google Play' : 'App Store' } }); if (r.why === 'closed') return show({ k: 'closed' }); err('ePay', r.why === 'many' ? 'eMany' : 'eNet');
+    }).catch(function () { busy(f, false); err('ePay', 'eNet'); }); };
+
+  // powrót z PayU: pytamy, aż wpłata dojdzie; po kilku próbach funkcja pyta PayU sama
+  function back(id) { var n = 0; if (!S) { show({ k: 'wait' }); return; } if (!Q.has('error')) show({ k: 'wait' });
+    (function ask() { shop({ do: 'state', id: id, ask: n > 1 }).then(function (r) {
+      if (r.status === 'paid') { plan = r.plan; show({ k: 'done', until: r.until, o: { d: day(r.until) } }); $('pass').classList.add('done'); return; }
+      if (r.status === 'canceled' || r.status === 'refunded' || (Q.has('error') && n > 2)) return show({ k: 'no' });
+      if (++n < 40) setTimeout(ask, n < 10 ? 2000 : 6000);
+    }).catch(function () { if (++n < 40) setTimeout(ask, 6000); }); })(); }
+
+  draw();
+  shop({ do: 'offer' }).then(function (o) { if (!o.ok) throw 0; offer = o; if (Q.get('z')) { draw(); return back(Q.get('z')); } if (!o.open && !Q.has('test')) return show({ k: 'closed' }); draw(); if (S) return hello(); }).catch(function () { show({ k: 'closed' }); });
+})();
+</script>
+</body>
+</html>
