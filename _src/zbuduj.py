@@ -19,7 +19,15 @@ def form(n): return f'''<form class="join" data-join novalidate method="post" ac
           <label class="join__consent"><input type="checkbox" name="zgoda" required><span data-i18n="join_consent">{{{{join_consent}}}}</span></label>
           <p class="join__msg" role="status" aria-live="polite"></p>
         </form>'''
-h=open('szablon.html').read().replace('{{form1}}',form(1)).replace('{{form2}}',form(2)).replace('{{ikony}}',open('ikony.html').read()).replace('{{intro}}',open('intro.html').read()).replace('{{v}}',v)
+DL='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 0 1 1.4-1.4l3.3 3.3V4a1 1 0 0 1 1-1zM5 19h14a1 1 0 1 1 0 2H5a1 1 0 1 1 0-2z"/></svg>'
+# przyciski sklepów: które widać, ustala js/strona.js z js/live.js i telefonu; bez JS zostaje App Store
+GET=f'''<div class="get" data-get>
+          <a class="kz-btn get__b" data-store="ios" href="https://apps.apple.com/app/id6846825416">{DL}<span data-i18n="get_ios">{{{{get_ios}}}}</span></a>
+          <a class="kz-btn get__b" data-store="play" href="https://play.google.com/store/apps/details?id=pl.kazeapp.app" hidden>{DL}<span data-i18n="get_play">{{{{get_play}}}}</span></a>
+          <a class="kz-btn get__b" data-store="wait" href="#android" hidden><span data-i18n="get_android">{{{{get_android}}}}</span></a>
+          <span class="get__qr"><img src="pobierz/qr.svg" alt="" width="64" height="64"><span data-i18n="get_qr">{{{{get_qr}}}}</span></span>
+        </div>'''
+h=open('szablon.html').read().replace('{{get}}',GET).replace('{{form2}}',form(2)).replace('{{ikony}}',open('ikony.html').read()).replace('{{intro}}',open('intro.html').read()).replace('{{v}}',v)
 def sub(m):
     k=m[1]
     if k not in D['pl']: raise SystemExit('brak tekstu '+k)

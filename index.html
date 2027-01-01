@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kaze: cała ekipa na jednej mapie</title>
-<meta name="description" content="Kaze nagrywa twoje zjazdy i pokazuje, gdzie jest reszta ekipy. Narty zimą, bike park latem. Premiera wkrótce.">
+<meta name="description" content="Kaze nagrywa twoje zjazdy i pokazuje, gdzie jest reszta ekipy. Narty zimą, bike park latem. Za darmo w App Store.">
 <meta name="theme-color" content="#2347d8">
 <link rel="canonical" href="https://kazeapp.pl/">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <meta property="og:title" content="Kaze: cała ekipa na jednej mapie">
-<meta property="og:description" content="Tracker na narty i rower, z ekipą na żywo na mapie. Pierwsze 500 osób dostaje Premium za darmo.">
+<meta property="og:description" content="Tracker na narty i rower, z ekipą na żywo na mapie. Pierwsze 500 kont dostaje Premium na zawsze.">
 <meta property="og:image" content="https://kazeapp.pl/img/og-gora.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="https://kazeapp.pl/">
@@ -18,9 +18,9 @@
 <link rel="preload" href="fonts/ArchivoExpanded.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Archivo.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(h){h.classList.add('js');try{if(matchMedia('(prefers-color-scheme: dark)').matches)h.dataset.theme='dark';if(!sessionStorage.getItem('kaze-intro')&&!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('intro');setTimeout(function(){h.classList.remove('intro')},5200)}catch(e){}})(document.documentElement)</script>
-<link rel="stylesheet" href="css/tokens.css?v=2612281740">
-<link rel="stylesheet" href="css/kz.css?v=2612281740">
-<link rel="stylesheet" href="css/strona.css?v=2612281740">
+<link rel="stylesheet" href="css/tokens.css?v=2701012305">
+<link rel="stylesheet" href="css/kz.css?v=2701012305">
+<link rel="stylesheet" href="css/strona.css?v=2701012305">
 </head>
 <body>
 <svg class="sprite" aria-hidden="true" focusable="false"><defs>
@@ -66,7 +66,7 @@
       <button type="button" data-lang="pl" aria-pressed="true">PL</button><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="cs" aria-pressed="false">CZ</button><button type="button" data-lang="sk" aria-pressed="false">SK</button><button type="button" data-lang="de" aria-pressed="false">DE</button>
     </div>
     <label class="langsel"><span class="sr" data-i18n="lang_label">Język</span><select data-langsel><option value="pl">PL</option><option value="en">EN</option><option value="cs">CZ</option><option value="sk">SK</option><option value="de">DE</option></select></label>
-    <a class="kz-btn kz-btn--small top__cta" href="#zapis" data-i18n="top_cta">Zapisz się</a>
+    <a class="kz-btn kz-btn--small top__cta" href="#zapis" data-i18n="top_cta">Pobierz</a>
   </div>
 </header>
 
@@ -95,18 +95,14 @@
       <div class="ch__txt">
         <h1 data-i18n="hero_h1">Cała ekipa na&nbsp;jednej mapie.</h1>
         <p class="lead" data-i18n="hero_lead">Kaze nagrywa twoje zjazdy i&nbsp;pokazuje, gdzie jest reszta ekipy. Zimą na stoku, latem w&nbsp;bike parku.</p>
-        <form class="join" data-join novalidate method="post" action="https://bragoholding.pl/kaze-api/zapis.php">
-          <div class="join__row">
-            <label class="sr" for="mail1" data-i18n="join_label">Twój e-mail</label>
-            <input id="mail1" type="email" name="email" autocomplete="email" inputmode="email" required placeholder="twoj@mail.pl" data-i18n-ph="join_ph">
-            <input type="text" name="www" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
-            <button class="kz-btn join__b" type="submit" data-i18n="join_btn">Zapisz mnie</button>
-          </div>
-          <label class="join__consent"><input type="checkbox" name="zgoda" required><span data-i18n="join_consent">Zgadzam się na maile o&nbsp;premierze Kaze. <a href="prywatnosc.html">Polityka prywatności</a></span></label>
-          <p class="join__msg" role="status" aria-live="polite"></p>
-        </form>
-        <p class="launch" data-launch>Premiera wkrótce.</p>
-        <p class="seats" data-i18n="seats">Pierwsze 500 osób z&nbsp;listy dostanie Premium za darmo, gdy się pojawi.<span data-left-w hidden> Wolnych miejsc: <b class="num" data-left>500</b>.</span></p>
+        <div class="get" data-get>
+          <a class="kz-btn get__b" data-store="ios" href="https://apps.apple.com/app/id6846825416"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 0 1 1.4-1.4l3.3 3.3V4a1 1 0 0 1 1-1zM5 19h14a1 1 0 1 1 0 2H5a1 1 0 1 1 0-2z"/></svg><span data-i18n="get_ios">Pobierz z&nbsp;App Store</span></a>
+          <a class="kz-btn get__b" data-store="play" href="https://play.google.com/store/apps/details?id=pl.kazeapp.app" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 0 1 1.4-1.4l3.3 3.3V4a1 1 0 0 1 1-1zM5 19h14a1 1 0 1 1 0 2H5a1 1 0 1 1 0-2z"/></svg><span data-i18n="get_play">Pobierz z&nbsp;Google Play</span></a>
+          <a class="kz-btn get__b" data-store="wait" href="#android" hidden><span data-i18n="get_android">Daj znać, gdy będzie na Androida</span></a>
+          <span class="get__qr"><img src="pobierz/qr.svg" alt="" width="64" height="64"><span data-i18n="get_qr">Zeskanuj telefonem</span></span>
+        </div>
+        <p class="seats" data-i18n="seats">Pierwsze 500 kont dostaje Premium na zawsze.</p>
+        <p class="launch" data-no-play><a href="#android" data-i18n="launch">Masz Androida? Kaze czeka na zatwierdzenie w&nbsp;Google Play.</a></p>
       </div>
     </div>
   </section>
@@ -253,10 +249,10 @@
 </section>
 
 <section class="wrap sec faqsec" id="pytania">
-  <h2 data-i18n="faq_h">Pytania przed premierą</h2>
+  <h2 data-i18n="faq_h">Częste pytania</h2>
   <div class="faq">
-    <details><summary data-i18n="q1">Ile to kosztuje?</summary><p data-i18n="a1">Kaze jest za darmo i&nbsp;bez reklam. Gdy później dojdzie Premium, pierwsze 500 osób z&nbsp;listy dostanie je bez opłat.</p></details>
-    <details><summary data-i18n="q2">Na jakie telefony?</summary><p data-i18n="a2">Na start iPhone, Android później. Aplikacja działa po polsku, angielsku, czesku, słowacku i&nbsp;niemiecku.</p></details>
+    <details><summary data-i18n="q1">Ile to kosztuje?</summary><p data-i18n="a1">Kaze jest za darmo i&nbsp;bez reklam: nagrywanie, baza ośrodków, czat, alarm i&nbsp;historia dni. Premium dokłada większą ekipę na mapie, filmy bez limitu i&nbsp;mapy offline. Pierwsze 500 kont dostaje je na zawsze.</p></details>
+    <details><summary data-i18n="q2">Na jakie telefony?</summary><p data-i18n="a2" data-a2>iPhone z&nbsp;iOS 16.4 lub nowszym. Na Androida Kaze czeka na zatwierdzenie w&nbsp;Google Play. Aplikacja działa po polsku, angielsku, czesku, słowacku i&nbsp;niemiecku.</p></details>
     <details><summary data-i18n="q3">Kto mnie widzi?</summary><p data-i18n="a3">Twoja ekipa, i&nbsp;to tylko wtedy, gdy nagrywasz. Od 18 lat możesz też pokazać się innym w&nbsp;ośrodku, wtedy widzą pseudonim i&nbsp;kropkę. Tryb ducha ukrywa cię przed wszystkimi.</p></details>
     <details><summary data-i18n="q5">Gdzie to działa?</summary><p data-i18n="a5">W&nbsp;ponad 4500 ośrodkach na świecie, najdokładniej w&nbsp;Polsce, Czechach, na Słowacji i&nbsp;w&nbsp;Alpach. Poza ośrodkiem też nagrasz trasę.</p></details>
     <details><summary data-i18n="q6">Muszę pamiętać o&nbsp;włączeniu?</summary><p data-i18n="a6">Otwierasz Kaze na stoku, a&nbsp;aplikacja pyta, czy nagrywać dzień. Możesz ustawić, żeby od razu zaczynało samo.</p></details>
@@ -269,19 +265,27 @@
   <picture class="final__bg"><source media="(max-width: 860px)" srcset="gora/znak-m.webp"><img src="gora/znak.webp" width="2000" height="1125" loading="lazy" alt="Znak Kaze wycięty w&nbsp;śniegu nocą: ślady nart czterech osób schodzą się w&nbsp;różowej kropce." data-i18n-alt="final_alt"></picture>
   <div class="wrap final__in">
     <div class="final__t">
-      <h2 data-i18n="final_h">Zajmij miejsce przed premierą.</h2>
-      <p data-i18n="final_p">Zostaw maila, a&nbsp;napiszemy w&nbsp;dniu premiery. Pierwsze 500 osób z&nbsp;listy dostanie też Premium za darmo, gdy się pojawi.</p>
-      <form class="join" data-join novalidate method="post" action="https://bragoholding.pl/kaze-api/zapis.php">
+      <h2 data-i18n="final_h">Następny wyjazd nagraj w&nbsp;Kaze.</h2>
+      <p data-i18n="final_p">Za darmo i&nbsp;bez reklam. Pierwsze 500 kont dostaje Premium na zawsze.</p>
+      <div class="get" data-get>
+          <a class="kz-btn get__b" data-store="ios" href="https://apps.apple.com/app/id6846825416"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 0 1 1.4-1.4l3.3 3.3V4a1 1 0 0 1 1-1zM5 19h14a1 1 0 1 1 0 2H5a1 1 0 1 1 0-2z"/></svg><span data-i18n="get_ios">Pobierz z&nbsp;App Store</span></a>
+          <a class="kz-btn get__b" data-store="play" href="https://play.google.com/store/apps/details?id=pl.kazeapp.app" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 0 1 1.4-1.4l3.3 3.3V4a1 1 0 0 1 1-1zM5 19h14a1 1 0 1 1 0 2H5a1 1 0 1 1 0-2z"/></svg><span data-i18n="get_play">Pobierz z&nbsp;Google Play</span></a>
+          <a class="kz-btn get__b" data-store="wait" href="#android" hidden><span data-i18n="get_android">Daj znać, gdy będzie na Androida</span></a>
+          <span class="get__qr"><img src="pobierz/qr.svg" alt="" width="64" height="64"><span data-i18n="get_qr">Zeskanuj telefonem</span></span>
+        </div>
+      <div class="droid" id="android" data-no-play>
+        <p data-i18n="droid_p">Masz Androida? Kaze czeka na zatwierdzenie przez Google. Zostaw maila, a&nbsp;napiszemy, gdy będzie do pobrania.</p>
+        <form class="join" data-join novalidate method="post" action="https://bragoholding.pl/kaze-api/zapis.php">
           <div class="join__row">
             <label class="sr" for="mail2" data-i18n="join_label">Twój e-mail</label>
             <input id="mail2" type="email" name="email" autocomplete="email" inputmode="email" required placeholder="twoj@mail.pl" data-i18n-ph="join_ph">
             <input type="text" name="www" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
-            <button class="kz-btn join__b" type="submit" data-i18n="join_btn">Zapisz mnie</button>
+            <button class="kz-btn join__b" type="submit" data-i18n="join_btn">Daj znać</button>
           </div>
-          <label class="join__consent"><input type="checkbox" name="zgoda" required><span data-i18n="join_consent">Zgadzam się na maile o&nbsp;premierze Kaze. <a href="prywatnosc.html">Polityka prywatności</a></span></label>
+          <label class="join__consent"><input type="checkbox" name="zgoda" required><span data-i18n="join_consent">Zgadzam się na maila, gdy Kaze będzie na Androida. <a href="prywatnosc.html">Polityka prywatności</a></span></label>
           <p class="join__msg" role="status" aria-live="polite"></p>
         </form>
-      <p class="launch" data-launch>Premiera wkrótce.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -294,8 +298,9 @@
     <p class="foot__src" data-i18n="foot_src">Trasy, wyciągi i&nbsp;wysokości na modelu: © autorzy <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> i&nbsp;<a href="https://openskimap.org">OpenSkiMap</a> (ODbL). Teren między trasami, las i&nbsp;domy są wymodelowane, skala pionowa powiększona 2,35 raza.</p>
   </div>
 </footer>
-<script src="js/teksty.js?v=2612281740" defer></script>
-<script src="js/gora.js?v=2612281740" defer></script>
-<script src="js/strona.js?v=2612281740" defer></script>
+<script src="js/live.js?v=2701012305" defer></script>
+<script src="js/teksty.js?v=2701012305" defer></script>
+<script src="js/gora.js?v=2701012305" defer></script>
+<script src="js/strona.js?v=2701012305" defer></script>
 </body>
 </html>

@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{{_title}}</title>
-<meta name="description" content="Kaze nagrywa twoje zjazdy i pokazuje, gdzie jest reszta ekipy. Narty zimą, bike park latem. Premiera wkrótce.">
+<meta name="description" content="Kaze nagrywa twoje zjazdy i pokazuje, gdzie jest reszta ekipy. Narty zimą, bike park latem. Za darmo w App Store.">
 <meta name="theme-color" content="#2347d8">
 <link rel="canonical" href="https://kazeapp.pl/">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <meta property="og:title" content="Kaze: cała ekipa na jednej mapie">
-<meta property="og:description" content="Tracker na narty i rower, z ekipą na żywo na mapie. Pierwsze 500 osób dostaje Premium za darmo.">
+<meta property="og:description" content="Tracker na narty i rower, z ekipą na żywo na mapie. Pierwsze 500 kont dostaje Premium na zawsze.">
 <meta property="og:image" content="https://kazeapp.pl/img/og-gora.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="https://kazeapp.pl/">
@@ -67,9 +67,9 @@
       <div class="ch__txt">
         <h1 data-i18n="hero_h1">{{hero_h1}}</h1>
         <p class="lead" data-i18n="hero_lead">{{hero_lead}}</p>
-        {{form1}}
-        <p class="launch" data-launch>Premiera wkrótce.</p>
+        {{get}}
         <p class="seats" data-i18n="seats">{{seats}}</p>
+        <p class="launch" data-no-play><a href="#android" data-i18n="launch">{{launch}}</a></p>
       </div>
     </div>
   </section>
@@ -219,7 +219,7 @@
   <h2 data-i18n="faq_h">{{faq_h}}</h2>
   <div class="faq">
     <details><summary data-i18n="q1">{{q1}}</summary><p data-i18n="a1">{{a1}}</p></details>
-    <details><summary data-i18n="q2">{{q2}}</summary><p data-i18n="a2">{{a2}}</p></details>
+    <details><summary data-i18n="q2">{{q2}}</summary><p data-i18n="a2" data-a2>{{a2}}</p></details>
     <details><summary data-i18n="q3">{{q3}}</summary><p data-i18n="a3">{{a3}}</p></details>
     <details><summary data-i18n="q5">{{q5}}</summary><p data-i18n="a5">{{a5}}</p></details>
     <details><summary data-i18n="q6">{{q6}}</summary><p data-i18n="a6">{{a6}}</p></details>
@@ -234,8 +234,11 @@
     <div class="final__t">
       <h2 data-i18n="final_h">{{final_h}}</h2>
       <p data-i18n="final_p">{{final_p}}</p>
-      {{form2}}
-      <p class="launch" data-launch>Premiera wkrótce.</p>
+      {{get}}
+      <div class="droid" id="android" data-no-play>
+        <p data-i18n="droid_p">{{droid_p}}</p>
+        {{form2}}
+      </div>
     </div>
   </div>
 </section>
@@ -248,6 +251,7 @@
     <p class="foot__src" data-i18n="foot_src">{{foot_src}}</p>
   </div>
 </footer>
+<script src="js/live.js?v={{v}}" defer></script>
 <script src="js/teksty.js?v={{v}}" defer></script>
 <script src="js/gora.js?v={{v}}" defer></script>
 <script src="js/strona.js?v={{v}}" defer></script>

@@ -12,9 +12,8 @@
   function hhmm(m) { m = Math.round(m); return Math.floor(m / 60) + ':' + pad(m % 60); }
 
   /* ---------- języki ---------- */
-  var lang = 'pl', left = null, renders = [];
+  var lang = 'pl', renders = [];
   function t(k, p) { var s = (T[lang] || {})[k]; if (s == null) s = T.pl[k] != null ? T.pl[k] : k; if (p) for (var x in p) s = s.split('{' + x + '}').join(p[x]); return s; }
-  function setLeft(n) { left = Math.max(0, n); $$('[data-left]').forEach(function (b) { b.textContent = left; }); $$('[data-left-w]').forEach(function (b) { b.hidden = left >= 500; }); } // licznik dopiero, gdy ktoś już jest na liście
   function apply(l) {
     lang = T[l] ? l : 'pl'; H.lang = lang; D.title = t('_title');
     $$('[data-i18n]').forEach(function (n) { n.innerHTML = t(n.getAttribute('data-i18n')); });
@@ -22,18 +21,25 @@
     $$('[data-lang]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang ? 'true' : 'false'); });
     $('[data-langsel]').value = lang;
     $$('[data-lang-src]').forEach(function (i) { var s = i.getAttribute('data-lang-src').replace('{l}', lang); if (i.getAttribute('src') !== s) i.src = s; });
-    if (left !== null) setLeft(left);
-    var s = t('launch');
-    $$('[data-launch]').forEach(function (e) { e.textContent = s; });
     renders.forEach(function (f) { f(); }); try { localStorage.setItem('kaze-lang', lang); } catch (e) {}
   }
   $$('[data-lang]').forEach(function (b) { b.addEventListener('click', function () { apply(b.getAttribute('data-lang')); layout(); }); });
 
   $('[data-langsel]').addEventListener('change', function () { apply(this.value); layout(); });
 
+  /* ---------- sklepy: iPhone i komputer dostają App Store, Android Google Play albo zapis na wiadomość ---------- */
+  (function () {
+    var play = W.KAZE_ANDROID === true, droid = /Android/i.test(navigator.userAgent), phone = droid || /iPhone|iPad|iPod/i.test(navigator.userAgent);
+    var show = { ios: !droid, play: play && (droid || !phone), wait: droid && !play };
+    $$('[data-store]').forEach(function (a) { a.hidden = !show[a.getAttribute('data-store')]; });
+    $$('.get__qr').forEach(function (q) { q.hidden = phone; });
+    if (phone && !droid) $('.top__cta').href = $('[data-store="ios"]').href; if (droid && play) $('.top__cta').href = $('[data-store="play"]').href;
+    if (play) { $$('[data-no-play]').forEach(function (e) { e.hidden = true; }); $('[data-a2]').setAttribute('data-i18n', 'a2_play'); }
+    if (droid && !play) { $$('.launch').forEach(function (e) { e.hidden = true; }); $('.final .get').hidden = true; } // przycisk „Daj znać” prowadzi właśnie tu
+  })();
+
   /* ---------- zapis ---------- */
   var API = /kazeapp\.pl$/.test(location.hostname) ? 'https://bragoholding.pl/kaze-api/' : '/api/', EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-  fetch(API + 'licznik.php', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j && typeof j.left === 'number') setLeft(j.left); }).catch(function () {});
   $$('[data-join]').forEach(function (f) {
     var inp = $('input[type="email"]', f), btn = $('button', f), box = $('input[name="zgoda"]', f), msg = $('.join__msg', f);
     function say(k, s) { msg.setAttribute('data-kind', k); msg.textContent = s; }
@@ -45,7 +51,7 @@
       if (!box.checked) { say('error', t('m_consent')); box.focus(); return; }
       btn.disabled = true; btn.textContent = t('m_load'); var fd = new FormData(f); fd.set('email', v); fd.set('lang', lang);
       fetch(API + 'zapis.php', { method: 'POST', body: fd }).then(function (r) { return r.json(); }).then(function (j) {
-        if (j && j.ok) { say('ok', j.free ? t('m_ok', { n: j.spot }) : t('m_full')); if (typeof j.left === 'number') setLeft(j.left); inp.value = ''; box.checked = false; }
+        if (j && j.ok) { say('ok', t('m_ok')); inp.value = ''; box.checked = false; }
         else if (j && j.error === 'dup') say('error', t('m_dup')); else if (j && j.error === 'invalid') { inp.setAttribute('aria-invalid', 'true'); say('error', t('m_invalid')); } else say('error', t('m_net'));
       }).catch(function () { say('error', t('m_net')); }).then(function () { btn.disabled = false; btn.innerHTML = t('join_btn'); });
     });

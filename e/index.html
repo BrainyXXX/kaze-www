@@ -162,7 +162,7 @@
     $('get').onclick = function (e) { e.preventDefault(); var go = function () { location.href = store(); }, tm = setTimeout(go, 900); copy().then(function () { clearTimeout(tm); setTimeout(go, 120); }); };
     put('open', L.open); $('open').href = 'kaze://e/' + code; $('open').hidden = false;
     put('note', ride ? L.rNote : L.noteAny);
-  } else if (android) { put('get', L.androidB); $('get').href = '/#zapis'; put('note', L.android); }
+  } else if (android) { put('get', L.androidB); $('get').href = '/#android'; put('note', L.android); }
   else { put('get', L.copy); $('get').href = '#'; $('get').onclick = function (e) { e.preventDefault(); copy(); }; put('note', L.desk); }
 
   // stały kod ekipy nie zdradza nikomu, czyja to ekipa

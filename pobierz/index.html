@@ -21,8 +21,8 @@
   .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
   .top { display: flex; align-items: center; gap: 12px; padding: max(18px, env(safe-area-inset-top)) 0 0; }
   .top img { height: 26px; width: auto; display: block; }
-  .logo-d { display: none; }
-  [data-theme="dark"] .logo-l { display: none; } [data-theme="dark"] .logo-d { display: block; }
+  .top .logo-d { display: none; }
+  [data-theme="dark"] .top .logo-l { display: none; } [data-theme="dark"] .top .logo-d { display: block; }
   .top select { margin-left: auto; font: 500 16px var(--font-text); color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 10px; padding: 6px 8px; }
   .hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 48px; align-items: center; padding: 48px 0 56px; }
   h1 { font: 800 clamp(2.5rem, 6.4vw, 4.5rem)/1.04 var(--font-display); letter-spacing: -0.025em; margin: 0; text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
@@ -78,13 +78,13 @@
         <h1 data-t="h1">Kaze na iPhone’a</h1>
         <p class="lead" data-t="lead">Za darmo. Nagrywa dzień na stoku i&nbsp;pokazuje całą ekipę na mapie.</p>
         <div class="get">
-          <a class="btn" id="store" href="/#zapis">
+          <a class="btn" id="store" href="/#android">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 0 1 1.4-1.4l3.3 3.3V4a1 1 0 0 1 1-1zM5 19h14a1 1 0 1 1 0 2H5a1 1 0 1 1 0-2z"/></svg>
             <span data-t="btn">Pobierz z&nbsp;App Store</span>
           </a>
           <div class="qr" id="qr" hidden><img src="/pobierz/qr.svg" alt="" width="76" height="76"><span data-t="qr">Zeskanuj aparatem iPhone’a</span></div>
         </div>
-        <p class="note" id="soon" hidden><span data-t="soon">Kaze czeka na zatwierdzenie przez Apple. Zostaw e&#8209;mail, a&nbsp;damy znać w&nbsp;dniu premiery.</span> <a href="/#zapis" data-t="soon_a">Zapisz się</a></p>
+        <p class="note" id="soon" hidden><span data-t="soon">Kaze czeka na zatwierdzenie przez Apple. Zostaw e&#8209;mail, a&nbsp;damy znać w&nbsp;dniu premiery.</span> <a href="/#android" data-t="soon_a">Zapisz się</a></p>
       </div>
       <figure class="shot"><img src="/img/kaze-ekipa.webp" width="941" height="1058" alt="Telefon z&nbsp;Kaze w&nbsp;dłoni w&nbsp;rękawicy: ekipa na mapie stoku i&nbsp;napis Zbiórka za 8&nbsp;min" data-t-alt="alt"></figure>
     </section>
@@ -111,8 +111,9 @@
 <script src="/js/live.js"></script>
 <script>
 // Gdy Apple zatwierdzi Kaze: KAZE_LIVE = true w js/live.js (przycisk prowadzi do App Store, na komputerze widać kod QR).
-const LIVE = window.KAZE_LIVE === true || (window.KAZE_ANDROID === true && /Android/i.test(navigator.userAgent));
-const DROID = window.KAZE_ANDROID === true && /Android/i.test(navigator.userAgent); // telefon z Androidem dostaje Google Play
+const ANDROID = /Android/i.test(navigator.userAgent);
+const LIVE = ANDROID ? window.KAZE_ANDROID === true : window.KAZE_LIVE === true;
+const DROID = ANDROID && LIVE; // telefon z Androidem dostaje Google Play
 const STORE = DROID ? 'https://play.google.com/store/apps/details?id=pl.kazeapp.app' : 'https://apps.apple.com/app/id6846825416';
 const T = {
   pl: {},
@@ -139,6 +140,9 @@ const T = {
 };
 const G = { pl: ['Pobierz z Google Play', 'Kaze na Androida', 'Działa na telefonach z Androidem 8 lub nowszym.'], en: ['Get it on Google Play', 'Kaze for Android', 'Works on phones with Android 8 or later.'], de: ['Bei Google Play laden', 'Kaze für Android', 'Läuft auf Handys ab Android 8.'],
   cs: ['Stáhnout z Google Play', 'Kaze pro Android', 'Funguje na telefonech s Androidem 8 nebo novějším.'], sk: ['Stiahnuť z Google Play', 'Kaze pre Android', 'Funguje na telefónoch s Androidom 8 alebo novším.'] };
+// telefon z Androidem, zanim Google zatwierdzi Kaze
+const W = { pl: ['Wkrótce w Google Play', 'Kaze czeka na zatwierdzenie przez Google. Zostaw e‑mail, a napiszemy, gdy będzie do pobrania.'], en: ['Coming soon to Google Play', 'Kaze is waiting for Google’s approval. Leave your email and we’ll write when you can download it.'],
+  de: ['Bald bei Google Play', 'Kaze wartet auf die Freigabe durch Google. Hinterlass deine E-Mail, wir schreiben dir, sobald du es laden kannst.'], cs: ['Brzy v Google Play', 'Kaze čeká na schválení od Googlu. Nech nám e-mail a napíšeme, až půjde stáhnout.'], sk: ['Čoskoro v Google Play', 'Kaze čaká na schválenie od Googlu. Nechaj nám e-mail a napíšeme, keď sa bude dať stiahnuť.'] };
 const pl = { btn_soon: 'Wkrótce w\u00a0App Store', title: document.title };
 let lang = 'pl';
 try { lang = new URLSearchParams(location.search).get('lang') || localStorage.getItem('kz-lang') || (navigator.language || 'pl').slice(0, 2); } catch (e) {}
@@ -162,6 +166,7 @@ function apply(l) {
     store.querySelector('span').innerHTML = l === 'pl' ? pl.btn_soon : d.btn_soon;
     store.setAttribute('aria-disabled', 'true'); store.removeAttribute('href'); store.setAttribute('role', 'link');
     document.getElementById('soon').hidden = false;
+    if (ANDROID) { store.querySelector('span').textContent = W[l][0]; document.querySelector('h1').textContent = G[l][1]; document.querySelector('.req').textContent = G[l][2]; document.querySelector('[data-t="soon"]').textContent = W[l][1]; }
   }
   document.getElementById('lang').value = l;
 }
