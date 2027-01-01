@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "pl.kazeapp.app",
+      "sha256_cert_fingerprints": [
+        "27:8C:A1:A6:B5:A3:D6:A7:E6:39:D1:CD:3C:E2:6C:C2:9B:7C:92:70:ED:A2:5E:C2:17:E8:0E:47:EE:01:4F:D7"
+      ]
+    }
+  }
+]
