@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Pobierz Kaze na iPhone’a</title>
-<meta name="description" content="Kaze za darmo na iPhone’a: nagrywa dzień na stoku i pokazuje całą ekipę na mapie.">
-<meta property="og:title" content="Kaze na iPhone’a">
+<title>Pobierz Kaze</title>
+<meta name="description" content="Kaze za darmo na iPhone’a i Androida: nagrywa dzień na stoku i pokazuje całą ekipę na mapie.">
+<meta property="og:title" content="Pobierz Kaze">
 <meta property="og:image" content="https://kazeapp.pl/img/og.png">
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
@@ -37,8 +37,13 @@
   .qr { display: flex; align-items: center; gap: 12px; color: var(--ink-muted); font-size: 15px; line-height: 1.35; max-width: 15ch; }
   .qr img { width: 76px; height: 76px; padding: 7px; background: #fff; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--line); flex: none; }
   .note { margin: 16px 0 0; font-size: 16px; line-height: 1.5; color: var(--ink-muted); max-width: 40ch; }
-  .shot { margin: 0; position: relative; }
-  .shot img { display: block; width: 100%; height: auto; border-radius: var(--radius-l); }
+  /* dwa prawdziwe ekrany z aplikacji: licznik dnia z przodu, mapa z ekipą za nim */
+  .shot { margin: 0; position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); max-width: 540px; justify-self: center; width: 100%; }
+  .phone { grid-row: 1; aspect-ratio: 1 / 2; border-radius: 11.5% / 5.75%; padding: 1.5%; background: #0B1410; box-shadow: 0 24px 60px -18px rgba(8, 24, 16, .38), 0 2px 6px rgba(8, 24, 16, .16); align-self: start; }
+  .phone img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 10.5% / 5.2%; }
+  .phone.front { grid-column: 6 / 13; z-index: 1; margin-top: 11%; }
+  .phone.back { grid-column: 1 / 8; }
+  [data-theme="dark"] .phone { background: #000; box-shadow: 0 0 0 1px rgba(255, 255, 255, .14), 0 24px 60px -18px #000; }
   .inside { border-top: 1px solid var(--line); padding: 40px 0 8px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 32px; }
   h2 { font: 800 1.5rem/1.2 var(--font-display); letter-spacing: -0.015em; margin: 0; text-wrap: balance; }
   .inside ul { margin: 0; padding: 0; list-style: none; columns: 2; column-gap: 32px; }
@@ -51,13 +56,15 @@
   @media (max-width: 760px) {
     .hero { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-top: 32px; }
     .qr { display: none; }
+    .get { gap: 12px; }
+    .shot { max-width: 420px; }
     .inside { grid-template-columns: minmax(0, 1fr); gap: 18px; }
     .inside ul { columns: 1; }
     .req { grid-column: 1; }
     .btn { width: 100%; justify-content: center; }
   }
   @media (prefers-reduced-motion: no-preference) {
-    .shot img { animation: rise var(--dur-slow) var(--ease-out) both; }
+    .phone { animation: rise var(--dur-slow) var(--ease-out) both; } .phone.front { animation-delay: 90ms; }
     @keyframes rise { from { opacity: 0; transform: translateY(14px) scale(0.98); } }
   }
   @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
@@ -82,11 +89,18 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 0 1 1.4-1.4l3.3 3.3V4a1 1 0 0 1 1-1zM5 19h14a1 1 0 1 1 0 2H5a1 1 0 1 1 0-2z"/></svg>
             <span data-t="btn">Pobierz z&nbsp;App Store</span>
           </a>
+          <a class="btn" id="store2" href="https://play.google.com/store/apps/details?id=pl.kazeapp.app" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 0 1 1.4-1.4l3.3 3.3V4a1 1 0 0 1 1-1zM5 19h14a1 1 0 1 1 0 2H5a1 1 0 1 1 0-2z"/></svg>
+            <span>Pobierz z&nbsp;Google Play</span>
+          </a>
           <div class="qr" id="qr" hidden><img src="/pobierz/qr.svg" alt="" width="76" height="76"><span data-t="qr">Zeskanuj aparatem iPhone’a</span></div>
         </div>
         <p class="note" id="soon" hidden><span data-t="soon">Kaze czeka na zatwierdzenie przez Apple. Zostaw e&#8209;mail, a&nbsp;damy znać w&nbsp;dniu premiery.</span> <a href="/#android" data-t="soon_a">Zapisz się</a></p>
       </div>
-      <figure class="shot"><img src="/img/kaze-ekipa.webp" width="941" height="1058" alt="Telefon z&nbsp;Kaze w&nbsp;dłoni w&nbsp;rękawicy: ekipa na mapie stoku i&nbsp;napis Zbiórka za 8&nbsp;min" data-t-alt="alt"></figure>
+      <figure class="shot">
+        <div class="phone back"><img data-shot="mapa" src="/img/ekrany/mapa_pl.webp" width="720" height="1440" alt="Ekran Kaze: mapa stoku z&nbsp;trasami, wyciągami i&nbsp;ekipą" data-t-alt="alt"></div>
+        <div class="phone front"><img data-shot="kokpit" src="/img/ekrany/kokpit_pl.webp" width="720" height="1440" alt="Ekran Kaze w&nbsp;czasie jazdy: metry w&nbsp;dół i&nbsp;liczba zjazdów" data-t-alt="alt2"></div>
+      </figure>
     </section>
 
     <section class="inside" aria-labelledby="in-h">
@@ -121,25 +135,28 @@ const T = {
     soon: 'Kaze is waiting for Apple’s approval. Leave your email and we’ll let you know on launch day.', soon_a: 'Sign up', in_h: 'What you get',
     i1: 'Day recording: runs, vertical metres, speed and jumps', i2: 'Your crew on the map, one-tap meetups and a walkie-talkie', i3: 'A 3D film of the whole day with music, ready to share', i4: 'Tomorrow’s plan, a season league and instructor mode',
     req: 'Works on iPhone with iOS 16.4 or later. Apple Watch from watchOS 10, widgets from iOS 17.', by: 'Kaze is a project by BRAGO Brajan Goryl.', priv: 'Privacy', help: 'Help', home: 'Home',
-    alt: 'A phone with Kaze in a gloved hand: the crew on the slope map and a “meetup in 8 min” banner', title: 'Download Kaze for iPhone', privUrl: '/aplikacja/privacy/' },
+    alt: 'The Kaze screen: a slope map with runs, lifts and your crew', alt2: 'Kaze while riding: vertical metres and number of runs', title: 'Download Kaze', privUrl: '/aplikacja/privacy/' },
   de: { h1: 'Kaze fürs iPhone', lead: 'Kostenlos. Zeichnet deinen Tag auf der Piste auf und zeigt deine ganze Crew auf der Karte.', btn: 'Im App Store laden', btn_soon: 'Bald im App Store', qr: 'Mit der iPhone-Kamera scannen',
     soon: 'Kaze wartet auf die Freigabe durch Apple. Hinterlass deine E-Mail, wir melden uns am Starttag.', soon_a: 'Eintragen', in_h: 'Das steckt drin',
     i1: 'Tagesaufzeichnung: Abfahrten, Höhenmeter, Tempo und Sprünge', i2: 'Deine Crew auf der Karte, Treffpunkt mit einem Tipp und Walkie-Talkie', i3: 'Ein 3D-Film vom ganzen Tag mit Musik, fertig zum Teilen', i4: 'Plan für morgen, Saisonliga und Skilehrer-Modus',
     req: 'Läuft auf dem iPhone ab iOS 16.4. Apple Watch ab watchOS 10, Widgets ab iOS 17.', by: 'Kaze ist ein Projekt von BRAGO Brajan Goryl.', priv: 'Datenschutz', help: 'Hilfe', home: 'Startseite',
-    alt: 'Ein Handy mit Kaze in der Handschuhhand: die Crew auf der Pistenkarte und „Treffpunkt in 8 Min.“', title: 'Kaze fürs iPhone laden', privUrl: '/aplikacja/privacy/' },
+    alt: 'Kaze-Bildschirm: Pistenkarte mit Abfahrten, Liften und deiner Crew', alt2: 'Kaze während der Fahrt: Höhenmeter und Zahl der Abfahrten', title: 'Kaze laden', privUrl: '/aplikacja/privacy/' },
   cs: { h1: 'Kaze pro iPhone', lead: 'Zdarma. Nahrává tvůj den na svahu a ukazuje celou partu na mapě.', btn: 'Stáhnout z App Storu', btn_soon: 'Brzy v App Storu', qr: 'Naskenuj fotoaparátem iPhonu',
     soon: 'Kaze čeká na schválení od Applu. Nech nám e-mail a v den spuštění se ozveme.', soon_a: 'Přihlásit se', in_h: 'Co dostaneš',
     i1: 'Nahrávání dne: jízdy, výškové metry, rychlost a skoky', i2: 'Parta na mapě, sraz jedním dotykem a vysílačka', i3: '3D film z celého dne s hudbou, hotový ke sdílení', i4: 'Plán na zítřek, sezónní liga a režim instruktora',
     req: 'Funguje na iPhonu s iOS 16.4 nebo novějším. Apple Watch od watchOS 10, widgety od iOS 17.', by: 'Kaze je projekt BRAGO Brajan Goryl.', priv: 'Soukromí', help: 'Nápověda', home: 'Úvod',
-    alt: 'Telefon s Kaze v ruce v rukavici: parta na mapě svahu a nápis „Sraz za 8 min“', title: 'Stáhni Kaze pro iPhone', privUrl: '/aplikacja/privacy/' },
+    alt: 'Obrazovka Kaze: mapa svahu se sjezdovkami, vleky a partou', alt2: 'Kaze při jízdě: výškové metry a počet jízd', title: 'Stáhni Kaze', privUrl: '/aplikacja/privacy/' },
   sk: { h1: 'Kaze pre iPhone', lead: 'Zadarmo. Nahráva tvoj deň na svahu a ukazuje celú partiu na mape.', btn: 'Stiahnuť z App Storu', btn_soon: 'Čoskoro v App Store', qr: 'Naskenuj fotoaparátom iPhonu',
     soon: 'Kaze čaká na schválenie od Applu. Nechaj nám e-mail a v deň spustenia sa ozveme.', soon_a: 'Prihlásiť sa', in_h: 'Čo dostaneš',
     i1: 'Nahrávanie dňa: jazdy, výškové metre, rýchlosť a skoky', i2: 'Partia na mape, zraz jedným dotykom a vysielačka', i3: '3D film z celého dňa s hudbou, hotový na zdieľanie', i4: 'Plán na zajtra, sezónna liga a režim inštruktora',
     req: 'Funguje na iPhone s iOS 16.4 alebo novším. Apple Watch od watchOS 10, widgety od iOS 17.', by: 'Kaze je projekt BRAGO Brajan Goryl.', priv: 'Súkromie', help: 'Pomoc', home: 'Úvod',
-    alt: 'Telefón s Kaze v ruke v rukavici: partia na mape svahu a nápis „Zraz o 8 min“', title: 'Stiahni Kaze pre iPhone', privUrl: '/aplikacja/privacy/' },
+    alt: 'Obrazovka Kaze: mapa svahu so zjazdovkami, vlekmi a partiou', alt2: 'Kaze počas jazdy: výškové metre a počet jázd', title: 'Stiahni Kaze', privUrl: '/aplikacja/privacy/' },
 };
 const G = { pl: ['Pobierz z Google Play', 'Kaze na Androida', 'Działa na telefonach z Androidem 8 lub nowszym.'], en: ['Get it on Google Play', 'Kaze for Android', 'Works on phones with Android 8 or later.'], de: ['Bei Google Play laden', 'Kaze für Android', 'Läuft auf Handys ab Android 8.'],
   cs: ['Stáhnout z Google Play', 'Kaze pro Android', 'Funguje na telefonech s Androidem 8 nebo novějším.'], sk: ['Stiahnuť z Google Play', 'Kaze pre Android', 'Funguje na telefónoch s Androidom 8 alebo novším.'] };
+// komputer, gdy Kaze jest w obu sklepach: dwa przyciski, kod QR prowadzi na tę stronę w telefonie
+const BOTH = !/iPhone|iPad|Android/i.test(navigator.userAgent) && window.KAZE_LIVE === true && window.KAZE_ANDROID === true;
+const B = { pl: ['Pobierz Kaze', 'Zeskanuj aparatem telefonu'], en: ['Download Kaze', 'Scan with your phone camera'], de: ['Kaze laden', 'Mit der Handykamera scannen'], cs: ['Stáhni Kaze', 'Naskenuj fotoaparátem telefonu'], sk: ['Stiahni Kaze', 'Naskenuj fotoaparátom telefónu'] };
 // telefon z Androidem, zanim Google zatwierdzi Kaze
 const W = { pl: ['Wkrótce w Google Play', 'Kaze czeka na zatwierdzenie przez Google. Zostaw e‑mail, a napiszemy, gdy będzie do pobrania.'], en: ['Coming soon to Google Play', 'Kaze is waiting for Google’s approval. Leave your email and we’ll write when you can download it.'],
   de: ['Bald bei Google Play', 'Kaze wartet auf die Freigabe durch Google. Hinterlass deine E-Mail, wir schreiben dir, sobald du es laden kannst.'], cs: ['Brzy v Google Play', 'Kaze čeká na schválení od Googlu. Nech nám e-mail a napíšeme, až půjde stáhnout.'], sk: ['Čoskoro v Google Play', 'Kaze čaká na schválenie od Googlu. Nechaj nám e-mail a napíšeme, keď sa bude dať stiahnuť.'] };
@@ -149,18 +166,20 @@ try { lang = new URLSearchParams(location.search).get('lang') || localStorage.ge
 if (!T[lang]) lang = 'en';
 const orig = {};
 document.querySelectorAll('[data-t]').forEach((el) => { orig[el.dataset.t] = el.innerHTML; });
-const origAlt = document.querySelector('[data-t-alt]').alt;
+const origAlt = {}; document.querySelectorAll('[data-t-alt]').forEach((el) => { origAlt[el.dataset.tAlt] = el.alt; });
 function apply(l) {
   const d = T[l] || {};
   document.documentElement.lang = l;
   document.querySelectorAll('[data-t]').forEach((el) => { el.innerHTML = l === 'pl' ? orig[el.dataset.t] : (d[el.dataset.t] || orig[el.dataset.t]); });
-  document.querySelector('[data-t-alt]').alt = l === 'pl' ? origAlt : d.alt;
+  document.querySelectorAll('[data-t-alt]').forEach((el) => { el.alt = l === 'pl' ? origAlt[el.dataset.tAlt] : d[el.dataset.tAlt]; });
+  document.querySelectorAll('[data-shot]').forEach((el) => { const u = `/img/ekrany/${el.dataset.shot}_${l}.webp`; if (!el.src.endsWith(u)) el.src = u; });
   document.title = l === 'pl' ? pl.title : d.title;
   document.getElementById('priv').href = l === 'pl' ? '/aplikacja/prywatnosc/' : d.privUrl;
   const store = document.getElementById('store');
   if (LIVE) {
     store.href = STORE; document.getElementById('qr').hidden = DROID;
     if (DROID) { store.querySelector('span').textContent = G[l][0]; document.querySelector('h1').textContent = G[l][1]; document.querySelector('.req').textContent = G[l][2]; }
+    if (BOTH) { const s2 = document.getElementById('store2'); s2.hidden = false; s2.querySelector('span').textContent = G[l][0]; document.querySelector('h1').textContent = B[l][0]; document.querySelector('[data-t="qr"]').textContent = B[l][1]; document.querySelector('.req').textContent = `${l === 'pl' ? document.querySelector('.req').textContent : d.req} ${G[l][2]}`; }
   }
   else {
     store.querySelector('span').innerHTML = l === 'pl' ? pl.btn_soon : d.btn_soon;
